@@ -1,4 +1,4 @@
-# NoxForge Doctor Manual
+# NoxForge 12.0.0 Doctor Manual
 
 `noxforge-doctor` is the built-in diagnostic and health inspection CLI tool for NoxForge. It validates component discovery, file integrity, edition coherence, and active desktop configuration.
 
@@ -8,7 +8,7 @@
 
 * **Pure Read-Only Operations**: The doctor **never writes files, never modifies settings, never clears caches, never restarts processes, and never requests root/sudo privileges**.
 * **Zero Host Contamination**: It can inspect your live running desktop or an isolated offline build tree via `--root`.
-* **Standardized JSON Schema 3**: Provides rich, machine-readable JSON for automated continuous integration, provisioning scripts, and system health checks.
+* **Standardized JSON Schema 5**: Provides rich, machine-readable JSON for automated continuous integration, provisioning scripts, ecosystem checks, and system health checks.
 
 ---
 
@@ -51,8 +51,8 @@ Running `noxforge-doctor` on a healthy complete-system installation produces:
 NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
-Package: 10.1.0-1.fc44
-Expected version: 10.1.0
+Package: 12.0.0-1.fc44
+Expected version: 12.0.0
   global-theme: found (10.1.0)
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.desktop/metadata.json
   plasma-style: found (10.1.0)
@@ -73,6 +73,10 @@ Expected version: 10.1.0
     effective: /usr/share/kwin/tabbox/io.github.loofiboss.noxforge.desktop/metadata.json
   qt-style: found
     discovered: /usr/lib64/qt6/plugins/styles/libnoxforge6.so
+  gtk-themes: found
+  syntax-themes: found
+  vscode-themes: found
+  terminal-themes: found
 Active settings (read-only):
   aurorae: __aurorae__svg__io.github.loofiboss.noxforge.desktop
   colorScheme: NoxForgeDark

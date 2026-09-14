@@ -1,6 +1,6 @@
-# Installing via KDE Store (Modular Components)
+# Installing NoxForge 12.0.0 via KDE Store (Modular Components)
 
-NoxForge components are published to the KDE Store (Plasmagik / OCS / store.kde.org) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
+NoxForge 12.0.0 is published through the [NoxForge KDE Store product](https://store.kde.org/p/2367662/) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
 
 ---
 
@@ -8,11 +8,14 @@ NoxForge components are published to the KDE Store (Plasmagik / OCS / store.kde.
 
 It is essential to understand the technical boundary of the KDE Store:
 
-* **Independent Modular Packages**: In the KDE Store ecosystem, desktop components (Color Scheme, Aurorae Decoration, Icons, Cursors, Plasma Style, Wallpapers) are packaged and distributed as distinct KPackage archives.
+* **Independent Modular Packages**: Desktop components (Color Scheme, Aurorae Decoration, Icons, Cursors, Plasma Style, Wallpapers, GTK, syntax, editor, and terminal assets) are distributed as distinct archives. The Global Theme listing is the coordinator package; the exact V12 component archives are linked from the [GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v12.0.0).
 * **Not a Single-Click System Overhaul**: Installing the "Global Theme" from the KDE Store installs the Look-and-Feel definition and attempts to download dependent components, but **cannot install native C++ shared libraries** (`libnoxforge6.so`) or configure system login managers (PLM / SDDM).
 * **Application Controls**: The KDE Store edition configures Qt application styling to use the standard **Breeze** widget engine.
 
 If you require the unified native Qt 6 application style plugin and system doctor, use the [Fedora Complete Edition](Installation-Fedora) or [Arch Linux Guide](Installation-Arch).
+
+The Store listing currently exposes the V12 Global Theme archive and its V12
+changelog. Verify any downloaded archive against the release `SHA256SUMS` file.
 
 ---
 

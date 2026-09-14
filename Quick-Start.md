@@ -1,4 +1,4 @@
-# Quick Start Guide
+# Quick Start Guide for NoxForge 12.0.0
 
 This guide gets you up and running with NoxForge on your system within minutes. Choose the workflow matching your platform and requirements.
 
@@ -67,7 +67,7 @@ The portable edition installs cleanly into your user directory (`~/.local/share/
 ### Step 1: Extract & Test
 ```bash
 # Extract the portable archive
-tar -xJf noxforge-10.0.0-portable.tar.xz
+tar -xJf noxforge-12.0.0-portable.tar.xz
 cd noxforge
 
 # Perform a dry-run check (verifies files without writing)

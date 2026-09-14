@@ -1,4 +1,4 @@
-# Portable User-Local Installation
+# Portable User-Local Installation (NoxForge 12.0.0)
 
 The **Portable Edition** allows you to install NoxForge completely within your user directory (`$HOME/.local/share/`) without requiring root permissions, `sudo`, or package managers.
 
@@ -23,7 +23,7 @@ Download the portable archive (`noxforge-*-portable.tar.xz`) from the [GitHub Re
 
 ```bash
 # Extract the portable bundle
-tar -xJf noxforge-10.1.0-portable.tar.xz
+tar -xJf noxforge-12.0.0-portable.tar.xz
 cd noxforge
 ```
 

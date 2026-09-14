@@ -1,4 +1,4 @@
-# Building from Source & Developer Reference
+# Building NoxForge 12.0.0 from Source & Developer Reference
 
 This guide covers building NoxForge from source, running the test suites, and assembling release packages.
 
@@ -108,4 +108,5 @@ python3 scripts/build.py --mode all --skip-tests
 python3 scripts/build_store_packages.py
 ```
 
-Generated distribution archives will be placed in the `dist/` directory, complete with cryptographic hashes recorded in `SHA256SUMS`.
+Generated distribution archives will be placed in the `dist/` directory, complete with cryptographic hashes recorded in `SHA256SUMS`. The published V12
+artifact set is available from the [GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v12.0.0).

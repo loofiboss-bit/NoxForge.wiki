@@ -1,6 +1,6 @@
 ### [NoxForge Wiki](Home)
 
-**Everyday Precision**  
+**Ecosystem & App Parity · 12.0.0**
 Target: Fedora 44 & Arch Linux  
 Plasma 6.7+ · Qt 6.11 · Wayland
 

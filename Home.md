@@ -2,9 +2,19 @@
 
 ![NoxForge Isolated Desktop](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/desktop.png)
 
-**NoxForge Everyday Precision** is an original, MIT-licensed visual system engineered specifically for **Fedora 44 KDE** and **Arch Linux** with **Plasma/KWin 6.7+** and **Qt 6.11 on Wayland**.
+**NoxForge Ecosystem & App Parity (12.0.0)** is an original, MIT-licensed visual system engineered specifically for **Fedora 44 KDE** and **Arch Linux** with **Plasma/KWin 6.7+** and **Qt 6.11 on Wayland**.
 
 It combines quiet graphite surfaces, exact electric-lime state markers, restrained technical detail, and a compact **Forge Notch** to produce a focused, calm desktop experience without decorative clutter or excessive contrast.
+
+Version 12 extends the same contract to GTK 3/4 applications, KSyntaxHighlighting,
+VS Code/Cursor, and Ghostty, Alacritty, Kitty, and Foot while keeping installation
+read-only with respect to active desktop settings.
+
+The canonical release is [NoxForge 12.0.0](https://github.com/loofiboss-bit/NoxForge/releases/tag/v12.0.0),
+with the Fedora package published through
+[COPR](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/) and the
+modular Global Theme available from the
+[KDE Store product](https://store.kde.org/p/2367662/).
 
 ---
 
@@ -37,7 +47,7 @@ NoxForge supports multiple installation boundaries depending on your administrat
 | **Fedora 44 Complete** | Fedora 44 users | RPM packages from COPR, native Qt 6 style plugin (`libnoxforge6.so`), system doctor, all shell components, PLM wallpaper asset | Root installation via DNF; scriptlet-free; never modifies active KDE configs | [Fedora Guide](Installation-Fedora) |
 | **Arch Linux** | Arch Linux users | `PKGBUILD` source build, native Qt 6 style plugin, system doctor, all shell components, optional SDDM assets | Pacman-managed package; requires makepkg; no active settings mutation | [Arch Guide](Installation-Arch) |
 | **Portable User-Local** | Any modern Plasma 6.7+ | Complete user-local bundle installed below `~/.local/share/`, portable doctor | Zero root privileges required; uses standard Breeze widget style; 100% reversible | [Portable Guide](Installation-Portable) |
-| **KDE Store / Modular** | Granular customization | Standalone packages for Colors, Icons, Aurorae, Plasma Style, Wallpapers | Individual installation via KDE System Settings; no native C++ plugin | [Store Guide](Installation-KDE-Store) |
+| **KDE Store / Modular** | Granular customization | Global Theme listing plus standalone component archives for Colors, Icons, Aurorae, Plasma Style, Wallpapers, GTK, syntax, editors, and terminals | Individual installation via KDE System Settings or the exact GitHub release archives; no native C++ plugin | [Store Guide](Installation-KDE-Store) |
 
 ---
 
@@ -60,6 +70,10 @@ All visual assets in NoxForge are original works authored from vector source geo
 | **Qt 6 Style Plugin** | `libnoxforge6.so` | `/usr/lib64/qt6/plugins/styles/libnoxforge6.so` |
 | **Display Managers** | PLM Wallpaper asset & SDDM Theme | `/usr/share/wallpapers/NoxForge-Quiet/` & `/usr/share/sddm/themes/NoxForge/` |
 | **Diagnostic Tool** | `noxforge-doctor` | `/usr/bin/noxforge-doctor` |
+| **GTK Themes** | `NoxForge`, `NoxForgeObsidian` | `/usr/share/themes/NoxForge{,Obsidian}/` |
+| **KSyntaxHighlighting** | `NoxForge.theme`, `NoxForgeObsidian.theme` | `/usr/share/org.kde.syntax-highlighting/themes/` |
+| **VS Code / Cursor** | `NoxForge`, `NoxForgeObsidian` | `/usr/share/noxforge/editors/vscode/` |
+| **Wayland Terminals** | Ghostty, Alacritty, Kitty, Foot; Graphite and Obsidian | `/usr/share/noxforge/terminals/` |
 
 For detailed component breakdowns and architecture, see [Component Catalog & Architecture](Components-and-Architecture).
 
@@ -74,6 +88,14 @@ For detailed component breakdowns and architecture, see [Component Catalog & Arc
   * Fedora 44 (Workstation / KDE Spin)
   * Arch Linux (current rolling)
 * **Accessibility**: Conforms to WCAG AA contrast guidelines across all semantic color pairs (7:1 for primary text, 4.5:1 for secondary text, 3:1 for disabled states).
+
+## Release qualification
+
+The V12 release gate passed 145 Python tests, 72/72 CTest checks, 4/4 sanitizer
+probes, package lifecycle checks, archive checksum validation, and the Fedora
+RPM/SRPM build. Physical login/PAM, audio, pointer/input, mixed physical
+displays, the complete live scale/RTL/motion matrix, live Arch login, and Arch
+pacman lifecycle remain pending because they require hardware or a live session.
 
 ---
 
@@ -99,7 +121,7 @@ For detailed component breakdowns and architecture, see [Component Catalog & Arc
   * [Display Managers (PLM & SDDM)](Display-Managers-PLM-and-SDDM) — Plasma Login Manager wallpaper and SDDM compatibility theme.
 * **Design & Engineering**
   * [Design System & Tokens](Design-System-and-Tokens) — Token specifications, surface hierarchy, and contrast contracts.
-  * [NoxForge Doctor Manual](Diagnostics-and-Doctor-Manual) — CLI usage, schema 3 JSON output, and issue resolution.
+  * [NoxForge Doctor Manual](Diagnostics-and-Doctor-Manual) — CLI usage, schema 5 JSON output, and issue resolution.
   * [Troubleshooting & FAQ](Troubleshooting-and-FAQ) — Cache refreshing, display manager quirks, and diagnostics.
   * [Rollback & Uninstallation](Rollback-and-Uninstallation) — Reverting settings and removing packages safely.
   * [Building from Source](Building-from-Source) — CMake / Ninja build instructions and test suite execution.

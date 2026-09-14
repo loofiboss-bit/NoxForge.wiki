@@ -1,8 +1,11 @@
-# Installing NoxForge on Fedora 44 KDE
+# Installing NoxForge 12.0.0 on Fedora 44 KDE
 
-NoxForge provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via Fedora COPR.
+NoxForge 12.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the native Qt 6 application style (`libnoxforge6.so`), all desktop theme components, wallpapers, sounds, and the system diagnostic CLI `noxforge-doctor`.
+The RPM package provides the native Qt 6 application style (`libnoxforge6.so`), all desktop theme components, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, and the system diagnostic CLI `noxforge-doctor`.
+
+The matching source, portable, component, RPM, SRPM, qualification, and checksum
+artifacts are published in the [V12 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v12.0.0).
 
 ---
 
@@ -29,6 +32,8 @@ rpm -q --info noxforge
 # Verify file integrity against package digests
 rpm -V noxforge
 ```
+
+The V12 package identity is `noxforge-12.0.0-1.fc44`.
 
 A clean `rpm -V` returns zero output, confirming all installed files match their cryptographic checksums.
 

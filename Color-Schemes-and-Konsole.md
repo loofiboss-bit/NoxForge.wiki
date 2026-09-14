@@ -1,4 +1,4 @@
-# Color Schemes & Terminal Profiles
+# Color Schemes & Terminal Profiles (NoxForge 12.0.0)
 
 NoxForge provides two complete color schemes for KDE applications and corresponding terminal color profiles for **Konsole**.
 
@@ -65,3 +65,11 @@ NoxForge ships two dedicated `.colorscheme` files for KDE's Konsole terminal emu
 4. Navigate to the **Appearance** tab.
 5. In the **Color Scheme & Font** list, select **NoxForge** (or **NoxForge Obsidian**).
 6. Click **Apply**.
+
+## 4. Wayland Terminal Parity
+
+V12 also ships deterministic Graphite and Obsidian configurations for Ghostty,
+Alacritty, Kitty, and Foot. They are included in the portable and complete
+archives under `noxforge/terminals/` and are diagnosed by doctor schema 5.
+Use the files for the terminal you already run; NoxForge does not install or
+switch terminal applications automatically.

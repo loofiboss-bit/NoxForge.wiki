@@ -4,13 +4,18 @@ The **NoxForge Design System** defines the authoritative rules, tokens, and metr
 
 ---
 
-## 1. Design Character: Everyday Precision
+## 1. Design Character: Ecosystem & App Parity
 
 The system balances industrial restraint with tactical precision:
 * **Tonal Hierarchy**: Elevation and layering are communicated through controlled grayscale lightness values rather than stacked border outlines or heavy shadows.
 * **Disciplined Accent**: Electric lime (`#A3FF47`) acts exclusively as a high-priority signal: keyboard focus, the single primary action in a dialog, and active selection markers. It is never used as an ambient fill or decorative background.
 * **The Forge Notch**: A signature 4px 45° chamfered detail applied to top-left corners of active, focused, or branded surfaces.
 * **Compositor Independence**: All UI elements remain fully legible and high-contrast even when compositor effects (such as background blur) are disabled.
+* **Cross-Application Authority**: Version 12 carries the same token contract into GTK 3/4, KSyntaxHighlighting, VS Code/Cursor, and the Big Four Wayland terminal configurations.
+
+The V12 token source uses schema 8. Syntax roles cover keywords, functions,
+strings, types, numbers, comments, operators, and variables for both Graphite
+and Obsidian palettes.
 
 ---
 

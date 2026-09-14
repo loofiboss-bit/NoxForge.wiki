@@ -1,4 +1,4 @@
-# Installing NoxForge on Arch Linux
+# Installing NoxForge 12.0.0 on Arch Linux
 
 NoxForge targets modern **Arch Linux** installations running **KDE Plasma 6.7+**, **KWin 6.7+**, and **Qt 6.11** under **Wayland**.
 
@@ -36,8 +36,8 @@ For reproducible production packaging, you can download the release source archi
 export SRCDEST="$(mktemp -d)"
 
 # Download the exact release source archive and SHA256SUMS from GitHub Releases
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v10.1.0/noxforge-10.1.0-source.tar.xz -P "$SRCDEST/"
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v10.1.0/SHA256SUMS -P "$SRCDEST/"
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v12.0.0/noxforge-12.0.0-source.tar.xz -P "$SRCDEST/"
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v12.0.0/SHA256SUMS -P "$SRCDEST/"
 
 # Verify SHA-256 checksum
 (cd "$SRCDEST" && sha256sum -c --ignore-missing SHA256SUMS)
@@ -91,6 +91,10 @@ On Arch Linux, SDDM is the standard display manager for KDE Plasma environments:
      ```
 
 Package installation never touches `/etc/sddm.conf` or enables services automatically.
+
+The V12 release is source- and package-qualified for the documented Arch build
+path. Live Arch login and pacman lifecycle qualification remain pending and are
+not implied by the automated Fedora release gate.
 
 ---
 
