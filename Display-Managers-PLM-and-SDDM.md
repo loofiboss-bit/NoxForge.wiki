@@ -40,7 +40,7 @@ For systems upgraded from previous Fedora releases and **Arch Linux** installati
 
 | SDDM Real QML Preview | SDDM Offscreen Validation Test |
 | :---: | :---: |
-| ![SDDM Theme Preview](images/sddm-preview.png) | ![SDDM Compatibility Render](images/sddm-compatibility.png) |
+| ![SDDM Theme Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Compatibility Render](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-compatibility.png) |
 
 ### Modernized SDDM Features
 * **Centered Precision Card**: The login card is geometrically centered across all monitor resolutions, from 1080p laptops to 4K ultrawides.

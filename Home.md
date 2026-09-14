@@ -1,6 +1,6 @@
 # Welcome to the NoxForge Wiki
 
-![NoxForge Isolated Desktop](images/desktop.png)
+![NoxForge Isolated Desktop](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/desktop.png)
 
 **NoxForge Everyday Precision** is an original, MIT-licensed visual system engineered specifically for **Fedora 44 KDE** and **Arch Linux** with **Plasma/KWin 6.7+** and **Qt 6.11 on Wayland**.
 
@@ -22,9 +22,9 @@ It combines quiet graphite surfaces, exact electric-lime state markers, restrain
 
 | Shell & Launcher | File Management (Dolphin) |
 | :---: | :---: |
-| ![Plasma Launcher and Panel](images/launcher.png) | ![Dolphin and Icon Set](images/dolphin.png) |
+| ![Plasma Launcher and Panel](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/launcher.png) | ![Dolphin and Icon Set](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png) |
 | **System Configuration** | **Window Decoration & Task Switcher** |
-| ![System Settings and Qt Controls](images/system-settings.png) | ![Aurorae and KWin TabBox](images/aurorae-tabbox.png) |
+| ![System Settings and Qt Controls](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/system-settings.png) | ![Aurorae and KWin TabBox](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/aurorae-tabbox.png) |
 
 ---
 

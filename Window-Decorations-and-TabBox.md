@@ -2,7 +2,7 @@
 
 Window management aesthetics and ergonomics in NoxForge are governed by the **Aurorae Window Decoration** and the **KWin TabBox (Task Switcher)**.
 
-![Aurorae Decoration and TabBox](images/aurorae-tabbox.png)
+![Aurorae Decoration and TabBox](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/aurorae-tabbox.png)
 
 ---
 

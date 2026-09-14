@@ -8,7 +8,7 @@ The shell visual experience of NoxForge is driven by two tightly coupled compone
 
 The Look-and-Feel package (`io.github.loofiboss.noxforge.desktop`) defines session-level QML surfaces and desktop defaults.
 
-![Global Theme Fullscreen Preview](images/global-theme-fullscreen.png)
+![Global Theme Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-fullscreen.png)
 
 ### Splash Screen
 The splash screen choreographs the desktop entry sequence:
@@ -29,7 +29,7 @@ The Plasma Style controls the visual representation of panels, widgets, system t
 
 | Blur Enabled (Normal) | Blur Disabled (Fallback / Low-Spec) |
 | :---: | :---: |
-| ![Launcher with Blur](images/launcher.png) | ![Launcher without Blur](images/launcher-no-blur.png) |
+| ![Launcher with Blur](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/launcher.png) | ![Launcher without Blur](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/launcher-no-blur.png) |
 
 ### 43 Semantic Widget Families
 The theme explicitly skins 43 widget families without relying on generic Breeze fallbacks:

@@ -8,9 +8,9 @@ All NoxForge wallpapers and visual assets are original works authored from vecto
 
 | Variant | Ratio | Primary Use Case | Visual Preview |
 | :--- | :---: | :--- | :---: |
-| **NoxForge Forge** | 16:9 | Flagship desktop background with technical contours and Lumina lighting | ![NoxForge Forge](images/wallpaper-forge.png) |
-| **NoxForge Quiet** | 16:9 | Minimal contrast; recommended for **Plasma Login Manager** and clean focus | ![NoxForge Quiet](images/wallpaper-quiet.png) |
-| **NoxForge Ultrawide** | 21:9 | Dedicated panoramic composition for curved and ultra-wide displays | ![NoxForge Ultrawide](images/wallpaper-ultrawide.png) |
+| **NoxForge Forge** | 16:9 | Flagship desktop background with technical contours and Lumina lighting | ![NoxForge Forge](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-forge.png) |
+| **NoxForge Quiet** | 16:9 | Minimal contrast; recommended for **Plasma Login Manager** and clean focus | ![NoxForge Quiet](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-quiet.png) |
+| **NoxForge Ultrawide** | 21:9 | Dedicated panoramic composition for curved and ultra-wide displays | ![NoxForge Ultrawide](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-ultrawide.png) |
 
 ---
 
@@ -35,7 +35,7 @@ The wallpapers utilize dark graphite gradient ramps (`#0D1419` base) blended wit
 The project logo—the **Forge Identity (N/F)**—embodies the union of "Nox" and "Forge":
 
 <div align="center">
-  <img src="images/store-icon.png" width="160" alt="NoxForge Store Icon" />
+  <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/store-icon.png" width="160" alt="NoxForge Store Icon" />
 </div>
 
 * **Continuous Monoline Geometry**: Authored as a single continuous vector stroke combining an angular **N** transitioning into an articulated **F**.

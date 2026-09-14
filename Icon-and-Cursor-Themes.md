@@ -2,7 +2,7 @@
 
 NoxForge includes original, fully custom vector icon and animated cursor suites designed for Wayland high-DPI precision.
 
-![Dolphin File Manager and Icon Suite](images/dolphin.png)
+![Dolphin File Manager and Icon Suite](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
 
 ---
 
