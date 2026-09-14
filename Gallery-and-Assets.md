@@ -7,11 +7,18 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 ## 1. Desktop Shell & Workspace
 
 ![NoxForge Isolated Desktop](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/desktop.png)
-*Captured from an isolated Wayland container at 2560×1440 (1.0 scale). Features the single bottom panel, compact system tray, and flagship **NoxForge Forge** wallpaper.*
+*Captured at 2560×1440 (1.0 scale). Features active developer workflow with floating Dolphin, Konsole running fastfetch telemetry, signature Forge Notch, and Electric Lime panel indicators.*
 
 ---
 
-## 2. Application Windows & File Management
+## 2. Dual Palettes: Graphite & Obsidian OLED
+
+![Dual Palettes: Graphite and Obsidian](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/02_dual_palettes_obsidian.png)
+*Side-by-side comparison illustrating NoxForge Dark (Graphite `#0D1419`) alongside NoxForge Obsidian (`#000000` true OLED black), highlighting consistent 10:1 text contrast and restrained Electric Lime state accents.*
+
+---
+
+## 3. Application Windows & File Management
 
 ### Dolphin & Vector Icon Theme
 ![Dolphin and Icon Suite](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
@@ -23,7 +30,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ---
 
-## 3. Shell Interactions & Overlays
+## 4. Shell Interactions & Overlays
 
 ### Application Launcher (Kickoff)
 | Blur Compositing Active | Compositor Blur Disabled |
@@ -38,7 +45,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ---
 
-## 4. Login & Authentication Surfaces
+## 5. Login & Authentication Surfaces
 
 ### SDDM Login Interface
 ![SDDM Theme QML Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png)
@@ -46,7 +53,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ---
 
-## 5. Official Wallpapers
+## 6. Official Wallpapers
 
 | Variant | Resolution / Ratio | Preview |
 | :--- | :---: | :---: |
@@ -56,7 +63,17 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ---
 
-## 6. Capture Provenance & Privacy Policy
+## 7. Store & Marketing Suite
+
+| Asset | Resolution / Ratio | Preview |
+| :--- | :---: | :---: |
+| **Store Hero Banner** | 1280×640 (2:1) | ![Store Hero Banner](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/store_hero_banner.png) |
+| **KDE Store Thumbnail (S1)** | 480×380 | ![KDE Store Thumbnail](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/s1_store_thumbnail.png) |
+| **Product Logo / Avatar** | 400×400 (1:1) | ![Product Logo](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/store-icon.png) |
+
+---
+
+## 8. Capture Provenance & Privacy Policy
 
 All media assets in NoxForge adhere to strict provenance policies documented in `media/manifest.json`:
 
