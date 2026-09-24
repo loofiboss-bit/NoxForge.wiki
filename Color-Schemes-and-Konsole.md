@@ -1,6 +1,6 @@
-# Color Schemes & Terminal Profiles (NoxForge 12.0.0)
+# Color Schemes & Terminal Profiles (NoxForge 13.0.2)
 
-NoxForge provides two complete color schemes for KDE applications and corresponding terminal color profiles for **Konsole**.
+NoxForge provides two complete color schemes for KDE applications and corresponding terminal color profiles for **Konsole**, designed to eliminate glare and eye strain.
 
 ---
 
@@ -16,14 +16,20 @@ The default desktop color scheme provides deep graphite surfaces that eliminate 
 * **Hover State**: `#283942` (`rgb(40, 57, 66)`).
 * **Selected Row / Item**: `#223429` (`rgb(34, 52, 41)`) — Restrained olive-tinted neutral surface, avoiding harsh neon fills.
 
-### NoxForge Obsidian (True Black Companion)
-Designed for OLED displays and users who prefer pure blacks:
-* Drops the canvas and sunken foundations to pure `#000000` / `#080C0E`.
-* Maintains identical contrast contracts for text and electric-lime state markers.
+### NoxForge Obsidian (True OLED Black)
+Engineered specifically for OLED displays and extreme dark-mode enthusiasts:
+* **Background / Canvas**: `#000000` (`rgb(0, 0, 0)`) — True pitch-black, individual OLED pixels turn off completely.
+* **Sunken / Inputs**: `#05080A` (`rgb(5, 8, 10)`).
+* **Surface / Windows**: `#0A0F13` (`rgb(10, 15, 19)`).
+* **Raised / Controls**: `#121B21` (`rgb(18, 27, 33)`).
+* **Overlay / Menus**: `#1A252C` (`rgb(26, 37, 44)`).
+* **Hover State**: `#202E38` (`rgb(32, 46, 56)`).
+* **Selected Row / Item**: `#192D1E` (`rgb(25, 45, 30)`).
+* Maintains the identical 16:1 text contrast and restrained Electric Lime state markers.
 
 ---
 
-## 2. Text & Accent Tokens
+## 2. Text & Accent Tokens (Token Schema 9)
 
 | Token | Hex Value | RGB | Role | Contrast vs Background |
 | :--- | :--- | :--- | :--- | :---: |
@@ -66,10 +72,8 @@ NoxForge ships two dedicated `.colorscheme` files for KDE's Konsole terminal emu
 5. In the **Color Scheme & Font** list, select **NoxForge** (or **NoxForge Obsidian**).
 6. Click **Apply**.
 
-## 4. Wayland Terminal Parity
+---
 
-V12 also ships deterministic Graphite and Obsidian configurations for Ghostty,
-Alacritty, Kitty, and Foot. They are included in the portable and complete
-archives under `noxforge/terminals/` and are diagnosed by doctor schema 5.
-Use the files for the terminal you already run; NoxForge does not install or
-switch terminal applications automatically.
+## 4. Ecosystem & Cross-Application Parity
+
+For setup guides covering GTK 3/4, VS Code, Cursor, Neovim (Lua), Helix (TOML), Kate, and Wayland terminals (Ghostty, Alacritty, Kitty, Foot), see the dedicated [Ecosystem & Application Parity Guide](Ecosystem-and-Application-Themes).

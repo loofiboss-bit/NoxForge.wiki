@@ -2,13 +2,19 @@
 
 The shell visual experience of NoxForge is driven by two tightly coupled components: the **Global Theme (Look-and-Feel)** and the **Plasma Style (Desktop Theme)**.
 
+Version 13 provides full dual-stack parity, shipping dedicated packages for both **Standard Graphite** and **True Obsidian OLED**.
+
 ---
 
-## 1. Look-and-Feel Package
+## 1. Look-and-Feel Packages
 
-The Look-and-Feel package (`io.github.loofiboss.noxforge.desktop`) defines session-level QML surfaces and desktop defaults.
+NoxForge ships two coordinated Look-and-Feel packages:
+* `io.github.loofiboss.noxforge.desktop` (Graphite)
+* `io.github.loofiboss.noxforge.obsidian.desktop` (Obsidian OLED)
 
-![Global Theme Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-fullscreen.png)
+| Standard Graphite Look-and-Feel | True Obsidian OLED Look-and-Feel |
+| :---: | :---: |
+| ![Global Theme Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-fullscreen.png) | ![Global Theme Obsidian Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-obsidian-fullscreen.png) |
 
 ### Splash Screen
 The splash screen choreographs the desktop entry sequence:
@@ -18,7 +24,7 @@ The splash screen choreographs the desktop entry sequence:
 
 ### Logout & Session Overlay
 The logout interface consolidates shutdown, reboot, logout, and sleep actions:
-* **Layout**: Centered session card utilizing the `surfaceOverlay` (`#22323B`) layer with an 8px corner radius.
+* **Layout**: Centered session card utilizing the `surfaceOverlay` layer with an 8px corner radius.
 * **Restraint**: Destructive actions (Shutdown/Reboot) remain neutral in idle state; warning and destructive hues appear only during hover or keyboard focus.
 
 ---
@@ -40,13 +46,29 @@ The theme explicitly skins 43 widget families without relying on generic Breeze 
 
 ### Blur-Independent Legibility
 A cornerstone of the NoxForge engineering discipline is **compositor independence**:
-* Every background, popup, and panel uses opaque and semi-opaque tonal graphite fills.
+* Every background, popup, and panel uses opaque and semi-opaque tonal graphite or obsidian fills.
 * If Wayland compositor blur is disabled (or running on lower-powered hardware/virtual machines), all text and interactive elements maintain 100% legibility and contrast compliance, as illustrated in the comparison above.
 * Colored glow and fuzzy drop-shadow filters are strictly prohibited in the SVG source code.
 
 ---
 
-## 3. The Forge Notch in the Shell
+## 3. Transparency & Opacity Customization
+
+While NoxForge ships with high default opacity (94%–98%) to guarantee contrast on OLED and dark displays, users can freely customize transparency levels using the **NoxForge Opacity Configurator** (`noxforge-opacity`).
+
+```bash
+# Dial in recommended frosted glass (78% opacity):
+noxforge-opacity --preset frost
+
+# Launch the real-time 60fps GUI:
+noxforge-opacity --gui
+```
+
+See the full [Opacity & Transparency Configurator Manual](Opacity-and-Transparency-Configurator) for presets, slider controls, and cache invalidation details.
+
+---
+
+## 4. The Forge Notch in the Shell
 
 The signature **Forge Notch** (a 4px 45° chamfered corner) appears purposefully across the shell:
 * Embedded at the top-left of active window titlebars.

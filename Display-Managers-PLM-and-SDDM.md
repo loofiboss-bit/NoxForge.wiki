@@ -10,7 +10,7 @@ Fedora 44 introduces **Plasma Login Manager (PLM)** as its default display manag
 
 ### Architecture & Security Model
 * **No Arbitrary 3rd-Party QML Greeters**: PLM runs in an isolated system security context. For security and architectural stability, upstream KDE and Fedora do not allow external packages to inject unverified QML code into the login greeter.
-* **Wallpaper-First Integration**: NoxForge provides the official **NoxForge Quiet** wallpaper asset (`/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png`). This wallpaper was designed specifically to align with PLM’s login controls and typography.
+* **Wallpaper-First Integration**: NoxForge provides the official **NoxForge Quiet** wallpaper asset (`/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png`). This wallpaper was designed specifically to align with PLM’s login controls and typography. Users on OLED screens can also select **NoxForge Obsidian**.
 * **Non-Destructive Defaults**: NoxForge never modifies `/etc/plasmalogin.conf` during package installation. Users select the background through KDE System Settings.
 
 ### How noxforge-doctor Inspects PLM
@@ -34,13 +34,15 @@ The doctor outputs:
 
 ---
 
-## 2. SDDM Compatibility Theme
+## 2. SDDM Compatibility Themes
 
-For systems upgraded from previous Fedora releases and **Arch Linux** installations utilizing SDDM, NoxForge includes a dedicated SDDM theme (`/usr/share/sddm/themes/NoxForge/`).
+For systems upgraded from previous Fedora releases and **Arch Linux** installations utilizing SDDM, NoxForge includes two dedicated SDDM themes:
+* `NoxForge` (`/usr/share/sddm/themes/NoxForge/`)
+* `NoxForgeObsidian` (`/usr/share/sddm/themes/NoxForgeObsidian/`)
 
-| SDDM Real QML Preview | SDDM Offscreen Validation Test |
+| Standard Graphite SDDM Theme | True Obsidian OLED SDDM Theme |
 | :---: | :---: |
-| ![SDDM Theme Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Compatibility Render](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-compatibility.png) |
+| ![SDDM Standard Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
 ### Modernized SDDM Features
 * **Centered Precision Card**: The login card is geometrically centered across all monitor resolutions, from 1080p laptops to 4K ultrawides.
@@ -50,11 +52,11 @@ For systems upgraded from previous Fedora releases and **Arch Linux** installati
 
 ### Activating SDDM Theme (Arch / Upgraded Fedora)
 1. Open **System Settings** → **Colors & Themes** → **Login Screen (SDDM)**.
-2. Select **NoxForge** and click **Apply**.
+2. Select **NoxForge** or **NoxForge Obsidian** and click **Apply**.
 3. Or write to `/etc/sddm.conf.d/10-noxforge.conf`:
    ```ini
    [Theme]
-   Current=NoxForge
+   Current=NoxForgeObsidian
    ```
 
 ---

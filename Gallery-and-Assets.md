@@ -6,7 +6,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ## 1. Desktop Shell & Workspace
 
-![NoxForge Isolated Desktop](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/desktop.png)
+![NoxForge Hero Desktop Showcase](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/01_hero_desktop_showcase.png)
 *Captured at 2560×1440 (1.0 scale). Features active developer workflow with floating Dolphin, Konsole running fastfetch telemetry, signature Forge Notch, and Electric Lime panel indicators.*
 
 ---
@@ -18,7 +18,14 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ---
 
-## 3. Application Windows & File Management
+## 3. Opacity & Transparency Configurator (`noxforge-opacity`)
+
+![NoxForge Opacity Configurator GUI](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/noxforge-opacity-gui.png)
+*The Qt 6 graphical interface for `noxforge-opacity`. Features real-time 60fps desktop preview with simulated frosted glass blur, live wallpaper sampling from KDE config, quick preset cards, and granular percentage sliders.*
+
+---
+
+## 4. Application Windows & File Management
 
 ### Dolphin & Vector Icon Theme
 ![Dolphin and Icon Suite](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
@@ -26,11 +33,11 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ### System Settings & Native Qt 6 Controls
 ![System Settings and Qt Controls](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/system-settings.png)
-*KDE System Settings rendered via the native `libnoxforge6.so` Qt 6 style. Demonstrates 4px corner radii, sunken text input wells, and electric lime focus rings.*
+*KDE System Settings rendered via the runtime-adaptive `libnoxforge6.so` Qt 6 style. Demonstrates 4px corner radii, sunken text input wells, and electric lime focus rings.*
 
 ---
 
-## 4. Shell Interactions & Overlays
+## 5. Shell Interactions & Overlays
 
 ### Application Launcher (Kickoff)
 | Blur Compositing Active | Compositor Blur Disabled |
@@ -41,29 +48,33 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ### Aurorae Window Decorations & Alt+Tab Switcher
 ![Aurorae Titlebars and KWin TabBox](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/aurorae-tabbox.png)
-*Demonstrating the 26px compact titlebar, 12×2px active lime rail, crisp 1px perimeter outlines, soft ambient window shadows, and the centered active pill on KWin TabBox.*
+*Demonstrating the 26px compact titlebar, solid 6px border geometry, 12×2px active lime rail, crisp 1px perimeter outlines, soft ambient window shadows, and the centered active pill on KWin TabBox.*
 
 ---
 
-## 5. Login & Authentication Surfaces
+## 6. Login & Authentication Surfaces (SDDM)
 
-### SDDM Login Interface
-![SDDM Theme QML Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png)
-*Real QML surface capture featuring the centered login card, user monogram avatar, and clean 64px display clock.*
+| Standard Graphite SDDM Theme | True Obsidian OLED SDDM Theme |
+| :---: | :---: |
+| ![SDDM Theme Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
+
+*Real QML surface captures featuring the centered login card, user monogram avatar, and clean 64px display clock.*
 
 ---
 
-## 6. Official Wallpapers
+## 7. Official Wallpapers
 
 | Variant | Resolution / Ratio | Preview |
 | :--- | :---: | :---: |
 | **NoxForge Forge** | 16:9 (up to 4K) | ![NoxForge Forge](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-forge.png) |
 | **NoxForge Quiet** | 16:9 (up to 4K) | ![NoxForge Quiet](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-quiet.png) |
 | **NoxForge Ultrawide** | 21:9 (3440×1440) | ![NoxForge Ultrawide](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-ultrawide.png) |
+| **NoxForge Obsidian** | 16:9 (up to 4K) | ![NoxForge Obsidian](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-obsidian.png) |
+| **NoxForge Obsidian Ultrawide** | 21:9 (3440×1440) | ![NoxForge Obsidian Ultrawide](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-obsidian-ultrawide.png) |
 
 ---
 
-## 7. Store & Marketing Suite
+## 8. Store & Marketing Suite
 
 | Asset | Resolution / Ratio | Preview |
 | :--- | :---: | :---: |
@@ -73,7 +84,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ---
 
-## 8. Capture Provenance & Privacy Policy
+## 9. Capture Provenance & Privacy Policy
 
 All media assets in NoxForge adhere to strict provenance policies documented in `media/manifest.json`:
 

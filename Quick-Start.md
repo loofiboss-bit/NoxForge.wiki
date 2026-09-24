@@ -1,4 +1,4 @@
-# Quick Start Guide for NoxForge 12.0.0
+# Quick Start Guide for NoxForge 13.0.2
 
 This guide gets you up and running with NoxForge on your system within minutes. Choose the workflow matching your platform and requirements.
 
@@ -6,7 +6,7 @@ This guide gets you up and running with NoxForge on your system within minutes. 
 
 ## 1. Fedora 44 KDE (Complete System Edition)
 
-The complete edition installs all shell components, wallpapers, sound assets, the native Qt 6 application style (`libnoxforge6.so`), and the system diagnostic CLI tool.
+The complete edition installs all shell components, wallpapers, sound assets, the runtime-adaptive native Qt 6 application style (`libnoxforge6.so`), the `noxforge-opacity` configurator, and the system diagnostic CLI tool.
 
 ### Step 1: Enable the COPR Repository & Install
 ```bash
@@ -20,7 +20,7 @@ sudo dnf install --refresh noxforge
 ### Step 2: Verify Package Integrity & Health
 NoxForge packages never run modifying scriptlets during installation. Verify the RPM payload and run the read-only doctor:
 ```bash
-# Verify RPM files match package checksums
+# Verify RPM files match package checksums (zero output indicates 100% integrity)
 rpm -V noxforge
 
 # Check component discovery and health
@@ -42,7 +42,7 @@ The Arch Linux journey compiles the native style and packages all assets using s
 
 ### Step 1: Download & Build
 ```bash
-# Download the release source archive and PKGBUILD from GitHub
+# Clone the repository
 git clone https://github.com/loofiboss-bit/NoxForge.git
 cd NoxForge/packaging/arch
 
@@ -67,7 +67,7 @@ The portable edition installs cleanly into your user directory (`~/.local/share/
 ### Step 1: Extract & Test
 ```bash
 # Extract the portable archive
-tar -xJf noxforge-12.0.0-portable.tar.xz
+tar -xJf noxforge-13.0.2-portable.tar.xz
 cd noxforge
 
 # Perform a dry-run check (verifies files without writing)
@@ -85,41 +85,61 @@ cd noxforge
 
 ---
 
-## Applying NoxForge in KDE System Settings
+## 4. Applying NoxForge in KDE System Settings
 
-Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. To activate NoxForge:
+Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. To activate NoxForge, open **System Settings**:
 
-1. **Global Theme**:
-   * Open **System Settings** → **Colors & Themes** → **Global Theme**.
-   * Select **NoxForge**.
-   * *(Note: Leave "Desktop and window layout" unchecked if you want to keep your existing panel configurations).*
+### Option A: Standard Graphite Theme (`#0D1419`)
+1. **Global Theme**: Select **NoxForge**.
+   *(Note: Leave "Desktop and window layout" unchecked to keep your existing panel configurations).*
 2. **Application Style** (Qt):
-   * Open **System Settings** → **Colors & Themes** → **Application Style**.
-   * For Complete Edition (Fedora/Arch): Select **NoxForge**.
-   * For Portable/Store: Select **Breeze**.
-3. **Window Decorations**:
-   * Open **System Settings** → **Colors & Themes** → **Window Decorations**.
-   * Select **NoxForge**.
-4. **Icons & Cursors**:
-   * Open **System Settings** → **Colors & Themes** → **Icons** → Select **NoxForge**.
-   * Open **System Settings** → **Colors & Themes** → **Cursors** → Select **NoxForge-Cursors**.
-5. **Desktop Wallpaper**:
-   * Right-click any empty desktop space → **Configure Desktop and Wallpaper**.
-   * Select **NoxForge Forge** (atmospheric default) or **NoxForge Quiet** (subdued tone).
-6. **Login Screen Wallpaper (Fedora 44 PLM)**:
-   * Fedora 44 uses Plasma Login Manager by default. Open **System Settings** → **Colors & Themes** → **Login Screen**.
-   * Assign **NoxForge Quiet** as the background image.
+   * Complete Edition (Fedora/Arch): Select **NoxForge**.
+   * Portable / Store: Select **Breeze**.
+3. **Plasma Style**: Select **NoxForge**.
+4. **Color Scheme**: Select **NoxForge Dark**.
+5. **Window Decorations**: Select **NoxForge**.
+6. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
+7. **Wallpaper**: Select **NoxForge Forge** or **NoxForge Quiet**.
+
+### Option B: True Obsidian OLED Theme (`#000000`)
+1. **Global Theme**: Select **NoxForge Obsidian**.
+2. **Application Style**: Select **NoxForge** (the Qt plugin dynamically adapts to pure black).
+3. **Plasma Style**: Select **NoxForge Obsidian**.
+4. **Color Scheme**: Select **NoxForge Obsidian**.
+5. **Window Decorations**: Select **NoxForge Obsidian**.
+6. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
+7. **Wallpaper**: Select **NoxForge Obsidian** (or **NoxForge Obsidian Ultrawide**).
 
 ---
 
-## Fast Rollback
+## 5. Dialing in Transparency & Frosted Glass
 
-If you ever wish to return to standard Breeze:
+If you prefer transparent panels and floating dialogs with KWin Blur instead of opaque surfaces:
 
-1. In **System Settings**, select the default **Breeze** (or **Breeze Dark**) Global Theme and standard wallpapers.
-2. Remove the NoxForge files:
-   * **Fedora**: `sudo dnf remove --no-autoremove noxforge`
-   * **Arch**: `sudo pacman -R noxforge`
-   * **Portable**: `./scripts/uninstall.sh --user`
+```bash
+# Apply the recommended frosted glass preset (78% opacity with KWin blur):
+noxforge-opacity --preset frost
 
-Neither removal path ever deletes user configuration files or disturbs unrelated dependencies.
+# Or launch the interactive Qt 6 graphical configurator with live preview:
+noxforge-opacity --gui
+```
+
+To revert transparency back to standard factory opacity at any time:
+```bash
+noxforge-opacity --reset
+```
+
+---
+
+## 6. Verifying Palette Synchronization
+
+Ensure your active selections across Plasma Style, Color Scheme, Aurorae, and Wallpapers are fully aligned:
+
+```bash
+noxforge-doctor
+```
+
+If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. To view non-destructive CLI commands to align your desktop to either palette:
+```bash
+noxforge-doctor --remediation-plan
+```

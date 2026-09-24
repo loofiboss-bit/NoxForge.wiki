@@ -8,16 +8,20 @@ Window management aesthetics and ergonomics in NoxForge are governed by the **Au
 
 ## 1. Aurorae Window Decoration
 
-The NoxForge Aurorae theme balances ultra-compact vertical density with clear visual hierarchy between active and inactive windows.
+NoxForge provides two dedicated Aurorae window decoration packages:
+* `io.github.loofiboss.noxforge.desktop` (Graphite)
+* `io.github.loofiboss.noxforge.obsidian.desktop` (True Obsidian OLED)
+
+The decoration balances ultra-compact vertical density with clear visual hierarchy between active and inactive windows.
 
 ### Physical Metrics & Layout
 * **Titlebar Height**: 26px compact profile to maximize vertical screen real estate for application content.
+* **Border Geometry & v12.0.1 Precision Fix**: Employs a solid, razor-sharp 6px border. Synthetic shadows are disabled and padding is explicitly zeroed, eliminating awkward thick black borders on modern KWin Wayland sessions.
 * **Active Indicator**: A distinct 12×2px electric-lime (`#A3FF47`) rail positioned at the top-left of the active titlebar, paired with the Forge Notch chamfer.
 * **1px Perimeter Outline**:
   * **Active Windows**: Rendered with a crisp 1px perimeter border using `edgeHighlight` (`#4B606A`).
-  * **Inactive Windows**: Border transitions to `outlineMuted` (`#354852`), while titlebar background shifts to `surfaceSunken` (`#10191F`).
+  * **Inactive Windows**: Border transitions to `outlineMuted` (`#354852`), while titlebar background shifts to `surfaceSunken` (`#10191F` in Graphite, `#05080A` in Obsidian).
   * *Why this matters*: Dark application windows against dark desktop backgrounds can easily blur together without an edge boundary. This 1px border guarantees window boundary definition under all lighting conditions.
-* **Ambient Drop Shadows**: Soft, diffused elevation metrics provide separation without high-contrast colored glow or compositor lag.
 
 ### Titlebar Controls & Button States
 The window button set covers Minimize, Maximize/Restore, and Close:
@@ -25,11 +29,18 @@ The window button set covers Minimize, Maximize/Restore, and Close:
 * **Hover & Press Feedback**: Transitions smoothly within 120ms (`productiveMs`).
 * **Close Button Discipline**: The Close button remains neutral white/gray during idle state; it lights up in semantic red (`negative` `#FF6B7A`) only when hovered or pressed.
 
+### Titlebar Opacity Tuning
+Window titlebar transparency can be adjusted in lockstep with desktop panels using the `noxforge-opacity` tool:
+```bash
+# Apply frosted glass to both panels and titlebars:
+noxforge-opacity --preset frost --aurorae
+```
+
 ---
 
 ## 2. KWin TabBox (Task Switcher)
 
-The NoxForge Alt+Tab task switcher provides instantaneous, flicker-free window cycling.
+The NoxForge Alt+Tab task switcher (`io.github.loofiboss.noxforge.desktop`) provides instantaneous, flicker-free window cycling.
 
 ### Design Principles
 * **Text & Icon Focus**: Uses KWin's authoritative caption, application icon, and minimized status roles. It intentionally avoids fragile or blurry live thumbnail previews that consume unnecessary memory and compositor cycles.

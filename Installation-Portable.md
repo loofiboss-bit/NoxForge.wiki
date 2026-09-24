@@ -1,4 +1,4 @@
-# Portable User-Local Installation (NoxForge 12.0.0)
+# Portable User-Local Installation (NoxForge 13.0.2)
 
 The **Portable Edition** allows you to install NoxForge completely within your user directory (`$HOME/.local/share/`) without requiring root permissions, `sudo`, or package managers.
 
@@ -19,11 +19,11 @@ To ensure complete reversibility and stability without root:
 ## 2. Installation Steps
 
 ### Step 1: Download & Extract
-Download the portable archive (`noxforge-*-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
+Download the portable archive (`noxforge-13.0.2-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
 
 ```bash
 # Extract the portable bundle
-tar -xJf noxforge-12.0.0-portable.tar.xz
+tar -xJf noxforge-13.0.2-portable.tar.xz
 cd noxforge
 ```
 
@@ -42,15 +42,15 @@ The script will list the exact target directories inside `~/.local/share/` and v
 ```
 
 This installs:
-* Look-and-Feel package to `~/.local/share/plasma/look-and-feel/`
-* Plasma Style to `~/.local/share/plasma/desktoptheme/`
-* Color scheme to `~/.local/share/color-schemes/`
-* Aurorae window decoration to `~/.local/share/aurorae/themes/`
+* Look-and-Feel packages (Standard & Obsidian) to `~/.local/share/plasma/look-and-feel/`
+* Plasma Styles (Standard & Obsidian) to `~/.local/share/plasma/desktoptheme/`
+* Color schemes (`NoxForgeDark`, `NoxForgeObsidian`) to `~/.local/share/color-schemes/`
+* Aurorae window decorations to `~/.local/share/aurorae/themes/`
 * KWin TabBox switcher to `~/.local/share/kwin/tabbox/`
 * Icons and Cursors to `~/.local/share/icons/`
 * Sound theme to `~/.local/share/sounds/`
-* Wallpapers to `~/.local/share/wallpapers/`
-* Portable doctor tool to `~/.local/share/noxforge/bin/noxforge-doctor`
+* Wallpapers (Forge, Quiet, Ultrawide, Obsidian, Obsidian Ultrawide) to `~/.local/share/wallpapers/`
+* Portable tools (`noxforge-doctor`, `noxforge-opacity`) to `~/.local/share/noxforge/bin/`
 
 ---
 
@@ -73,19 +73,34 @@ The doctor intentionally marks native Qt style and login manager integrations as
 
 ## 4. Activating in System Settings
 
-Open **System Settings** and activate:
-1. **Global Theme** → **NoxForge**
-2. **Application Style** → **Breeze**
-3. **Plasma Style** → **NoxForge**
-4. **Colors** → **NoxForge Dark**
-5. **Window Decorations** → **NoxForge**
-6. **Icons** → **NoxForge**
-7. **Cursors** → **NoxForge-Cursors**
-8. **Wallpaper** → **NoxForge Forge** or **NoxForge Quiet**
+Open **System Settings** and activate either the Graphite or Obsidian palette:
+
+* **Global Theme** → **NoxForge** or **NoxForge Obsidian**
+* **Application Style** → **Breeze**
+* **Plasma Style** → **NoxForge** or **NoxForge Obsidian**
+* **Colors** → **NoxForge Dark** or **NoxForge Obsidian**
+* **Window Decorations** → **NoxForge** or **NoxForge Obsidian**
+* **Icons** → **NoxForge**
+* **Cursors** → **NoxForge-Cursors**
+* **Wallpaper** → Choose your preferred NoxForge wallpaper
 
 ---
 
-## 5. Clean & Precise Uninstallation
+## 5. Adjusting Transparency
+
+The portable bundle includes `noxforge-opacity`:
+
+```bash
+# Apply frosted glass preset:
+"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-opacity" --preset frost
+
+# Or launch the graphical configurator:
+"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-opacity" --gui
+```
+
+---
+
+## 6. Clean & Precise Uninstallation
 
 To completely remove all installed portable files without leaving orphaned directories:
 

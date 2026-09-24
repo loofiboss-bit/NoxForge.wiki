@@ -11,7 +11,44 @@ This section addresses common scenarios, system behaviors, and resolutions when 
 
 ---
 
-### 2. System Settings does not refresh or show newly installed components
+### 2. My transparency changes via `noxforge-opacity` aren't visible or look unblurred
+**Answer**:
+1. **Compositor Blur Disabled**: Transparency requires KDE's Blur effect to produce frosted glass.
+   * Open **System Settings** → **Window Management** (or **Workspace Behavior**) → **Desktop Effects**.
+   * Ensure **Blur** is checked and active.
+2. **Stale SVG Cache**: If Plasma fails to reload SVG pixmaps immediately:
+   ```bash
+   rm -f ~/.cache/plasma_theme_*.kcache ~/.cache/plasma-svgelements-*
+   # Refresh Plasma shell
+   qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.refreshTheme 2>/dev/null || true
+   ```
+3. **Reset**: To restore factory opacity at any time:
+   ```bash
+   noxforge-opacity --reset
+   ```
+
+---
+
+### 3. How do I resolve `palette-desynchronization` reported by `noxforge-doctor`?
+**Answer**:
+* **Cause**: You have mixed selections between the standard Graphite palette and the Obsidian OLED palette (e.g. using `NoxForgeDark` color scheme with `io.github.loofiboss.noxforge.obsidian.desktop` Plasma Style).
+* **Resolution**: Run the doctor with `--remediation-plan`:
+  ```bash
+  noxforge-doctor --remediation-plan
+  ```
+  The doctor will output copy-pasteable CLI commands to align all surfaces (Color Scheme, Plasma Style, Aurorae, Splash, and Wallpaper) to either Standard or Obsidian.
+
+---
+
+### 4. `noxforge-doctor` reports `[info: duplicate-customized]` — is my system broken?
+**Answer**:
+* **No, your system is healthy!**
+* When you run `noxforge-opacity`, it writes customized theme SVGs to your user directory (`~/.local/share/plasma/desktoptheme/`) so that system files in `/usr/share/` remain pristine and pass package verification (`rpm -V`).
+* Doctor Schema 6 recognizes these customized user SVGs, labels them `duplicate-customized` (informational), and keeps your overall edition status as **`ok`**.
+
+---
+
+### 5. System Settings does not refresh or show newly installed components
 **Answer**: KDE Plasma maintains an internal cache (`ksycoca6`) for themes, icons, and service desktop files.
 * Close and re-open **System Settings**.
 * If components still do not appear, refresh the cache in terminal:
@@ -22,17 +59,17 @@ This section addresses common scenarios, system behaviors, and resolutions when 
 
 ---
 
-### 3. My login screen didn't change after installing on Fedora 44
+### 6. My login screen didn't change after installing on Fedora 44
 **Answer**: Fedora 44 uses **Plasma Login Manager (PLM)** by default. Upstream PLM does not support third-party custom QML greeters and NoxForge does not modify root configuration files automatically.
 * To apply the NoxForge login aesthetic:
   1. Open **System Settings** → **Colors & Themes** → **Login Screen**.
   2. Select the installed **NoxForge Quiet** wallpaper at:
-     `/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png`
+     `/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png` (or **NoxForge Obsidian**).
   3. Click **Apply**.
 
 ---
 
-### 4. `noxforge-doctor` reports a "mixed" edition state
+### 7. `noxforge-doctor` reports a "mixed" edition state
 **Answer**: If your report contains:
 ```text
 Edition: mixed (action-required)
@@ -45,7 +82,7 @@ Issue: widgetStyle=NoxForge is active but native plugin is not discovered.
 
 ---
 
-### 5. What should I do if the doctor reports `duplicate-conflict`?
+### 8. What should I do if the doctor reports `duplicate-conflict`?
 **Answer**:
 * **Cause**: You have an older version of NoxForge installed in your user directory (`~/.local/share/`) and a newer version installed in the system directory (`/usr/share/`). Because user paths take priority, Plasma is loading the outdated user copy.
 * **Resolution**:
@@ -57,17 +94,27 @@ Issue: widgetStyle=NoxForge is active but native plugin is not discovered.
 
 ---
 
-### 6. Does NoxForge support X11?
+### 9. How do I enable NoxForge themes in Flatpak applications?
+**Answer**:
+By default, sandboxed Flatpaks cannot access host theme directories. Run:
+```bash
+flatpak override --user --filesystem=xdg-data/themes:ro
+```
+This grants Flatpak applications read-only access to `/usr/share/themes/` and `~/.local/share/themes/`.
+
+---
+
+### 10. Does NoxForge support X11?
 **Answer**: NoxForge is built and tested specifically for **Wayland**. While static files (such as colors, icons, and Aurorae window frames) may render under X11, modern features—including fractional scaling, cursor hotspot precision, and fluid motion transitions—are targeted exclusively for Wayland compositors.
 
 ---
 
-### 7. Why didn't NoxForge change my panel or widget layout?
+### 11. Why didn't NoxForge change my panel or widget layout?
 **Answer**: NoxForge preserves your customized workflow. Applying the Global Theme will not overwrite, reorder, or delete your panels or widgets unless you explicitly check the option **"Desktop and window layout"** in the Global Theme dialog.
 
 ---
 
-### 8. How do I verify that installed files haven't been tampered with?
+### 12. How do I verify that installed files haven't been tampered with?
 * On **Fedora**: Run `rpm -V noxforge`. Zero output indicates full cryptographic integrity.
 * On **Arch**: Run `pacman -Qk noxforge`.
 * On any edition: Run `noxforge-doctor --json`.

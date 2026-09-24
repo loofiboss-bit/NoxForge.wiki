@@ -1,17 +1,17 @@
-# Installing NoxForge 12.0.0 on Fedora 44 KDE
+# Installing NoxForge 13.0.2 on Fedora 44 KDE
 
-NoxForge 12.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 13.0.2 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the native Qt 6 application style (`libnoxforge6.so`), all desktop theme components, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, and the system diagnostic CLI `noxforge-doctor`.
+The RPM package provides the runtime-adaptive Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, and the system diagnostic CLI `noxforge-doctor`.
 
 The matching source, portable, component, RPM, SRPM, qualification, and checksum
-artifacts are published in the [V12 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v12.0.0).
+artifacts are published in the [V13.0.2 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v13.0.2).
 
 ---
 
 ## 1. Installation via Fedora COPR
 
-The recommended installation method uses the maintained repository `loofitheboss/noxforge`.
+The recommended installation method uses the maintained repository `loofitheboss/noxforge`:
 
 ```bash
 # Enable the official Fedora COPR repository
@@ -29,13 +29,11 @@ Confirm the package is installed and verify that none of the installed files hav
 # Display package version and build details
 rpm -q --info noxforge
 
-# Verify file integrity against package digests
+# Verify file integrity against package digests (clean output = 100% verified)
 rpm -V noxforge
 ```
 
-The V12 package identity is `noxforge-12.0.0-1.fc44`.
-
-A clean `rpm -V` returns zero output, confirming all installed files match their cryptographic checksums.
+The V13.0.2 package identity is `noxforge-13.0.2-1.fc44`.
 
 ---
 
@@ -44,22 +42,23 @@ A clean `rpm -V` returns zero output, confirming all installed files match their
 The Fedora RPM package strictly adheres to non-destructive system engineering guidelines:
 
 * **Scriptlet-Free Design**: The RPM contains no `%post`, `%postun`, `%pre`, or `%preun` scripts that restart services, switch display managers, modify your personal `$HOME` configuration files, or rewrite existing desktop layouts.
-* **Strict Filesystem Boundaries**: All components reside strictly in standard system directories (`/usr/share/` and `/usr/lib64/`). No files are dropped in `/etc/` or user home folders.
+* **Strict Filesystem Boundaries**: All components reside strictly in standard system directories (`/usr/share/`, `/usr/bin/`, `/usr/lib64/`). No files are dropped in `/etc/` or user home folders.
 * **Preservation of Panels**: When activating the Global Theme, KDE will prompt whether to apply the theme's layout. If you have customized panels or docks, simply leave "Desktop and window layout" **unchecked**.
 
 ---
 
 ## 3. Step-by-Step Activation in Plasma System Settings
 
-After package installation completes, open **System Settings** to enable the individual components:
+After package installation completes, open **System Settings** to enable the components matching your aesthetic preference:
 
+### Graphite Experience (`#0D1419`)
 ```text
 System Settings
 ├── Colors & Themes
 │   ├── Global Theme ───────── Select "NoxForge"
 │   ├── Application Style ──── Select "NoxForge" (Qt 6 native widget style)
 │   ├── Plasma Style ───────── Select "NoxForge"
-│   ├── Colors ─────────────── Select "NoxForge Dark" (or "NoxForge Obsidian")
+│   ├── Colors ─────────────── Select "NoxForge Dark"
 │   ├── Window Decorations ─── Select "NoxForge"
 │   ├── Icons ──────────────── Select "NoxForge"
 │   ├── Cursors ────────────── Select "NoxForge-Cursors"
@@ -68,9 +67,41 @@ System Settings
     └── Desktop Background ─── Select "NoxForge Forge" or "NoxForge Quiet"
 ```
 
+### True Obsidian OLED Experience (`#000000`)
+```text
+System Settings
+├── Colors & Themes
+│   ├── Global Theme ───────── Select "NoxForge Obsidian"
+│   ├── Application Style ──── Select "NoxForge" (dynamically adapts to pure black)
+│   ├── Plasma Style ───────── Select "NoxForge Obsidian"
+│   ├── Colors ─────────────── Select "NoxForge Obsidian"
+│   ├── Window Decorations ─── Select "NoxForge Obsidian"
+│   ├── Icons ──────────────── Select "NoxForge"
+│   ├── Cursors ────────────── Select "NoxForge-Cursors"
+│   └── System Sounds ──────── Select "NoxForge"
+└── Wallpaper
+    └── Desktop Background ─── Select "NoxForge Obsidian"
+```
+
 ---
 
-## 4. Fedora 44 Login Screen (PLM & SDDM)
+## 4. Fine-Tuning Transparency & Frosted Glass
+
+The RPM package installs `noxforge-opacity` directly into `/usr/bin/noxforge-opacity` along with the desktop launcher entry `io.github.loofiboss.noxforge.opacity.desktop`:
+
+* Launch from your application menu or terminal:
+  ```bash
+  noxforge-opacity --gui
+  ```
+* Or apply the recommended frosted glass preset via CLI:
+  ```bash
+  noxforge-opacity --preset frost
+  ```
+*(All opacity changes write safely to user-local directories below `~/.local/share/plasma/desktoptheme/`, preserving the clean state of `rpm -V noxforge`).*
+
+---
+
+## 5. Fedora 44 Login Screen (PLM & SDDM)
 
 Fedora 44 uses **Plasma Login Manager (PLM)** by default.
 
@@ -84,50 +115,32 @@ Fedora 44 uses **Plasma Login Manager (PLM)** by default.
      `/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png` (or 2560x1440).
   4. Click **Apply**.
 
-### SDDM Compatibility Theme
+### SDDM Compatibility Themes
 If your Fedora installation was upgraded from an earlier release that continues to use SDDM:
-* The SDDM theme is installed at `/usr/share/sddm/themes/NoxForge/`.
-* It can be selected directly under **System Settings** → **Login Screen (SDDM)**.
-* *Note: Having the SDDM theme installed on a system running PLM does not cause conflicts; the doctor recognizes it as an available compatibility asset.*
+* Standard and Obsidian SDDM themes are installed at `/usr/share/sddm/themes/NoxForge/` and `/usr/share/sddm/themes/NoxForgeObsidian/`.
+* They can be selected directly under **System Settings** → **Login Screen (SDDM)**.
 
 ---
 
-## 5. Verifying Installation Health
+## 6. Verifying Installation Health
 
-Run the system doctor to check all component registrations and active configurations:
+Run the system doctor to check all component registrations, palette synchronization, and active configurations:
 
 ```bash
 noxforge-doctor
 ```
 
-For automated scripts or machine-readable audits, use:
-
-```bash
-noxforge-doctor --json
+Expected output:
+```text
+NoxForge doctor: ok
+Edition: complete-system (ok)
+Login surface: plasmalogin (active, available)
+Palette synchronization: synchronized
+Package: 13.0.2-1.fc44
+Expected version: 13.0.2
 ```
 
----
-
-## 6. Upgrading, Downgrading & Removal
-
-All updates and lifecycle changes are handled cleanly through DNF:
-
-### Upgrading
+To see non-destructive suggestions if any component is misaligned:
 ```bash
-sudo dnf upgrade --refresh noxforge
+noxforge-doctor --remediation-plan
 ```
-
-### Downgrading
-```bash
-sudo dnf downgrade --refresh noxforge
-```
-
-### Clean Removal
-Before uninstalling the package, switch to a default theme (such as Breeze) in System Settings. Then remove the package:
-
-```bash
-sudo dnf remove --no-autoremove noxforge
-```
-
-> [!TIP]
-> Always use `--no-autoremove` when removing desktop components in Fedora to ensure DNF does not accidentally remove shared KDE packages that were pulled in as dependencies.

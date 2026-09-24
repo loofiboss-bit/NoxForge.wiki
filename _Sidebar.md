@@ -1,6 +1,6 @@
 ### [NoxForge Wiki](Home)
 
-**Ecosystem & App Parity · 12.0.0**
+**True Obsidian OLED Parity & Dual-Stack Architecture · 13.0.2**
 Target: Fedora 44 & Arch Linux  
 Plasma 6.7+ · Qt 6.11 · Wayland
 
@@ -10,6 +10,10 @@ Plasma 6.7+ · Qt 6.11 · Wayland
 * [Home](Home)
 * [Quick Start](Quick-Start)
 * [Visual Gallery](Gallery-and-Assets)
+
+#### 🎛️ Configuration & Tuning
+* [Opacity & Transparency Configurator](Opacity-and-Transparency-Configurator)
+* [Ecosystem & Application Parity](Ecosystem-and-Application-Themes)
 
 #### 📦 Installation Guides
 * [Fedora 44 (COPR & Complete)](Installation-Fedora)

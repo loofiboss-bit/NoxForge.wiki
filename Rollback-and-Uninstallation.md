@@ -9,7 +9,15 @@ NoxForge is engineered to be 100% reversible. Because installation never alters 
 > [!IMPORTANT]
 > Always restore a standard theme (such as Breeze) in **System Settings** before deleting package files. Removing active theme assets from disk while your session is running may cause Plasma to fall back abruptly to unstyled widgets.
 
-### Step 1: Revert Desktop Settings
+### Step 1: Reset Opacity Overrides (If Used)
+If you customized transparency levels using `noxforge-opacity`, reset them to clean up user-local SVG overrides before removing packages:
+
+```bash
+noxforge-opacity --reset
+```
+*(Alternatively, delete `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge*.desktop/`).*
+
+### Step 2: Revert Desktop Settings
 Open **System Settings** and re-select standard KDE defaults:
 1. **Global Theme** → Select **Breeze** or **Breeze Dark**.
 2. **Application Style** → Select **Breeze**.
@@ -51,6 +59,6 @@ The uninstaller reads `$XDG_DATA_HOME/noxforge/manifest.json` and cleanly delete
 
 ## 3. Configuration Verification
 
-Because NoxForge never injects scripts into your user profile:
+Because NoxForge never injects hidden scripts into your user profile:
 * Your KDE configuration files (`~/.config/kdeglobals`, `~/.config/plasmarc`, etc.) remain clean.
 * There are no orphaned daemon services, cron jobs, or persistent background tasks left behind.
