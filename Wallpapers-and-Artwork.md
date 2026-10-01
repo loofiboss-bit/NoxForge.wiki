@@ -6,7 +6,7 @@ All NoxForge wallpapers and visual assets are original works authored from vecto
 
 ## 1. Shipped Wallpaper Collection
 
-Version 13 provides five official wallpaper packages covering both standard 16:9 displays and panoramic 21:9 ultrawides across both color palettes:
+Version 14 provides five official wallpaper packages covering both standard 16:9 displays and panoramic 21:9 ultrawides across both color palettes:
 
 | Variant | Ratio | Primary Use Case | Visual Preview |
 | :--- | :---: | :--- | :---: |

@@ -18,10 +18,10 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ---
 
-## 3. Opacity & Transparency Configurator (`noxforge-opacity`)
+## 3. Unified Control Suite & Opacity Configurator
 
 ![NoxForge Opacity Configurator GUI](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/noxforge-opacity-gui.png)
-*The Qt 6 graphical interface for `noxforge-opacity`. Features real-time 60fps desktop preview with simulated frosted glass blur, live wallpaper sampling from KDE config, quick preset cards, and granular percentage sliders.*
+*The Qt 6 graphical interface for NoxForge configuration. NoxForge 14 expands this into the 3-tab Unified Control Center (`noxforge-ctl gui` / `control_center.py`) featuring Palette & Accent Matrix selection (`lime`, `cyan`, `violet`, `amber`), live 60fps desktop preview with simulated frosted glass blur, live wallpaper sampling from KDE config, quick preset cards, granular percentage sliders, and automated Day/Night diurnal scheduling.*
 
 ---
 
@@ -33,7 +33,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ### System Settings & Native Qt 6 Controls
 ![System Settings and Qt Controls](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/system-settings.png)
-*KDE System Settings rendered via the runtime-adaptive `libnoxforge6.so` Qt 6 style. Demonstrates 4px corner radii, sunken text input wells, and electric lime focus rings.*
+*KDE System Settings rendered via the runtime-adaptive `libnoxforge6.so` Qt 6 style. Demonstrates 4px corner radii, sunken text input wells, dynamic QMenu sizing, and Forge Accent focus rings.*
 
 ---
 
@@ -46,19 +46,19 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 *The application launcher maintains strict contrast and optical legibility regardless of whether Wayland compositor blur is enabled or disabled.*
 
-### Aurorae Window Decorations & Alt+Tab Switcher
+### Aurorae Window Decorations & Dual KWin TabBox Switchers
 ![Aurorae Titlebars and KWin TabBox](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/aurorae-tabbox.png)
-*Demonstrating the 26px compact titlebar, solid 6px border geometry, 12×2px active lime rail, crisp 1px perimeter outlines, soft ambient window shadows, and the centered active pill on KWin TabBox.*
+*Demonstrating the 26px compact titlebar, solid 6px border geometry, 12×2px active lime rail, crisp 1px perimeter outlines, soft ambient window shadows, and the centered active pill on KWin TabBox (available in both Graphite and Obsidian parity switchers).*
 
 ---
 
-## 6. Login & Authentication Surfaces (SDDM)
+## 6. Login (SDDM) & Native Plasma 6 Lock Screens
 
-| Standard Graphite SDDM Theme | True Obsidian OLED SDDM Theme |
+| Standard Graphite Surface | True Obsidian OLED Surface |
 | :---: | :---: |
 | ![SDDM Theme Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
-*Real QML surface captures featuring the centered login card, user monogram avatar, and clean 64px display clock.*
+*Real QML surface captures featuring the centered login card, user monogram avatar, clean 64px display clock, and v14 native Wayland lock screens (`contents/lockscreen/LockScreen.qml`) with kinetic password focus rings.*
 
 ---
 

@@ -1,4 +1,4 @@
-# Color Schemes & Terminal Profiles (NoxForge 13.0.2)
+# Color Schemes & Terminal Profiles (NoxForge 14.0.0)
 
 NoxForge provides two complete color schemes for KDE applications and corresponding terminal color profiles for **Konsole**, designed to eliminate glare and eye strain.
 
@@ -29,19 +29,18 @@ Engineered specifically for OLED displays and extreme dark-mode enthusiasts:
 
 ---
 
-## 2. Text & Accent Tokens (Token Schema 9)
+## 2. Text & Accent Tokens (Token Schema 10)
 
 | Token | Hex Value | RGB | Role | Contrast vs Background |
 | :--- | :--- | :--- | :--- | :---: |
 | `textPrimary` | `#E8F0F2` | `232, 240, 242` | Primary reading text and labels | **16.16 : 1** (WCAG AAA) |
 | `textSecondary`| `#A6B4B9` | `166, 180, 185` | Supporting descriptions and metadata | **8.76 : 1** (WCAG AAA) |
 | `textDisabled` | `#748289` | `116, 130, 137` | Inactive / disabled elements | **3.93 : 1** (WCAG AA-Disabled) |
-| `accent` | `#A3FF47` | `163, 255, 71` | Active markers, focus rings, single primary action | **15.07 : 1** (against accentInk) |
-| `accentPressed`| `#82D936` | `130, 217, 54` | Pressed state for primary actions | **10.60 : 1** |
-| `detailCyan` | `#22D3EE` | `34, 211, 238` | Information and busy progress indicators | **8.62 : 1** |
-| `detailViolet`| `#A78BFA` | `167, 139, 250` | Rare identity counterpoint | **7.40 : 1** |
+| `accent` (Lime) | `#A3FF47` | `163, 255, 71` | Primary focus rings, active rails | **15.07 : 1** (against accentInk) |
+| `accent` (Cyan) | `#22D3EE` | `34, 211, 238` | Telemetry, busy progress indicators | **8.62 : 1** |
+| `accent` (Violet)| `#A78BFA` | `167, 139, 250` | Restrained aesthetic counterpoint | **7.40 : 1** |
+| `accent` (Amber) | `#FBBF24` | `251, 191, 36` | Warm alerts, cautionary markers | **11.20 : 1** |
 | `negative` | `#FF6B7A` | `255, 107, 122` | Errors and destructive confirmations | **5.67 : 1** |
-| `neutral` | `#FBBF24` | `251, 191, 36` | Warnings and cautionary states | **11.20 : 1** |
 
 ---
 
@@ -74,6 +73,16 @@ NoxForge ships two dedicated `.colorscheme` files for KDE's Konsole terminal emu
 
 ---
 
-## 4. Ecosystem & Cross-Application Parity
+## 4. Rapid CLI Palette & Accent Switching
 
-For setup guides covering GTK 3/4, VS Code, Cursor, Neovim (Lua), Helix (TOML), Kate, and Wayland terminals (Ghostty, Alacritty, Kitty, Foot), see the dedicated [Ecosystem & Application Parity Guide](Ecosystem-and-Application-Themes).
+In v14.0.0, use `noxforge-ctl` to switch color palettes and accents across your entire desktop in seconds:
+
+```bash
+# Switch to Obsidian OLED
+noxforge-ctl switch obsidian
+
+# Select Forge Cyan accent
+noxforge-ctl accent cyan
+```
+
+For setup guides covering Firefox, Zed, btop, Starship, Fastfetch, Discord, GTK 3/4, VS Code, Cursor, Neovim, and Helix, see the dedicated [Ecosystem & Application Parity Guide](Ecosystem-and-Application-Themes).

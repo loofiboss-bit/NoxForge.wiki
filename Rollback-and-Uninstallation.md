@@ -1,6 +1,6 @@
 # Rollback & Clean Uninstallation
 
-NoxForge is engineered to be 100% reversible. Because installation never alters existing configuration files, rolling back or removing the theme is safe and straightforward.
+NoxForge is engineered to be 100% reversible. Because installation never alters existing configuration files destructively, rolling back or removing the theme is safe and straightforward.
 
 ---
 
@@ -9,23 +9,34 @@ NoxForge is engineered to be 100% reversible. Because installation never alters 
 > [!IMPORTANT]
 > Always restore a standard theme (such as Breeze) in **System Settings** before deleting package files. Removing active theme assets from disk while your session is running may cause Plasma to fall back abruptly to unstyled widgets.
 
-### Step 1: Reset Opacity Overrides (If Used)
-If you customized transparency levels using `noxforge-opacity`, reset them to clean up user-local SVG overrides before removing packages:
+### Step 1: Disable Day/Night Schedule (If Enabled)
+If you activated the automated diurnal schedule via `noxforge-ctl schedule`:
+```bash
+noxforge-ctl schedule --disable
+```
+This stops and disables the user systemd timer (`noxforge-schedule.timer`) and removes `~/.config/noxforge/schedule.json`.
+
+### Step 2: Reset Opacity Overrides (If Used)
+If you customized transparency levels using `noxforge-ctl opacity` or `noxforge-opacity`, reset them to clean up user-local SVG overrides before removing packages:
 
 ```bash
+noxforge-ctl opacity --reset
+# Or legacy tool:
 noxforge-opacity --reset
 ```
 *(Alternatively, delete `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge*.desktop/`).*
 
-### Step 2: Revert Desktop Settings
+### Step 3: Revert Desktop Settings
 Open **System Settings** and re-select standard KDE defaults:
 1. **Global Theme** → Select **Breeze** or **Breeze Dark**.
 2. **Application Style** → Select **Breeze**.
 3. **Window Decorations** → Select **Breeze**.
-4. **Icons** → Select **Breeze Dark** (or **Breeze**).
-5. **Cursors** → Select **Breeze**.
-6. **Wallpaper** → Choose your preferred default background.
-7. **Login Screen** → Reset to default wallpaper.
+4. **Task Switcher (TabBox)** → Select **Breeze**.
+5. **Icons** → Select **Breeze Dark** (or **Breeze**).
+6. **Cursors** → Select **Breeze**.
+7. **Screen Locking** → Select **Breeze**.
+8. **Wallpaper** → Choose your preferred default background.
+9. **Login Screen** → Reset to default wallpaper.
 
 ---
 
@@ -59,6 +70,10 @@ The uninstaller reads `$XDG_DATA_HOME/noxforge/manifest.json` and cleanly delete
 
 ## 3. Configuration Verification
 
-Because NoxForge never injects hidden scripts into your user profile:
-* Your KDE configuration files (`~/.config/kdeglobals`, `~/.config/plasmarc`, etc.) remain clean.
-* There are no orphaned daemon services, cron jobs, or persistent background tasks left behind.
+NoxForge operates strictly cleanly:
+* Once `noxforge-ctl schedule --disable` has been executed, there are no orphaned background daemons or timers.
+* Your core KDE configuration files (`~/.config/kdeglobals`, `~/.config/plasmarc`, etc.) revert safely to the selected standard theme.
+* Run `noxforge-doctor` to verify clean removal:
+```bash
+noxforge-doctor
+```

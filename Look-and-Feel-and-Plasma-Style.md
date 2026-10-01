@@ -1,8 +1,8 @@
-# Look-and-Feel & Plasma Style
+# Look-and-Feel & Plasma Style (NoxForge 14.0.0)
 
 The shell visual experience of NoxForge is driven by two tightly coupled components: the **Global Theme (Look-and-Feel)** and the **Plasma Style (Desktop Theme)**.
 
-Version 13 provides full dual-stack parity, shipping dedicated packages for both **Standard Graphite** and **True Obsidian OLED**.
+Version 14 delivers complete dual-stack architectural parity across both **Standard Graphite** and **True Obsidian OLED**, introducing native Wayland Lock Screens with kinetic password focus.
 
 ---
 
@@ -15,6 +15,15 @@ NoxForge ships two coordinated Look-and-Feel packages:
 | Standard Graphite Look-and-Feel | True Obsidian OLED Look-and-Feel |
 | :---: | :---: |
 | ![Global Theme Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-fullscreen.png) | ![Global Theme Obsidian Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-obsidian-fullscreen.png) |
+
+### Native Plasma 6 / Wayland Lock Screen (Total Immersion)
+Starting in **v14.0.0**, both Look-and-Feel packages implement custom, Wayland-native lock screens (`contents/lockscreen/LockScreen.qml`):
+* **OLED & Graphite Canvases**: The Obsidian variant features a pure pitch-black background (`#000000`), turning off OLED pixels entirely; the Graphite variant maintains deep slate tones (`#0D1419`).
+* **Centered Time & Date Typography**: Clean, stable numeric layout engineered with fixed horizontal metrics to prevent layout shifts or visual jitter as time ticks.
+* **Kinetic Password Input Ring**: The password input field is bounded by a high-contrast Electric Lime (`#A3FF47`) focus ring that expands smoothly when focused and pulses subtly during authentication errors.
+* **Continuous-Path Brand Geometry**: Incorporates the official vector `NoxForgeLockup.svg` and `NoxForgeMark.svg` assets directly in vector format.
+* **MPRIS Media Playback Controls**: Compact, non-intrusive playback controls that blend into the canvas when audio or video is playing in the background.
+* **Motion & Accessibility**: Strictly governed by `MotionPolicy.qml` (Tokens Schema 10), respecting KDE's global animation duration settings and immediately collapsing to 0ms when reduced motion is requested.
 
 ### Splash Screen
 The splash screen choreographs the desktop entry sequence:
@@ -54,14 +63,14 @@ A cornerstone of the NoxForge engineering discipline is **compositor independenc
 
 ## 3. Transparency & Opacity Customization
 
-While NoxForge ships with high default opacity (94%–98%) to guarantee contrast on OLED and dark displays, users can freely customize transparency levels using the **NoxForge Opacity Configurator** (`noxforge-opacity`).
+While NoxForge ships with high default opacity (94%–98%) to guarantee contrast on OLED and dark displays, users can freely customize transparency levels using the **NoxForge Control Center** or `noxforge-opacity`:
 
 ```bash
 # Dial in recommended frosted glass (78% opacity):
-noxforge-opacity --preset frost
+noxforge-ctl opacity --preset frost
 
-# Launch the real-time 60fps GUI:
-noxforge-opacity --gui
+# Or launch the graphical Control Center:
+noxforge-ctl gui
 ```
 
 See the full [Opacity & Transparency Configurator Manual](Opacity-and-Transparency-Configurator) for presets, slider controls, and cache invalidation details.

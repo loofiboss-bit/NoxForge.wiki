@@ -1,4 +1,4 @@
-# Building NoxForge 13.0.2 from Source & Developer Reference
+# Building NoxForge 14.0.0 from Source & Developer Reference
 
 This guide covers building NoxForge from source, running the test suites, verifying contracts, and assembling release packages.
 
@@ -58,20 +58,25 @@ The compiled runtime-adaptive Qt 6 style plugin will be emitted at:
 NoxForge enforces strict mechanical verification across all assets:
 
 ### 1. Master Repository Validation
-Validates design token parity, XML/JSON schema consistency, and asset presence:
+Validates design token parity (Schema 10), XML/JSON schema consistency, lock screen QML contracts, and asset presence:
 ```bash
 python3 scripts/validate.py
 ```
 
 ### 2. Offscreen CTest Suite
-Executes 72 headless offscreen test cases evaluating widget painting, state switches, and geometry:
+Executes headless offscreen test cases evaluating widget painting, state switches, dynamic QMenu sizing, and geometry:
 ```bash
 ctest --test-dir build --output-on-failure
 ```
 
 ### 3. Contract Tests (Pytest)
+Executes comprehensive regression and contract verification including v14 contracts:
 ```bash
+# Run full suite
 pytest tests/
+
+# Target v14-specific contracts
+pytest tests/test_v14_contracts.py
 ```
 
 ### 4. Release Phase Gate Check
@@ -82,18 +87,29 @@ python3 scripts/release-check.py --skip-rpm
 
 ---
 
-## 4. Testing the Opacity Configurator
+## 4. Testing the Unified Control Suite & Tools
 
-Verify both CLI and Qt 6 GUI configurator components:
+Verify both the new unified CLI, Control Center GUI, and opacity tools in-tree:
 
 ```bash
-# Test CLI utility in-tree:
-tools/noxforge-opacity --status
+# Test Unified Control CLI in-tree:
+python3 tools/noxforge-ctl --status
+python3 tools/noxforge-ctl --help
 
-# Test dry-run preset application:
+# Test dry-run profile switch:
+python3 tools/noxforge-ctl switch obsidian --dry-run
+
+# Test accent matrix adjustment:
+python3 tools/noxforge-ctl accent cyan --dry-run
+
+# Launch the unified 3-tab Qt 6 Control Center:
+python3 tools/control_center.py
+
+# Test Opacity CLI utility:
+tools/noxforge-opacity --status
 tools/noxforge-opacity --preset frost --dry-run
 
-# Run the Qt 6 GUI:
+# Run legacy standalone opacity GUI:
 python3 tools/opacity_gui.py
 ```
 
@@ -107,8 +123,11 @@ You can test installing to a temporary staging root without affecting your activ
 # Install to local staging folder
 DESTDIR="$PWD/stage" cmake --install build
 
-# Inspect the staged filesystem using the doctor
+# Inspect the staged filesystem using the doctor (Schema 7)
 python3 tools/noxforge-doctor --root "$PWD/stage" --json
+
+# Test repair dry-run on staged files:
+python3 tools/noxforge-doctor --root "$PWD/stage" --apply-sync graphite --dry-run
 ```
 
 ---
@@ -118,7 +137,7 @@ python3 tools/noxforge-doctor --root "$PWD/stage" --json
 To generate the complete set of release packages (portable bundle, store packages, and source tarball):
 
 ```bash
-# Build portable archive:
+# Build portable archive (noxforge-14.0.0-portable.tar.xz):
 ./packaging/portable/build-portable.sh
 
 # Build store modular component packages:

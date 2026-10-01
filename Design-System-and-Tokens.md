@@ -1,17 +1,18 @@
-# Design System & Tokens (Schema 9)
+# Design System & Tokens (Schema 10)
 
-The **NoxForge Design System** defines the authoritative rules, tokens, and metrics governing every component across the desktop. It is codified in `design/tokens.json` (Tokens Schema 9) and mechanically enforced across C++, QML, SVG, CSS, and editor formats.
+The **NoxForge Design System** defines the authoritative rules, tokens, and metrics governing every component across the desktop. It is codified in `design/tokens.json` (Tokens Schema 10) and mechanically enforced across C++, QML, SVG, CSS, and editor formats.
 
 ---
 
-## 1. Design Character: Dual-Stack Parity
+## 1. Design Character: Dual-Stack Parity & Accent Matrix
 
 The system balances industrial restraint with tactical precision:
 * **Dual Palette Foundations**: Offers two locked palette targets: **Standard Graphite** (`#0D1419` base) for deep layered contrast, and **True Obsidian OLED** (`#000000` base) where individual OLED pixels turn off completely.
-* **Disciplined Accent**: Electric lime (`#A3FF47`) acts exclusively as a high-priority signal: keyboard focus, the single primary action in a dialog, and active selection markers. It is never used as an ambient fill or decorative background.
+* **The Forge Accent Matrix (Schema 10)**: Four curated tactical accents (`lime`, `cyan`, `violet`, `amber`) and dynamic system accent mapping. Accents serve strictly as functional signals: keyboard focus rings, active rails, toggle pills, and primary actions.
 * **The Forge Notch**: A signature 4px 45° chamfered detail applied to top-left corners of active, focused, or branded surfaces.
-* **Compositor Independence**: All UI elements maintain strict WCAG AAA legibility even when compositor effects (such as background blur) are disabled.
-* **Cross-Application Authority**: Schema 9 governs KDE Plasma, Qt 6, GTK 3/4, KSyntaxHighlighting, VS Code/Cursor, Neovim (Lua), Helix (TOML), and Wayland terminals (Ghostty, Alacritty, Kitty, Foot).
+* **Compositor Independence**: All UI elements maintain strict WCAG AAA/AA legibility even when compositor effects (such as background blur) are disabled.
+* **Dynamic Qt 6 Sizing**: Dynamic QMenu and menubar geometry layout tokens prevent label clipping or truncation across fractional scaling factors (100% to 200%).
+* **Cross-Application Authority**: Governs KDE Plasma, Qt 6, GTK 3/4, KSyntaxHighlighting, VS Code/Cursor, Zed Editor, Neovim (Lua), Helix (TOML), btop, Starship, Fastfetch, Discord, and Wayland terminals (Ghostty, Alacritty, Kitty, Foot).
 
 ---
 
@@ -34,9 +35,26 @@ The system balances industrial restraint with tactical precision:
 
 ---
 
-## 3. Opacity & Transparency Tokens
+## 3. The Forge Accent Matrix (Schema 10)
 
-Codified in `tokens.json` to configure `noxforge-opacity` presets:
+Token Schema 10 formally specifies the Accent Matrix across four curated palettes, with strict color pairs for soft backgrounds, pressed actions, and muted indicators:
+
+| Accent Key | Name | Primary Accent (`accent`) | Pressed (`accentPressed`) | Soft Surface (`accentSoft`) | Muted Indicator (`accentMuted`) | Primary Role |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`lime`** *(default)* | Electric Lime | `#A3FF47` | `#82D936` | `#243528` | `#71994F` | High-priority tactical focus, active tabs & rails |
+| **`cyan`** | Forge Cyan | `#22D3EE` | `#06B6D4` | `#163842` | `#0E7490` | Technical telemetry, indeterminate progress, links |
+| **`violet`** | Cyber Violet | `#A78BFA` | `#8B5CF6` | `#2E2447` | `#6D28D9` | Restrained aesthetic counterpoint, special tags |
+| **`amber`** | Molten Amber | `#FBBF24` | `#F59E0B` | `#3E3019` | `#B45309` | Warm tactical alerts, build warnings, attention |
+
+Dynamic adaptation:
+* The native Qt 6 style plugin checks the `NOXFORGE_ACCENT` environment variable, `kdeglobals [General] AccentColor`, or `QPalette::Highlight` to automatically select the matching matrix entry at runtime.
+* Setting `noxforge-ctl accent [lime|cyan|violet|amber|system]` instantly switches the accent across all supported components.
+
+---
+
+## 4. Opacity & Transparency Tokens
+
+Codified in `tokens.json` to configure `noxforge-opacity` and Control Center presets:
 
 | Opacity Preset | Panel Value | Dialogs & Menus | Widgets & Popups | Tooltips | Recommended Use |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -48,27 +66,13 @@ Codified in `tokens.json` to configure `noxforge-opacity` presets:
 
 ---
 
-## 4. Accent Budget & Semantic Colors
-
-| Token | Hex Value | Role | Usage Constraints |
-| :--- | :--- | :--- | :--- |
-| **`accent`** | `#A3FF47` | Electric Lime | Focus rings, active rails, max 1 primary button per group |
-| **`accentPressed`**| `#82D936` | Darker Lime | Active button pressed state (90ms) |
-| **`accentSoft`** | `#243528` | Deep Olive | Low-contrast background behind lime glyphs |
-| **`detailCyan`** | `#22D3EE` | Technical Cyan | Indeterminate busy spinners and informational pips |
-| **`detailViolet`**| `#A78BFA` | Restrained Violet| Rare identity accent counterpoint |
-| **`negative`** | `#FF6B7A` | Semantic Red | Destructive buttons (on hover/press), error prompts |
-| **`neutral`** | `#FBBF24` | Warning Amber | Non-critical alerts and caution states |
-
----
-
 ## 5. Contrast Contract & WCAG Compliance
 
-All semantic pairs are calculated from locked sRGB coordinates, meeting or exceeding WCAG guidelines:
+All semantic pairs are calculated from locked sRGB coordinates, meeting or exceeding WCAG guidelines across both Graphite and Obsidian surfaces:
 
 | Semantic Pair | Foreground / Background | Contrast Ratio | Minimum Standard | Compliance Status |
 | :--- | :--- | :---: | :---: | :---: |
-| `primary-on-canvas` | `textPrimary` / `background` | **16.16 : 1** (Standard) / **21.0 : 1** (Obsidian) | 7.0 : 1 | **WCAG AAA** Pass |
+| `primary-on-canvas` | `textPrimary` / `background` | **16.16 : 1** (Graphite) / **21.0 : 1** (Obsidian) | 7.0 : 1 | **WCAG AAA** Pass |
 | `primary-on-sunken` | `textPrimary` / `surfaceSunken` | **15.65 : 1** | 7.0 : 1 | **WCAG AAA** Pass |
 | `primary-on-surface`| `textPrimary` / `surface` | **14.76 : 1** | 7.0 : 1 | **WCAG AAA** Pass |
 | `primary-on-control`| `textPrimary` / `surfaceRaised` | **13.49 : 1** | 7.0 : 1 | **WCAG AAA** Pass |
@@ -92,6 +96,7 @@ All semantic pairs are calculated from locked sRGB coordinates, meeting or excee
   * Active focus ring: `2 px` inside control bounds
 * **Forge Notch**: 4 px diagonal chamfer at the top-left corner.
 * **Control Heights**: Standard buttons `32 px`; Prominent dialog actions `36 px`.
+* **Dynamic QMenu Layout**: Dynamic horizontal and vertical action metrics prevent text truncation across fractional display scales (100% to 200%).
 
 ---
 
@@ -106,4 +111,4 @@ Motion in NoxForge feels machined: instant response, controlled linear accelerat
 | **`productiveMs`**| `120 ms` | Hover state changes, toggle switches |
 | **`selectionMs`** | `140 ms` | Tab switching, Alt+Tab window selection |
 | **`containerMs`** | `180 ms` | Context menu open/close, dropdown reveal |
-| **`expressiveMs`**| `260 ms` | Splash screen entry choreography |
+| **`expressiveMs`**| `260 ms` | Splash screen & lock screen entry choreography |

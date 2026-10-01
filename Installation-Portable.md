@@ -1,4 +1,4 @@
-# Portable User-Local Installation (NoxForge 13.0.2)
+# Portable User-Local Installation (NoxForge 14.0.0)
 
 The **Portable Edition** allows you to install NoxForge completely within your user directory (`$HOME/.local/share/`) without requiring root permissions, `sudo`, or package managers.
 
@@ -19,11 +19,11 @@ To ensure complete reversibility and stability without root:
 ## 2. Installation Steps
 
 ### Step 1: Download & Extract
-Download the portable archive (`noxforge-13.0.2-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
+Download the portable archive (`noxforge-14.0.0-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
 
 ```bash
 # Extract the portable bundle
-tar -xJf noxforge-13.0.2-portable.tar.xz
+tar -xJf noxforge-14.0.0-portable.tar.xz
 cd noxforge
 ```
 
@@ -42,15 +42,15 @@ The script will list the exact target directories inside `~/.local/share/` and v
 ```
 
 This installs:
-* Look-and-Feel packages (Standard & Obsidian) to `~/.local/share/plasma/look-and-feel/`
+* Look-and-Feel packages (Standard & Obsidian with native Lock Screens) to `~/.local/share/plasma/look-and-feel/`
 * Plasma Styles (Standard & Obsidian) to `~/.local/share/plasma/desktoptheme/`
 * Color schemes (`NoxForgeDark`, `NoxForgeObsidian`) to `~/.local/share/color-schemes/`
 * Aurorae window decorations to `~/.local/share/aurorae/themes/`
-* KWin TabBox switcher to `~/.local/share/kwin/tabbox/`
+* KWin TabBox switchers (Standard & Obsidian) to `~/.local/share/kwin/tabbox/`
 * Icons and Cursors to `~/.local/share/icons/`
 * Sound theme to `~/.local/share/sounds/`
 * Wallpapers (Forge, Quiet, Ultrawide, Obsidian, Obsidian Ultrawide) to `~/.local/share/wallpapers/`
-* Portable tools (`noxforge-doctor`, `noxforge-opacity`) to `~/.local/share/noxforge/bin/`
+* Portable tools (`noxforge-ctl`, `noxforge-doctor`, `noxforge-opacity`) to `~/.local/share/noxforge/bin/`
 
 ---
 
@@ -71,15 +71,26 @@ The doctor intentionally marks native Qt style and login manager integrations as
 
 ---
 
-## 4. Activating in System Settings
+## 4. Activating Desktop Profiles
 
-Open **System Settings** and activate either the Graphite or Obsidian palette:
+You can activate your profile using the portable `noxforge-ctl` binary:
 
+```bash
+# Switch to Obsidian OLED
+"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl" switch obsidian
+
+# Select Forge Lime accent
+"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl" accent lime
+```
+
+Or open **System Settings** and activate components manually:
 * **Global Theme** → **NoxForge** or **NoxForge Obsidian**
 * **Application Style** → **Breeze**
 * **Plasma Style** → **NoxForge** or **NoxForge Obsidian**
 * **Colors** → **NoxForge Dark** or **NoxForge Obsidian**
 * **Window Decorations** → **NoxForge** or **NoxForge Obsidian**
+* **Task Switcher** → **NoxForge** or **NoxForge Obsidian**
+* **Screen Locking** → **NoxForge** or **NoxForge Obsidian**
 * **Icons** → **NoxForge**
 * **Cursors** → **NoxForge-Cursors**
 * **Wallpaper** → Choose your preferred NoxForge wallpaper
@@ -88,14 +99,11 @@ Open **System Settings** and activate either the Graphite or Obsidian palette:
 
 ## 5. Adjusting Transparency
 
-The portable bundle includes `noxforge-opacity`:
+The portable bundle includes `noxforge-ctl` and `noxforge-opacity`:
 
 ```bash
 # Apply frosted glass preset:
-"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-opacity" --preset frost
-
-# Or launch the graphical configurator:
-"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-opacity" --gui
+"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl" opacity --preset frost
 ```
 
 ---

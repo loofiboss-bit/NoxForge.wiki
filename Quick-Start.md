@@ -1,4 +1,4 @@
-# Quick Start Guide for NoxForge 13.0.2
+# Quick Start Guide for NoxForge 14.0.0
 
 This guide gets you up and running with NoxForge on your system within minutes. Choose the workflow matching your platform and requirements.
 
@@ -6,7 +6,7 @@ This guide gets you up and running with NoxForge on your system within minutes. 
 
 ## 1. Fedora 44 KDE (Complete System Edition)
 
-The complete edition installs all shell components, wallpapers, sound assets, the runtime-adaptive native Qt 6 application style (`libnoxforge6.so`), the `noxforge-opacity` configurator, and the system diagnostic CLI tool.
+The complete edition installs all shell components, wallpapers, sound assets, the dynamic native Qt 6 application style (`libnoxforge6.so`), the **NoxForge Control Center** and `noxforge-ctl` CLI, the `noxforge-opacity` configurator, and the system diagnostic CLI tool.
 
 ### Step 1: Enable the COPR Repository & Install
 ```bash
@@ -18,13 +18,16 @@ sudo dnf install --refresh noxforge
 ```
 
 ### Step 2: Verify Package Integrity & Health
-NoxForge packages never run modifying scriptlets during installation. Verify the RPM payload and run the read-only doctor:
+NoxForge packages never run modifying scriptlets during installation. Verify the RPM payload, check desktop status, and run the read-only doctor:
 ```bash
 # Verify RPM files match package checksums (zero output indicates 100% integrity)
 rpm -V noxforge
 
-# Check component discovery and health
-noxforge-doctor
+# Check theme component discovery and status
+noxforge-ctl status
+
+# Run diagnostic health check
+noxforge-ctl doctor
 ```
 
 Expected output:
@@ -55,7 +58,8 @@ sudo pacman -U noxforge-*.pkg.tar.zst
 
 ### Step 2: Verify Health
 ```bash
-noxforge-doctor
+noxforge-ctl status
+noxforge-ctl doctor
 ```
 
 ---
@@ -67,7 +71,7 @@ The portable edition installs cleanly into your user directory (`~/.local/share/
 ### Step 1: Extract & Test
 ```bash
 # Extract the portable archive
-tar -xJf noxforge-13.0.2-portable.tar.xz
+tar -xJf noxforge-14.0.0-portable.tar.xz
 cd noxforge
 
 # Perform a dry-run check (verifies files without writing)
@@ -85,11 +89,38 @@ cd noxforge
 
 ---
 
-## 4. Applying NoxForge in KDE System Settings
+## 4. Applying NoxForge Desktop Profiles
 
-Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. To activate NoxForge, open **System Settings**:
+Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. Starting with **v14.0.0**, you can activate and align your desktop using the unified CLI, the graphical Control Center, or standard KDE System Settings:
 
-### Option A: Standard Graphite Theme (`#0D1419`)
+### Option A: Unified Orchestration (Fastest — 1 Command)
+
+Use `noxforge-ctl` to instantly synchronize all desktop surfaces (Color Scheme, Plasma Style, Aurorae, TabBox Switcher, Splash, and Lock Screen):
+
+```bash
+# Switch to True Obsidian OLED (#000000)
+noxforge-ctl switch obsidian
+
+# Or switch to Standard Graphite (#0D1419)
+noxforge-ctl switch graphite
+
+# Select your preferred accent highlight:
+noxforge-ctl accent lime       # Electric Lime (#A3FF47)
+noxforge-ctl accent cyan       # Technical Cyan (#22D3EE)
+noxforge-ctl accent violet     # Restrained Violet (#A78BFA)
+noxforge-ctl accent amber      # Forge Amber (#FBBF24)
+```
+
+Alternatively, launch the graphical interface from your application launcher or terminal:
+```bash
+noxforge-ctl gui
+```
+
+### Option B: Manual Selection in KDE System Settings
+
+Open **System Settings** to configure surfaces individually:
+
+#### Standard Graphite Theme (`#0D1419`)
 1. **Global Theme**: Select **NoxForge**.
    *(Note: Leave "Desktop and window layout" unchecked to keep your existing panel configurations).*
 2. **Application Style** (Qt):
@@ -98,17 +129,21 @@ Package installation intentionally **never applies the theme automatically** or 
 3. **Plasma Style**: Select **NoxForge**.
 4. **Color Scheme**: Select **NoxForge Dark**.
 5. **Window Decorations**: Select **NoxForge**.
-6. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
-7. **Wallpaper**: Select **NoxForge Forge** or **NoxForge Quiet**.
+6. **Task Switcher (Alt+Tab)**: Select **NoxForge**.
+7. **Screen Locking**: Select **NoxForge**.
+8. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
+9. **Wallpaper**: Select **NoxForge Forge** or **NoxForge Quiet**.
 
-### Option B: True Obsidian OLED Theme (`#000000`)
+#### True Obsidian OLED Theme (`#000000`)
 1. **Global Theme**: Select **NoxForge Obsidian**.
 2. **Application Style**: Select **NoxForge** (the Qt plugin dynamically adapts to pure black).
 3. **Plasma Style**: Select **NoxForge Obsidian**.
 4. **Color Scheme**: Select **NoxForge Obsidian**.
 5. **Window Decorations**: Select **NoxForge Obsidian**.
-6. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
-7. **Wallpaper**: Select **NoxForge Obsidian** (or **NoxForge Obsidian Ultrawide**).
+6. **Task Switcher (Alt+Tab)**: Select **NoxForge Obsidian**.
+7. **Screen Locking**: Select **NoxForge Obsidian**.
+8. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
+9. **Wallpaper**: Select **NoxForge Obsidian** (or **NoxForge Obsidian Ultrawide**).
 
 ---
 
@@ -117,29 +152,40 @@ Package installation intentionally **never applies the theme automatically** or 
 If you prefer transparent panels and floating dialogs with KWin Blur instead of opaque surfaces:
 
 ```bash
-# Apply the recommended frosted glass preset (78% opacity with KWin blur):
-noxforge-opacity --preset frost
+# Apply recommended frosted glass preset (78% opacity with KWin blur):
+noxforge-ctl opacity --preset frost
+
+# Apply to both panels and window titlebars:
+noxforge-ctl opacity --preset frost --aurorae
 
 # Or launch the interactive Qt 6 graphical configurator with live preview:
-noxforge-opacity --gui
+noxforge-ctl gui
 ```
 
 To revert transparency back to standard factory opacity at any time:
 ```bash
-noxforge-opacity --reset
+noxforge-ctl opacity --reset
 ```
 
 ---
 
-## 6. Verifying Palette Synchronization
+## 6. Verifying Palette Synchronization & One-Click Repair
 
-Ensure your active selections across Plasma Style, Color Scheme, Aurorae, and Wallpapers are fully aligned:
+Ensure your active selections across Plasma Style, Color Scheme, Aurorae, TabBox, and Wallpapers are fully aligned:
 
 ```bash
 noxforge-doctor
 ```
 
-If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. To view non-destructive CLI commands to align your desktop to either palette:
+If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. In **Schema 7**, you can automatically align all active surfaces to either palette with a single non-destructive command:
+
 ```bash
+# Align all surfaces to Obsidian OLED:
+noxforge-doctor --apply-sync obsidian
+
+# Align all surfaces to Standard Graphite:
+noxforge-doctor --apply-sync graphite
+
+# Or preview suggested shell commands without executing them:
 noxforge-doctor --remediation-plan
 ```

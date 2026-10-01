@@ -1,11 +1,11 @@
-# Installing NoxForge 13.0.2 on Fedora 44 KDE
+# Installing NoxForge 14.0.0 on Fedora 44 KDE
 
-NoxForge 13.0.2 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 14.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the runtime-adaptive Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, and the system diagnostic CLI `noxforge-doctor`.
+The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI, `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, and the system diagnostic CLI `noxforge-doctor`.
 
 The matching source, portable, component, RPM, SRPM, qualification, and checksum
-artifacts are published in the [V13.0.2 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v13.0.2).
+artifacts are published in the [V14.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v14.0.0).
 
 ---
 
@@ -31,9 +31,12 @@ rpm -q --info noxforge
 
 # Verify file integrity against package digests (clean output = 100% verified)
 rpm -V noxforge
+
+# Inspect theme discovery and desktop status
+noxforge-ctl status
 ```
 
-The V13.0.2 package identity is `noxforge-13.0.2-1.fc44`.
+The V14.0.0 package identity is `noxforge-14.0.0-1.fc44`.
 
 ---
 
@@ -47,11 +50,33 @@ The Fedora RPM package strictly adheres to non-destructive system engineering gu
 
 ---
 
-## 3. Step-by-Step Activation in Plasma System Settings
+## 3. Applying NoxForge on Fedora 44
 
-After package installation completes, open **System Settings** to enable the components matching your aesthetic preference:
+### Method A: Unified CLI / Control Center GUI (Recommended)
 
-### Graphite Experience (`#0D1419`)
+In v14, you can apply your complete visual profile across all surfaces in one command:
+
+```bash
+# Apply True Obsidian OLED across all desktop surfaces:
+noxforge-ctl switch obsidian
+
+# Or apply Standard Graphite:
+noxforge-ctl switch graphite
+
+# Select active Forge accent:
+noxforge-ctl accent lime
+```
+
+Or open the graphical interface from **Application Launcher > Settings > NoxForge Control Center**, or by running:
+```bash
+noxforge-ctl gui
+```
+
+### Method B: Step-by-Step Activation in Plasma System Settings
+
+Open **System Settings** to configure individual components:
+
+#### Graphite Experience (`#0D1419`)
 ```text
 System Settings
 ├── Colors & Themes
@@ -63,11 +88,14 @@ System Settings
 │   ├── Icons ──────────────── Select "NoxForge"
 │   ├── Cursors ────────────── Select "NoxForge-Cursors"
 │   └── System Sounds ──────── Select "NoxForge"
+├── Window Management
+│   └── Task Switcher ──────── Select "NoxForge"
+├── Screen Locking ─────────── Select "NoxForge"
 └── Wallpaper
     └── Desktop Background ─── Select "NoxForge Forge" or "NoxForge Quiet"
 ```
 
-### True Obsidian OLED Experience (`#000000`)
+#### True Obsidian OLED Experience (`#000000`)
 ```text
 System Settings
 ├── Colors & Themes
@@ -79,6 +107,9 @@ System Settings
 │   ├── Icons ──────────────── Select "NoxForge"
 │   ├── Cursors ────────────── Select "NoxForge-Cursors"
 │   └── System Sounds ──────── Select "NoxForge"
+├── Window Management
+│   └── Task Switcher ──────── Select "NoxForge Obsidian"
+├── Screen Locking ─────────── Select "NoxForge Obsidian"
 └── Wallpaper
     └── Desktop Background ─── Select "NoxForge Obsidian"
 ```
@@ -87,15 +118,15 @@ System Settings
 
 ## 4. Fine-Tuning Transparency & Frosted Glass
 
-The RPM package installs `noxforge-opacity` directly into `/usr/bin/noxforge-opacity` along with the desktop launcher entry `io.github.loofiboss.noxforge.opacity.desktop`:
+The RPM package installs `noxforge-ctl` and `noxforge-opacity` directly into `/usr/bin/`:
 
-* Launch from your application menu or terminal:
+* Launch the Control Center GUI (Opacity & Glass tab):
   ```bash
-  noxforge-opacity --gui
+  noxforge-ctl gui
   ```
 * Or apply the recommended frosted glass preset via CLI:
   ```bash
-  noxforge-opacity --preset frost
+  noxforge-ctl opacity --preset frost
   ```
 *(All opacity changes write safely to user-local directories below `~/.local/share/plasma/desktoptheme/`, preserving the clean state of `rpm -V noxforge`).*
 
@@ -122,12 +153,12 @@ If your Fedora installation was upgraded from an earlier release that continues 
 
 ---
 
-## 6. Verifying Installation Health
+## 6. Verifying Installation Health & One-Click Repair
 
 Run the system doctor to check all component registrations, palette synchronization, and active configurations:
 
 ```bash
-noxforge-doctor
+noxforge-ctl doctor
 ```
 
 Expected output:
@@ -136,11 +167,13 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 13.0.2-1.fc44
-Expected version: 13.0.2
+Package: 14.0.0-1.fc44
+Expected version: 14.0.0
 ```
 
-To see non-destructive suggestions if any component is misaligned:
+To automatically align any desynchronized surfaces:
 ```bash
+noxforge-doctor --apply-sync obsidian
+# Or preview suggested actions without modifying files:
 noxforge-doctor --remediation-plan
 ```

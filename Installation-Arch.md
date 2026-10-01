@@ -1,4 +1,4 @@
-# Installing NoxForge 13.0.2 on Arch Linux
+# Installing NoxForge 14.0.0 on Arch Linux
 
 NoxForge targets modern **Arch Linux** installations running **KDE Plasma 6.7+**, **KWin 6.7+**, and **Qt 6.11** under **Wayland**.
 
@@ -36,8 +36,8 @@ For reproducible production packaging, download the release source archive and b
 export SRCDEST="$(mktemp -d)"
 
 # Download the exact release source archive and SHA256SUMS from GitHub Releases
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v13.0.2/noxforge-13.0.2-source.tar.xz -P "$SRCDEST/"
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v13.0.2/SHA256SUMS -P "$SRCDEST/"
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v14.0.0/noxforge-14.0.0-source.tar.xz -P "$SRCDEST/"
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v14.0.0/SHA256SUMS -P "$SRCDEST/"
 
 # Verify SHA-256 checksum
 (cd "$SRCDEST" && sha256sum -c --ignore-missing SHA256SUMS)
@@ -56,16 +56,23 @@ Install the generated `.pkg.tar.zst` archive using `pacman`:
 sudo pacman -U noxforge-*.pkg.tar.zst
 ```
 
-The package manager tracks all installed files, placing the runtime-adaptive Qt 6 style at `/usr/lib/qt6/plugins/styles/libnoxforge6.so`, binaries at `/usr/bin/` (`noxforge-doctor`, `noxforge-opacity`), and shared desktop assets at `/usr/share/`.
+The package manager tracks all installed files, placing the dynamic Qt 6 style at `/usr/lib/qt6/plugins/styles/libnoxforge6.so`, binaries at `/usr/bin/` (`noxforge-ctl`, `noxforge-doctor`, `noxforge-opacity`), Control Center GUI at `/usr/share/noxforge/control_center.py`, and shared desktop assets at `/usr/share/`.
 
 ---
 
-## 4. Diagnostics & Verification
+## 4. Diagnostics & Orchestration
 
-After installation, run `noxforge-doctor` to ensure all components and palette synchronization are discovered correctly:
+After installation, inspect desktop status or activate your preferred profile in one command:
 
 ```bash
-noxforge-doctor
+# Check installed status
+noxforge-ctl status
+
+# Switch to Obsidian OLED
+noxforge-ctl switch obsidian
+
+# Run doctor diagnostic check
+noxforge-ctl doctor
 ```
 
 Expected output confirms the complete-system edition:

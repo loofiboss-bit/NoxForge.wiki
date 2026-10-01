@@ -1,6 +1,6 @@
 ### [NoxForge Wiki](Home)
 
-**True Obsidian OLED Parity & Dual-Stack Architecture · 13.0.2**
+**Dual-Palette Parity, Accent Matrix & Unified Control Suite · 14.0.0**
 Target: Fedora 44 & Arch Linux  
 Plasma 6.7+ · Qt 6.11 · Wayland
 
@@ -12,6 +12,7 @@ Plasma 6.7+ · Qt 6.11 · Wayland
 * [Visual Gallery](Gallery-and-Assets)
 
 #### 🎛️ Configuration & Tuning
+* [Unified Control Suite & CLI](Control-Center-and-Unified-CLI)
 * [Opacity & Transparency Configurator](Opacity-and-Transparency-Configurator)
 * [Ecosystem & Application Parity](Ecosystem-and-Application-Themes)
 

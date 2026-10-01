@@ -1,6 +1,6 @@
-# Ecosystem & Application Parity
+# Ecosystem & Application Parity (NoxForge 14.0.0)
 
-NoxForge extends beyond the KDE Plasma desktop shell to deliver a seamless visual experience across editors, terminals, and third-party UI toolkits.
+NoxForge extends beyond the KDE Plasma desktop shell to deliver a seamless visual experience across editors, terminals, browsers, and desktop applications.
 
 Every integration is provided in both **Standard Graphite** and **True Obsidian OLED** palettes, maintaining strict token parity, WCAG AAA text contrast, and the signature Electric Lime (`#A3FF47`) state accents.
 
@@ -39,13 +39,31 @@ flatpak override --user --filesystem=xdg-data/themes:ro
 
 ## 2. Code Editors & IDEs
 
+### Zed Editor
+Official Zed themes are located in `editors/zed/themes/` (or `/usr/share/noxforge/editors/zed/`):
+* `noxforge.json` (Graphite)
+* `noxforge_obsidian.json` (Obsidian OLED)
+
+#### Quick Setup
+Copy the theme JSON to Zed's theme directory:
+```bash
+mkdir -p ~/.config/zed/themes
+cp /usr/share/noxforge/editors/zed/themes/*.json ~/.config/zed/themes/
+```
+In your `~/.config/zed/settings.json`:
+```json
+{
+  "theme": "NoxForge"
+  // Or for pure OLED black: "theme": "NoxForge Obsidian"
+}
+```
+
 ### Neovim (Lua)
-Official Neovim themes are located in `editors/neovim/` (or `/usr/share/noxforge/editors/neovim/`):
+Official Neovim themes are located in `editors/neovim/`:
 * `noxforge.lua`
 * `noxforge-obsidian.lua`
 
 #### Quick Setup
-Symlink or copy the Lua theme to your Neovim colors directory:
 ```bash
 mkdir -p ~/.config/nvim/colors
 cp /usr/share/noxforge/editors/neovim/colors/noxforge*.lua ~/.config/nvim/colors/
@@ -79,7 +97,6 @@ Themes are located in `editors/vscode/`:
 * `NoxForge Obsidian`
 
 #### Quick Setup
-Install into your VS Code / Cursor extensions folder:
 ```bash
 cp -r /usr/share/noxforge/editors/vscode ~/.vscode/extensions/noxforge-theme
 # For Cursor:
@@ -99,9 +116,44 @@ To activate:
 
 ---
 
-## 3. Wayland Terminal Configurations
+## 3. Terminals, Monitors & Shell Utilities
 
-NoxForge provides handcrafted color configurations for the modern Wayland terminal emulators:
+### btop System Monitor
+Themes for the `btop` process monitor are located in `terminals/btop/themes/`:
+* `noxforge.theme` (Graphite)
+* `noxforge_obsidian.theme` (Obsidian OLED)
+
+#### Quick Setup
+```bash
+mkdir -p ~/.config/btop/themes
+cp /usr/share/noxforge/terminals/btop/themes/*.theme ~/.config/btop/themes/
+```
+In `~/.config/btop/btop.conf`:
+```ini
+color_theme = "noxforge"
+# Or: color_theme = "noxforge_obsidian"
+```
+
+### Starship Prompt
+Starship prompt theme providing clean, high-contrast prompt segments with Electric Lime active branch indicators:
+```bash
+mkdir -p ~/.config
+cp /usr/share/noxforge/terminals/starship/starship.toml ~/.config/starship.toml
+```
+
+### Fastfetch System Information
+NoxForge includes a custom Fastfetch configuration featuring the Forge branding:
+```bash
+# Run directly:
+fastfetch -c /usr/share/noxforge/tools/fastfetch/noxforge.jsonc
+
+# Or set as default config:
+mkdir -p ~/.config/fastfetch
+cp /usr/share/noxforge/tools/fastfetch/noxforge.jsonc ~/.config/fastfetch/config.jsonc
+```
+
+### Wayland Terminal Emulators
+NoxForge provides handcrafted color configurations for modern Wayland terminals:
 
 | Terminal | Configuration Path | Palette Variants |
 | :--- | :--- | :--- |
@@ -110,29 +162,51 @@ NoxForge provides handcrafted color configurations for the modern Wayland termin
 | **Kitty** | `~/.config/kitty/kitty.conf` | `include noxforge.conf` or `include noxforge-obsidian.conf` |
 | **Foot** | `~/.config/foot/foot.ini` | `include = /usr/share/noxforge/terminals/foot/noxforge.ini` |
 
-All terminal configurations enforce identical 16-color ANSI mapping and cursor styling, ensuring consistency whether switching between terminal emulators or using terminal multiplexers (tmux, zellij).
+---
+
+## 4. Web Browsers & Desktop Applications
+
+### Firefox & LibreWolf (`userChrome.css`)
+NoxForge ships custom CSS styling for Firefox (`browsers/firefox/`):
+* Darkened tabs, URL bar, and navigation toolbar aligning with `#0D1419` and `#000000`.
+* Electric Lime active tab indicator rail.
+
+#### Quick Setup
+1. In Firefox, navigate to `about:config` and set:
+   `toolkit.legacyUserProfileCustomizations.stylesheets = true`
+2. Open your Firefox profile directory (`about:support` → **Profile Directory**).
+3. Copy `userChrome.css`:
+   ```bash
+   mkdir -p ~/.mozilla/firefox/<profile-id>/chrome
+   cp /usr/share/noxforge/browsers/firefox/userChrome.css ~/.mozilla/firefox/<profile-id>/chrome/
+   ```
+
+### Discord & Vesktop
+Custom CSS themes for Discord clients (Vesktop, Vencord, BetterDiscord) are located in `apps/discord/`:
+* `noxforge.theme.css` (Graphite)
+* `noxforge_obsidian.theme.css` (Obsidian OLED)
+
+#### Quick Setup (Vesktop / Vencord)
+Copy the CSS theme into your Vesktop themes folder:
+```bash
+mkdir -p ~/.config/vesktop/themes
+cp /usr/share/noxforge/apps/discord/*.css ~/.config/vesktop/themes/
+```
+In Vesktop Settings → **Themes**, toggle on **NoxForge** or **NoxForge Obsidian**.
 
 ---
 
-## 4. Palette Synchronization & Doctor Diagnostics
+## 5. Instant Palette Synchronization
 
-With support for both Graphite and Obsidian palettes across multiple layers (Plasma Style, Color Scheme, Aurorae, Wallpapers, GTK, Editors, and Terminals), maintaining synchronization is critical to prevent mismatched surfaces.
-
-`noxforge-doctor` Schema 6 includes an authoritative `paletteSynchronization` audit:
+To align all desktop surfaces instantly across both palettes:
 
 ```bash
-noxforge-doctor
-```
+# Switch entire desktop to Obsidian OLED
+noxforge-ctl switch obsidian
 
-If surfaces are mixed (e.g. NoxForge Dark color scheme with Obsidian Plasma Style):
-```text
-Issues:
-  - [warning: palette-desynchronization] Active palette surfaces are mixed:
-      colorScheme: NoxForgeDark (standard)
-      plasmaStyle: io.github.loofiboss.noxforge.obsidian.desktop (obsidian)
-```
+# Switch entire desktop to Standard Graphite
+noxforge-ctl switch graphite
 
-To see exact, non-destructive CLI commands to align your environment to either palette:
-```bash
-noxforge-doctor --remediation-plan
+# Repair any desynchronized surfaces via doctor:
+noxforge-doctor --apply-sync obsidian
 ```
