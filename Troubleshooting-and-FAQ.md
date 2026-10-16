@@ -16,17 +16,19 @@ noxforge-ctl switch graphite   # or obsidian
 
 ### 2. How do I switch between Graphite and Obsidian, or change accent colors across all apps?
 **Answer**: 
-NoxForge 14 provides the Unified Control Suite for atomic switching:
+NoxForge 17.0.0 provides the Unified Control Suite for atomic switching:
 * **Switch Profile**:
   ```bash
   noxforge-ctl switch obsidian   # switches Global Theme, Aurorae, TabBox, Color Scheme, Wallpaper, Lock Screen
   ```
 * **Switch Accent**:
   ```bash
-  noxforge-ctl accent cyan       # updates kdeglobals, libnoxforge6, and terminal themes
+  noxforge-ctl accent cyan       # updates kdeglobals, libnoxforge6, terminal themes, and GTK 3/4 CSS
+  # Or custom hex:
+  noxforge-ctl accent custom --hex "#38BDF8"
   ```
 * **Interactive GUI**:
-  Launch the Qt 6 Control Center:
+  Launch the 5-tab Qt 6 Control Center:
   ```bash
   noxforge-ctl gui
   ```
@@ -56,7 +58,7 @@ NoxForge 14 provides the Unified Control Suite for atomic switching:
 ### 4. How do I resolve `palette-desynchronization` reported by `noxforge-doctor`?
 **Answer**:
 * **Cause**: You have mixed selections between the standard Graphite palette and the Obsidian OLED palette (e.g. using `NoxForgeDark` color scheme with `io.github.loofiboss.noxforge.obsidian.desktop` Plasma Style or TabBox).
-* **Resolution (Doctor Schema 7 Automatic Repair)**:
+* **Resolution (Doctor Schema 10 Automatic Repair)**:
   Run the doctor with `--apply-sync`:
   ```bash
   # Converge all surfaces to Graphite:
@@ -80,13 +82,13 @@ NoxForge 14 provides the Unified Control Suite for atomic switching:
 **Answer**:
 * **No, your system is completely healthy!**
 * When you run `noxforge-ctl opacity` (or `noxforge-opacity`), it writes customized theme SVGs to your user directory (`~/.local/share/plasma/desktoptheme/`) so that system files in `/usr/share/` remain pristine and pass package verification (`rpm -V`).
-* Doctor Schema 7 recognizes these customized user SVGs, labels them `duplicate-customized` (informational), and keeps your overall edition status as **`ok`**.
+* Doctor Schema 10 recognizes these customized user SVGs, labels them `duplicate-customized` (informational), and keeps your overall edition status as **`ok`**. It also self-heals any orphaned empty override directories.
 
 ---
 
 ### 6. How does Day/Night scheduling work, and how do I configure or disable it?
 **Answer**:
-* NoxForge 14 includes an automated diurnal schedule managed via a user systemd timer (`noxforge-schedule.timer`).
+* NoxForge 17.0.0 includes an automated diurnal schedule managed via a user systemd timer (`noxforge-schedule.timer`).
 * **Enable / Configure**:
   ```bash
   # Enable with custom day/night settings:
@@ -175,4 +177,24 @@ This grants Flatpak applications read-only access to `/usr/share/themes/` and `~
 ### 14. How do I verify that installed files haven't been tampered with?
 * On **Fedora**: Run `rpm -V noxforge`. Zero output indicates full cryptographic integrity.
 * On **Arch**: Run `pacman -Qk noxforge`.
-* On any edition: Run `noxforge-doctor --json` (validates against Doctor Schema 7 specifications).
+* On any edition: Run `noxforge-doctor --json` (validates against Doctor Schema 10 specifications).
+
+---
+
+### 15. Why was my custom accent rejected with `custom-accent-low-contrast`?
+**Answer**: NoxForge enforces strict WCAG AA accessibility standards. Any custom accent submitted via `noxforge-ctl accent custom --hex "<HEX>"` must have at least a **4.5:1** contrast ratio against the dark background (`#0D1419`). If contrast is below 4.5:1, the CLI and GUI reject the color and suggest a higher-luminance alternative.
+
+---
+
+### 16. Why does the lock screen flash red instead of shaking on failed authentication?
+**Answer**: In NoxForge 17.0.0, the single-source QML engine respects system accessibility settings. When **Reduced Motion** is enabled in KDE System Settings (or Tab 3 of Control Center), the 220ms spatial shake animation is automatically replaced by an accessible, static high-visibility perimeter edge-flash (`#FF6B7A`).
+
+---
+
+### 17. Can I unlock the screen or SDDM with an empty password?
+**Answer**: By default, NoxForge 17.0.0 sets `allowEmptyPassword = false` across both SDDM and the Lock Screen to prevent unintended unlocks. If you require passwordless login, this parameter can be explicitly adjusted in `qml/shared/lockscreen/LockScreen.qml` or via configuration.
+
+---
+
+### 18. How does LoofiFaceID integration work on the Lock Screen and SDDM?
+**Answer**: NoxForge 17.0.0 includes guarded, zero-overhead LoofiFaceID facial recognition integration (`/usr/libexec/loofi-face-auth-helper` or `/run/loofi-face-auth.sock`). If the service is present, the camera indicator glows and unlocks without password entry. If absent, the subsystem is cleanly inert with zero timeouts or performance penalties.

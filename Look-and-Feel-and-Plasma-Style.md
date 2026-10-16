@@ -1,8 +1,8 @@
-# Look-and-Feel & Plasma Style (NoxForge 14.0.0)
+# Look-and-Feel & Plasma Style (NoxForge 17.0.0)
 
 The shell visual experience of NoxForge is driven by two tightly coupled components: the **Global Theme (Look-and-Feel)** and the **Plasma Style (Desktop Theme)**.
 
-Version 14 delivers complete dual-stack architectural parity across both **Standard Graphite** and **True Obsidian OLED**, introducing native Wayland Lock Screens with kinetic password focus.
+Version 17 establishes 100% single-source authority across all QML surfaces (`qml/shared/`), generating 12 variant files across both **Standard Graphite** and **True Obsidian OLED** with zero drift, introducing password reveal security controls, kinetic error feedback, and guarded experimental LoofiFaceID biometric authentication.
 
 ---
 
@@ -16,23 +16,28 @@ NoxForge ships two coordinated Look-and-Feel packages:
 | :---: | :---: |
 | ![Global Theme Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-fullscreen.png) | ![Global Theme Obsidian Fullscreen Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/global-theme-obsidian-fullscreen.png) |
 
-### Native Plasma 6 / Wayland Lock Screen (Total Immersion)
-Starting in **v14.0.0**, both Look-and-Feel packages implement custom, Wayland-native lock screens (`contents/lockscreen/LockScreen.qml`):
+### Native Plasma 6 / Wayland Lock Screen (Single-Source Authority)
+Lock screens are deterministically compiled from `qml/shared/lockscreen/LockScreen.qml` under Schema 2:
 * **OLED & Graphite Canvases**: The Obsidian variant features a pure pitch-black background (`#000000`), turning off OLED pixels entirely; the Graphite variant maintains deep slate tones (`#0D1419`).
 * **Centered Time & Date Typography**: Clean, stable numeric layout engineered with fixed horizontal metrics to prevent layout shifts or visual jitter as time ticks.
-* **Kinetic Password Input Ring**: The password input field is bounded by a high-contrast Electric Lime (`#A3FF47`) focus ring that expands smoothly when focused and pulses subtly during authentication errors.
+* **Kinetic Password Input & Focus Ring**: The password input field is bounded by a high-contrast Electric Lime (`#A3FF47`) focus ring that expands smoothly when focused.
+* **Password Visibility Toggle**: An accessible `Show/Hide Password` toggle with a 5-second automatic hide timeout.
+* **Security Default**: Enforces `allowEmptyPassword=false` default policy to prevent accidental unlock cycles on headless or unconfigured credentials.
+* **Kinetic Motion & Static Edge-Flash**: Integrated 220ms damped horizontal error-shake (`errorShakeAnim`, +/-8px -> +/-4px -> 0px) on authentication failure. When system animations are suppressed (`Kirigami.Units.longDuration <= 0` or `NOXFORGE_REDUCED_MOTION=1`), shakes cleanly convert to a 220ms static edge-flash error indicator in `ColorScheme-NegativeText`.
+* **Screen Reader Accessibility**: Semantic `Accessible.role`, `Accessible.name`, and `Accessible.description` tags on password input, login actions, and error banners.
+* **Guarded LoofiFaceID Factor**: Non-invasive face-authentication hooks checking `typeof faceAuthenticator !== "undefined"`; cleanly falls back to password when APIs or hardware are absent.
+* **Live Status Badges**: Real-time network signal tier and battery level badges rendered directly from vector iconography.
 * **Continuous-Path Brand Geometry**: Incorporates the official vector `NoxForgeLockup.svg` and `NoxForgeMark.svg` assets directly in vector format.
 * **MPRIS Media Playback Controls**: Compact, non-intrusive playback controls that blend into the canvas when audio or video is playing in the background.
-* **Motion & Accessibility**: Strictly governed by `MotionPolicy.qml` (Tokens Schema 10), respecting KDE's global animation duration settings and immediately collapsing to 0ms when reduced motion is requested.
 
 ### Splash Screen
-The splash screen choreographs the desktop entry sequence:
+The splash screen choreographs the desktop entry sequence, generated from `qml/shared/splash/Splash.qml`:
 * **Geometry**: Features the central continuous-path **Forge Identity (N/F)** mark in monochrome vector geometry, accompanied by the tracked `NOXFORGE` wordmark.
 * **Progress Rail**: Displays a refined 3px rounded pill progress indicator enclosed in a subtle 1px track border (`outlineMuted`).
 * **Motion Choreography**: Follows the `MotionPolicy.qml` rules, scaling durations according to KDE's animation speed setting and dropping to 0ms when reduced motion is requested.
 
 ### Logout & Session Overlay
-The logout interface consolidates shutdown, reboot, logout, and sleep actions:
+The logout interface consolidates shutdown, reboot, logout, and sleep actions, generated from `qml/shared/logout/Logout.qml`:
 * **Layout**: Centered session card utilizing the `surfaceOverlay` layer with an 8px corner radius.
 * **Restraint**: Destructive actions (Shutdown/Reboot) remain neutral in idle state; warning and destructive hues appear only during hover or keyboard focus.
 

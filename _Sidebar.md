@@ -1,6 +1,6 @@
 ### [NoxForge Wiki](Home)
 
-**Dual-Palette Parity, Accent Matrix & Unified Control Suite · 14.0.0**
+**Total Single-Source Authority, Dynamic Accent Ecosystem & Portable Integrity · 17.0.0**
 Target: Fedora 44 & Arch Linux  
 Plasma 6.7+ · Qt 6.11 · Wayland
 

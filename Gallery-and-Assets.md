@@ -21,7 +21,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 ## 3. Unified Control Suite & Opacity Configurator
 
 ![NoxForge Opacity Configurator GUI](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/noxforge-opacity-gui.png)
-*The Qt 6 graphical interface for NoxForge configuration. NoxForge 14 expands this into the 3-tab Unified Control Center (`noxforge-ctl gui` / `control_center.py`) featuring Palette & Accent Matrix selection (`lime`, `cyan`, `violet`, `amber`), live 60fps desktop preview with simulated frosted glass blur, live wallpaper sampling from KDE config, quick preset cards, granular percentage sliders, and automated Day/Night diurnal scheduling.*
+*The Qt 6 graphical interface for NoxForge configuration. NoxForge 17.0.0 expands this into the 5-tab Unified Control Center (`noxforge-ctl gui` / `control_center.py`) featuring Profile & Accent Matrix selection (`lime`, `cyan`, `violet`, `amber`, and WCAG AA custom hexes), Transparency & Depth with live 60fps desktop preview and simulated frosted glass blur, Accessibility & Motion controls, System Health & Doctor diagnostics, Ecosystem app theming, and automated Day/Night diurnal scheduling.*
 
 ---
 
@@ -58,7 +58,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 | :---: | :---: |
 | ![SDDM Theme Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
-*Real QML surface captures featuring the centered login card, user monogram avatar, clean 64px display clock, and v14 native Wayland lock screens (`contents/lockscreen/LockScreen.qml`) with kinetic password focus rings.*
+*Real QML surface captures featuring the centered login card, user monogram avatar, clean 64px display clock, and v17 native Wayland single-source lock screens (`qml/shared/lockscreen/LockScreen.qml`) with password reveal toggle, guarded LoofiFaceID integration, and reduced-motion edge-flash fallbacks.*
 
 ---
 

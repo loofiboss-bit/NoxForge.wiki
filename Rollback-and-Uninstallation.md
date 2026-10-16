@@ -1,4 +1,4 @@
-# Rollback & Clean Uninstallation
+# Rollback & Clean Uninstallation (NoxForge 17.0.0)
 
 NoxForge is engineered to be 100% reversible. Because installation never alters existing configuration files destructively, rolling back or removing the theme is safe and straightforward.
 
@@ -73,7 +73,7 @@ The uninstaller reads `$XDG_DATA_HOME/noxforge/manifest.json` and cleanly delete
 NoxForge operates strictly cleanly:
 * Once `noxforge-ctl schedule --disable` has been executed, there are no orphaned background daemons or timers.
 * Your core KDE configuration files (`~/.config/kdeglobals`, `~/.config/plasmarc`, etc.) revert safely to the selected standard theme.
-* Run `noxforge-doctor` to verify clean removal:
+* Run `noxforge-doctor` (Doctor Schema 10) to verify clean removal:
 ```bash
-noxforge-doctor
+noxforge-doctor --json
 ```

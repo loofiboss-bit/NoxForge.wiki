@@ -1,4 +1,4 @@
-# Quick Start Guide for NoxForge 14.0.0
+# Quick Start Guide for NoxForge 17.0.0
 
 This guide gets you up and running with NoxForge on your system within minutes. Choose the workflow matching your platform and requirements.
 
@@ -71,7 +71,7 @@ The portable edition installs cleanly into your user directory (`~/.local/share/
 ### Step 1: Extract & Test
 ```bash
 # Extract the portable archive
-tar -xJf noxforge-14.0.0-portable.tar.xz
+tar -xJf noxforge-17.0.0-portable.tar.xz
 cd noxforge
 
 # Perform a dry-run check (verifies files without writing)
@@ -91,11 +91,11 @@ cd noxforge
 
 ## 4. Applying NoxForge Desktop Profiles
 
-Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. Starting with **v14.0.0**, you can activate and align your desktop using the unified CLI, the graphical Control Center, or standard KDE System Settings:
+Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. Starting with **v17.0.0**, you can activate and align your desktop using the unified CLI, the graphical Control Center, or standard KDE System Settings:
 
 ### Option A: Unified Orchestration (Fastest — 1 Command)
 
-Use `noxforge-ctl` to instantly synchronize all desktop surfaces (Color Scheme, Plasma Style, Aurorae, TabBox Switcher, Splash, and Lock Screen):
+Use `noxforge-ctl` to instantly synchronize all desktop surfaces (Color Scheme, Plasma Style, Aurorae, TabBox Switcher, Splash, Lock Screen, and GTK 3/4):
 
 ```bash
 # Switch to True Obsidian OLED (#000000)
@@ -104,14 +104,18 @@ noxforge-ctl switch obsidian
 # Or switch to Standard Graphite (#0D1419)
 noxforge-ctl switch graphite
 
-# Select your preferred accent highlight:
+# Select your preferred accent highlight (with automatic GTK 3/4 sync):
 noxforge-ctl accent lime       # Electric Lime (#A3FF47)
 noxforge-ctl accent cyan       # Technical Cyan (#22D3EE)
 noxforge-ctl accent violet     # Restrained Violet (#A78BFA)
 noxforge-ctl accent amber      # Forge Amber (#FBBF24)
+noxforge-ctl accent custom '#22D3EE' # Custom hex (enforces WCAG AA 4.5:1 contrast)
+
+# Deploy themes to developer tools (terminals, editors, shell):
+noxforge-ctl ecosystem apply all
 ```
 
-Alternatively, launch the graphical interface from your application launcher or terminal:
+Alternatively, launch the graphical 5-tab interface from your application launcher or terminal:
 ```bash
 noxforge-ctl gui
 ```
@@ -177,7 +181,7 @@ Ensure your active selections across Plasma Style, Color Scheme, Aurorae, TabBox
 noxforge-doctor
 ```
 
-If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. In **Schema 7**, you can automatically align all active surfaces to either palette with a single non-destructive command:
+If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. In **Schema 10**, you can automatically align all active surfaces to either palette with a single non-destructive command:
 
 ```bash
 # Align all surfaces to Obsidian OLED:
@@ -189,3 +193,5 @@ noxforge-doctor --apply-sync graphite
 # Or preview suggested shell commands without executing them:
 noxforge-doctor --remediation-plan
 ```
+
+Doctor Schema 10 also verifies single-source QML variant drift across all 12 targets, reduced-motion policy, custom accent contrast, and developer ecosystem alignment.

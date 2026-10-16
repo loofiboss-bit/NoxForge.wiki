@@ -44,7 +44,13 @@ For systems upgraded from previous Fedora releases and **Arch Linux** installati
 | :---: | :---: |
 | ![SDDM Standard Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
-### Modernized SDDM Features
+### Modernized SDDM Features (v17 Single-Source Authority)
+* **Single-Source QML Generation**: Generated deterministically from canonical template `qml/shared/sddm/Main.qml` with automated headers under Schema 2.
+* **Security & Credential Policies**: Enforces `allowEmptyPassword=false` by default to prevent accidental unlock cycles on headless or unconfigured credentials.
+* **Password Visibility Toggle**: Features an accessible `Show/Hide Password` toggle with a 5-second automatic hide timeout.
+* **Kinetic Error Feedback & Reduced Motion**: 220ms damped horizontal error-shake on authentication failure, replaced cleanly by a 220ms static edge-flash (`ColorScheme-NegativeText`) when reduced motion is enabled.
+* **Screen Reader Accessibility**: Semantic `Accessible.role`, `Accessible.name`, and `Accessible.description` tags on password input, login buttons, and error banners.
+* **Guarded LoofiFaceID Factor**: Non-invasive face-authentication hooks checking `typeof sddm.registerFaceAuthenticationUi === "function"`; cleanly falls back to password when APIs or hardware are absent.
 * **Centered Precision Card**: The login card is geometrically centered across all monitor resolutions, from 1080p laptops to 4K ultrawides.
 * **User Monogram & Avatar**: Displays a rounded avatar container with smooth monogram initials fallback when a face image is absent.
 * **Display Clock**: Features clean, light-weight 64px numeric typography (`displayClock`) with zero layout jitter.

@@ -1,4 +1,4 @@
-# Portable User-Local Installation (NoxForge 14.0.0)
+# Portable User-Local Installation (NoxForge 17.0.0)
 
 The **Portable Edition** allows you to install NoxForge completely within your user directory (`$HOME/.local/share/`) without requiring root permissions, `sudo`, or package managers.
 
@@ -13,17 +13,18 @@ To ensure complete reversibility and stability without root:
 * **No Login Manager Writes**: Display managers (PLM, SDDM) run as root and are not modified by the portable user installer.
 * **Component Ownership Manifest**: The installer records every file placed on the filesystem into a manifest at `$XDG_DATA_HOME/noxforge/manifest.json`. The uninstaller references this manifest to ensure only project-owned files are deleted.
 * **No Settings Mutation**: The installer places files in standard XDG search paths but **never changes active KDE configuration** automatically.
+* **Full Developer Ecosystem Parity**: Starting in **v17.0.0**, the portable bundle packages all third-party developer tool themes (Zed, VS Code, Neovim, Helix, btop, Starship, Fastfetch, Discord, Firefox), `noxforge-ctl`, and the multi-tab Control Center GUI (`control_center.py`).
 
 ---
 
 ## 2. Installation Steps
 
 ### Step 1: Download & Extract
-Download the portable archive (`noxforge-14.0.0-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
+Download the portable archive (`noxforge-17.0.0-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
 
 ```bash
 # Extract the portable bundle
-tar -xJf noxforge-14.0.0-portable.tar.xz
+tar -xJf noxforge-17.0.0-portable.tar.xz
 cd noxforge
 ```
 
@@ -42,15 +43,16 @@ The script will list the exact target directories inside `~/.local/share/` and v
 ```
 
 This installs:
-* Look-and-Feel packages (Standard & Obsidian with native Lock Screens) to `~/.local/share/plasma/look-and-feel/`
+* Look-and-Feel packages (Standard & Obsidian with native single-source Lock Screens) to `~/.local/share/plasma/look-and-feel/`
 * Plasma Styles (Standard & Obsidian) to `~/.local/share/plasma/desktoptheme/`
 * Color schemes (`NoxForgeDark`, `NoxForgeObsidian`) to `~/.local/share/color-schemes/`
 * Aurorae window decorations to `~/.local/share/aurorae/themes/`
 * KWin TabBox switchers (Standard & Obsidian) to `~/.local/share/kwin/tabbox/`
-* Icons and Cursors to `~/.local/share/icons/`
+* Icons (201 scalable, 288 optical variants) and Cursors to `~/.local/share/icons/`
 * Sound theme to `~/.local/share/sounds/`
 * Wallpapers (Forge, Quiet, Ultrawide, Obsidian, Obsidian Ultrawide) to `~/.local/share/wallpapers/`
-* Portable tools (`noxforge-ctl`, `noxforge-doctor`, `noxforge-opacity`) to `~/.local/share/noxforge/bin/`
+* Developer ecosystem templates (terminals, editors, browsers, apps, fastfetch) to `~/.local/share/noxforge/`
+* Portable tools (`noxforge-ctl`, `noxforge-doctor`, `noxforge-opacity`, `control_center.py`) to `~/.local/share/noxforge/bin/`
 
 ---
 

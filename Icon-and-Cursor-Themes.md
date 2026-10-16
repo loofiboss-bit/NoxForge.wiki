@@ -1,4 +1,4 @@
-# Icon & Cursor Themes
+# Icon & Cursor Themes (NoxForge 17.0.0)
 
 NoxForge includes original, fully custom vector icon and animated cursor suites designed for Wayland high-DPI precision.
 
@@ -11,17 +11,25 @@ NoxForge includes original, fully custom vector icon and animated cursor suites 
 The NoxForge icon theme features a disciplined technical look with balanced radii, restrained lime accents, and high legibility across dark backgrounds.
 
 ### Icon Inventory & Optical Density
-* **193 Scalable Vector Icons**: Master SVGs covering standard FreeDesktop categories:
+* **201 Scalable Vector Icons**: Master SVGs covering standard FreeDesktop categories:
   * `actions` (navigation, file operations, media controls)
   * `applets` (volume, battery, network, bluetooth, klipper, plasmavault)
   * `categories` (multimedia, system, utilities, preferences)
   * `devices` (drives, displays, keyboards, cameras, phones)
   * `places` (home, desktop, documents, downloads, music, trash)
   * `status` (security, battery levels, network strength, errors)
-* **212 Dedicated 16px & 22px Optical Masters**: Rather than mathematically scaling down large icons (which causes sub-pixel blurring and mushy strokes), dense UI contexts like panel system trays and Dolphin toolbars use hand-crafted optical variants designed pixel-by-pixel for their grid size.
+* **288 Dedicated 16px & 22px Optical Masters**: Rather than mathematically scaling down large icons (which causes sub-pixel blurring and mushy strokes), dense UI contexts like panel system trays and Dolphin toolbars use hand-crafted optical variants designed pixel-by-pixel for their grid size.
+
+### Dynamic Palette Integration (FreeDesktop `current-color-scheme`)
+In NoxForge 17.0.0, SVG assets implement the modern FreeDesktop `<style id="current-color-scheme">` specification. Monochromatic and symbolic action icons dynamically adapt their fill and stroke colors directly from the active Plasma palette without requiring duplicated raster sheets or hardcoded themes.
+
+### Precision Status Sets
+* **Geometric Wi-Fi Tiers**: Distinct arc-geometry icons for 0%, 25%, 50%, 75%, and 100% signal strengths, plus dedicated states for `acquiring` (pulsing geometry), `locked` (secured network badge), `hotspot`, and `disconnected` (with high-visibility cut-out notch).
+* **Comprehensive Battery Suite**: Stepped battery icons spanning `battery-000` through `battery-100` in 10-step increments, complete with charging lightning bolts, low-power warning states, and critical battery alert markers.
+* **Dual-Ring Radar Busy Indicator**: High-precision dual-ring orbital spinner for asynchronous and ongoing background jobs.
 
 ### Accent Budget & Safety
-* **≤ 8% Accent Area**: Electric lime (`#A3FF47`) is restricted to 8% or less of an icon's visible surface area. It acts as an active status pip or functional indicator, never as an overwhelming flood.
+* **≤ 8% Accent Area**: Electric lime (`#A3FF47`) or active accent token is restricted to 8% or less of an icon's visible surface area. It acts as an active status pip or functional indicator, never as an overwhelming flood.
 * **Inheritance & Third-Party Applications**: The index theme defines an explicit overlay inheritance chain:
   ```ini
   Inherits=breeze-dark,breeze,hicolor

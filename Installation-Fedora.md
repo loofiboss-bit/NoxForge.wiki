@@ -1,11 +1,11 @@
-# Installing NoxForge 14.0.0 on Fedora 44 KDE
+# Installing NoxForge 17.0.0 on Fedora 44 KDE
 
-NoxForge 14.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 17.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI, `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, and the system diagnostic CLI `noxforge-doctor`.
+The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, developer tool ecosystem templates, fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 10).
 
 The matching source, portable, component, RPM, SRPM, qualification, and checksum
-artifacts are published in the [V14.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v14.0.0).
+artifacts are published in the [V17.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v17.0.0).
 
 ---
 
@@ -36,7 +36,7 @@ rpm -V noxforge
 noxforge-ctl status
 ```
 
-The V14.0.0 package identity is `noxforge-14.0.0-1.fc44`.
+The V17.0.0 package identity is `noxforge-17.0.0-1.fc44`.
 
 ---
 
@@ -54,7 +54,7 @@ The Fedora RPM package strictly adheres to non-destructive system engineering gu
 
 ### Method A: Unified CLI / Control Center GUI (Recommended)
 
-In v14, you can apply your complete visual profile across all surfaces in one command:
+In v17, you can apply your complete visual profile across all surfaces in one command:
 
 ```bash
 # Apply True Obsidian OLED across all desktop surfaces:
@@ -63,11 +63,14 @@ noxforge-ctl switch obsidian
 # Or apply Standard Graphite:
 noxforge-ctl switch graphite
 
-# Select active Forge accent:
+# Select active Forge accent (non-destructively synchronizes GTK 3/4):
 noxforge-ctl accent lime
+
+# Deploy developer ecosystem themes (terminals, editors, shell):
+noxforge-ctl ecosystem apply all
 ```
 
-Or open the graphical interface from **Application Launcher > Settings > NoxForge Control Center**, or by running:
+Or open the graphical 5-tab interface from **Application Launcher > Settings > NoxForge Control Center**, or by running:
 ```bash
 noxforge-ctl gui
 ```
@@ -167,8 +170,8 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 14.0.0-1.fc44
-Expected version: 14.0.0
+Package: 17.0.0-1.fc44
+Expected version: 17.0.0
 ```
 
 To automatically align any desynchronized surfaces:

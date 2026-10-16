@@ -1,4 +1,4 @@
-# Native Qt 6 Style Plugin (NoxForge 14.0.0)
+# Native Qt 6 Style Plugin (NoxForge 17.0.0)
 
 The complete-system edition of NoxForge includes a high-performance, native C++ Qt 6 style plugin (`libnoxforge6.so`).
 
@@ -9,7 +9,8 @@ It translates the NoxForge design language into native Qt Widgets (such as Dolph
 ## 1. Architecture & Design Principles
 
 * **`QCommonStyle` Implementation**: Derived cleanly from Qt's standard `QCommonStyle` using modern C++20.
-* **Dynamic Palette & Accent Engine**: In Version 14, the plugin dynamically switches between **Graphite** (`NoxForgePalette::Standard`) and **Obsidian OLED** (`NoxForgePalette::Obsidian`) palettes and adapts to the Forge Accent Matrix (`lime`, `cyan`, `violet`, `amber`) at runtime without requiring desktop or application restarts.
+* **Dynamic Palette & Accent Engine**: In Version 17.0.0, the plugin dynamically switches between **Graphite** (`NoxForgePalette::Standard`) and **Obsidian OLED** (`NoxForgePalette::Obsidian`) palettes and adapts to the Forge Accent Matrix (`lime`, `cyan`, `violet`, `amber`, and arbitrary WCAG AA custom hexes) at runtime without requiring desktop or application restarts.
+* **Harmonized Surface Selection**: Implements dynamic C++ accent harmonization via `activeSurfaceSelected` and `activeAccentSoft`. When Cyan, Violet, Amber, or custom accents are selected, list and tree selection rows are automatically tinted with the matching accent tone rather than a conflicting green shade.
 * **Dynamic QMenu Geometry**: Intelligent action item margins, paddings, and font metrics prevent text clipping or label truncation across diverse font sizes, DPI settings, and fractional scaling factors (100% to 200%).
 * **Pure Public Qt APIs**: The plugin uses strictly public Qt 6 APIs (`Qt6Core`, `Qt6Gui`, `Qt6Widgets`). It completely eschews private Qt headers, guaranteeing binary stability and forward compatibility across Qt 6.7, 6.8, 6.9, 6.10, and 6.11+ updates.
 * **Deterministic Metrics**: Every margin, padding, border radius, and icon size is aligned to the 4px base grid defined in `design/tokens.json`.
@@ -31,13 +32,14 @@ namespace NoxForgePalette {
 }
 ```
 
-### Dynamic Accent Matrix Adaptation
-In v14, the style engine queries the active accent highlight in three cascading tiers:
-1. `NOXFORGE_ACCENT` environment variable (`lime`, `cyan`, `violet`, `amber`).
-2. KDE configuration in `kdeglobals [General] AccentColor`.
-3. Standard `QPalette::Highlight` color roles.
+### Dynamic Accent Matrix & Custom Hex Adaptation
+In v17.0.0, the style engine queries the active accent highlight in four cascading tiers:
+1. `NOXFORGE_ACCENT_HEX` or `NOXFORGE_ACCENT` environment variables (`lime`, `cyan`, `violet`, `amber`, or `#RRGGBB`).
+2. Custom accent configuration in `~/.config/noxforge/accent.conf` or `tokens.json`.
+3. KDE configuration in `kdeglobals [General] AccentColor`.
+4. Standard `QPalette::Highlight` color roles.
 
-All widgets—including focus rings, selection rails, active tab indicators, and progress bars—immediately conform to the resolved accent with verified WCAG contrast.
+All widgets—including focus rings, selection rails, active tab indicators, and progress bars—immediately conform to the resolved accent with verified WCAG contrast. Crucially, `activeSurfaceSelected` dynamically resolves the corresponding soft background tint for tree view rows, avoiding color discordance.
 
 ---
 
@@ -45,7 +47,7 @@ All widgets—including focus rings, selection rails, active tab indicators, and
 
 A common failure mode of custom desktop styles on fractional scales (e.g. 125%, 150%, 175%) is clipped action labels or compressed submenus in `QMenu` and `QMenuBar`.
 
-NoxForge v14 introduces dynamic geometry layout calculations in `NoxForgeStyle`:
+NoxForge v17 introduces dynamic geometry layout calculations in `NoxForgeStyle`:
 * **Font Metric Awareness**: Computes exact text bounding boxes using `QFontMetrics` and DPI-adjusted font points.
 * **Fractional Padding Guardrails**: Maintains guaranteed horizontal and vertical padding for check indicators, action icons, label text, and keyboard shortcut accelerators.
 * **Zero Truncation**: Eliminates text ellipsis truncation in menus across all Wayland fractional scaling factors.
@@ -83,13 +85,14 @@ Smooth visual feedback is powered by an internal event filter (`NoxForgeMotion`)
 | **Checkbox / Radio** | Size: 18×18px<br>Radius: 4px (check) / Circle (radio) | `surfaceSunken`<br>Border: 1px `outlineMuted` | **Checked**: Active accent indicator mark |
 | **Toggle Switch** | Height: 20px, Width: 38px | Sunken track, neutral pill | **Active**: Active accent fill with high-contrast pill |
 | **Scrollbar** | Width: 8px compact | Sunken track | 4px pill thumb; expands slightly on hover |
-| **Menu / Popup** | Dynamic layout; Radius: 8px | `surfaceOverlay`<br>1px `edgeHighlight` | Selected item: neutral `#223429` with 3px accent rail |
-| **Progress Bar** | Height: 6px | Sunken groove | Cyan (`#22D3EE`) fill; 900ms smooth indeterminate cycle |
+| **Menu / Popup** | Dynamic layout; Radius: 8px | `surfaceOverlay`<br>1px `edgeHighlight` | Selected item: dynamic `activeSurfaceSelected` with 3px accent rail |
+| **Progress Bar** | Height: 6px | Sunken groove | Cyan (`#22D3EE`) or active accent fill; 900ms smooth indeterminate cycle |
 
 ---
 
 ## 7. Verification & Testing Standards
 
 The Qt 6 style plugin is validated against extensive test matrices:
-* **72 Offscreen CTest Cases**: Tests widget painting, state changes, palette inheritance, and geometry under headless virtual framebuffers.
+* **75 Offscreen CTest Cases**: Tests widget painting, state changes, palette inheritance, dynamic accent tinting, and geometry under headless virtual framebuffers.
 * **Sanitizer Coverage**: Code passes compilation and runtime testing under AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan) with zero leaks or memory violations.
+* **Integrated Test Suite**: Part of the 288-test automated gate (213 Python unit tests + 75 CTest cases) run on every build.

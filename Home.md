@@ -2,26 +2,26 @@
 
 ![NoxForge Hero Desktop Showcase](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/01_hero_desktop_showcase.png)
 
-**NoxForge Dual-Palette Parity, Accent Matrix, Lock Screen & Unified Control Suite (14.0.0)** is an original, MIT-licensed visual system engineered specifically for **Fedora 44 KDE** and **Arch Linux** running **Plasma/KWin 6.7+** and **Qt 6.11 on Wayland**.
+**NoxForge Total Single-Source Authority, Dynamic Accent Ecosystem & Portable Integrity (17.0.0)** is an original, MIT-licensed visual system engineered specifically for **Fedora 44 KDE** and **Arch Linux** running **Plasma/KWin 6.7+** and **Qt 6.11 on Wayland**.
 
 It combines quiet graphite surfaces, pure obsidian OLED foundations, exact electric-lime state markers, restrained technical detail, and a compact **Forge Notch** to produce an uncompromising, calm desktop experience without decorative clutter, bloat, or excessive eye strain.
 
-Version 14 elevates the visual system with complete dual-palette parity across Graphite (`#0D1419`) and True Obsidian OLED (`#000000`), native Plasma 6 / Wayland Lock Screens with kinetic password focus, an Obsidian KWin TabBox switcher, the Forge Accent Matrix (`lime`, `cyan`, `violet`, `amber`), dynamic QMenu and menubar sizing across fractional display scales, the **Unified Control Suite** (`noxforge-ctl` CLI and 3-tab PySide6 Control Center GUI with automated Day/Night scheduling), expanded ecosystem themes (Firefox, Zed, btop, Starship, Fastfetch, Discord), and Doctor Schema 7 with automated `--apply-sync` desktop alignment.
+Version 17 elevates the visual system with complete single-source QML generation (Schema 2) covering Lock Screen, SDDM, TabBox, Splash, and Logout greeters across both Graphite and Obsidian surfaces, Tokens Schema 13 with per-accent selection surfaces, dynamic accent harmonization across the native Qt 6 C++ style plugin, CLI, and developer tools, GTK 3/4 accent parity, password reveal security policies, a 5-tab Control Center GUI with dedicated Ecosystem & Apps management, configurable diurnal schedule transitions, FreeDesktop current-color-scheme vector iconography, guarded LoofiFaceID login support, and Doctor Schema 10 diagnostics.
 
-The canonical release is [NoxForge 14.0.0](https://github.com/loofiboss-bit/NoxForge/releases/tag/v14.0.0), with the Fedora complete package published through [COPR](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/) and the modular Global Themes available from the [KDE Store product](https://store.kde.org/p/2367662/).
+The canonical release is [NoxForge 17.0.0](https://github.com/loofiboss-bit/NoxForge/releases/tag/v17.0.0), with the Fedora complete package published through [COPR](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/) and the modular Global Themes available from the [KDE Store product](https://store.kde.org/p/2367662/).
 
 ---
 
 ## Key Characteristics
 
-* **Dual-Stack Palette Parity**: Complete architectural symmetry between **NoxForge Dark** (layered graphite canvas `#0D1419`) and **NoxForge Obsidian** (pure OLED black `#000000`) across Global Themes, Plasma Styles, Aurorae decorations, KWin Alt+Tab switchers, Lock Screens, wallpapers, SDDM, and syntax themes.
-* **Unified Control Suite (`noxforge-ctl` & GUI)**: Instant single-command profile switching (`switch`), accent color selection (`accent`), desktop status inspection (`status`), opacity configuration (`opacity`), diagnostics (`doctor`), and automated diurnal scheduling (`schedule`) via CLI or the 3-tab Qt 6 Control Center GUI.
-* **Tokens Schema 10 & Forge Accent Matrix**: Curated accent options (`lime` `#A3FF47`, `cyan` `#22D3EE`, `violet` `#A78BFA`, `amber` `#FBBF24`, and `system`) with strict WCAG AA/AAA contrast compliance across both canvases.
-* **Native Plasma 6 / Wayland Lock Screen**: Dedicated, kinetic password focus, centered typography, continuous-path brand geometry, and integrated MPRIS media controls for both palettes.
-* **Dynamic Qt 6 C++ Styling Engine**: The native style plugin (`libnoxforge6.so`) automatically queries `QPalette::Highlight` or `kdeglobals`, dynamically resizes QMenu/menubar geometry to prevent text clipping across fractional scaling (100% to 200%), and provides high-contrast dynamic toggle switches.
-* **Surface Opacity & Frosted Glass**: Adjust panel, popup, and window decoration translucency with live wallpaper blur simulation via the Control Center or `noxforge-opacity`.
-* **Extended Ecosystem Horizon**: Official themes for Firefox (`userChrome.css`), Zed Editor, btop monitor, Starship prompt, Fastfetch, and Discord alongside VS Code, Neovim, Helix, GTK 3/4, and Wayland terminals.
-* **Read-Only Diagnostics & Auto-Sync (Schema 7)**: Built-in `noxforge-doctor` provides non-destructive inspection, edition verification, and automated `--apply-sync [graphite|obsidian]` configuration alignment.
+* **100% Single-Source QML Variants (Schema 2)**: All 6 QML component pairs (Lock Screen, SDDM greeters, TabBox main & Switcher, Splash, and Logout) are deterministically generated from canonical templates in `qml/shared/` producing 12 variant files across Graphite and Obsidian surfaces with zero manual drift.
+* **Tokens Schema 13 & Dynamic Accent Engine**: Curated accent options (`lime`, `cyan`, `violet`, `amber`, `system`, and custom hex) define dedicated `surfaceSelected` and `surfaceSelectedObsidian` tokens to eliminate tint clashes. The native Qt 6 C++ style dynamically harmonizes item selection backgrounds and soft highlights in real-time.
+* **Unified Control Suite (`noxforge-ctl` & 5-Tab GUI)**: Instant single-command profile switching (`switch`), accent color selection (`accent`), desktop synchronization (`sync`), transparency tuning (`opacity`), diagnostics (`doctor`), developer ecosystem deployment (`ecosystem`), and configurable Day/Night scheduling (`schedule`) via CLI or the 5-tab Qt 6 Control Center GUI.
+* **Developer Ecosystem CLI & Synchronization**: Deterministic single-source generation and one-command deployment (`noxforge-ctl ecosystem apply`) across terminals (Ghostty, Alacritty, Kitty, Foot), editors (Zed, Neovim, Helix, VS Code/Cursor, Kate/KWrite), monitoring (btop, Starship, Fastfetch), and apps (Discord/Vesktop, Firefox).
+* **Authentication Security & Kinetic Motion**: Native Plasma 6 / Wayland Lock Screen and SDDM greeters feature a password reveal toggle with 5-second auto-hide timeout, secure `allowEmptyPassword=false` default, 220ms damped horizontal error-shake, static edge-flash fallback under reduced motion, semantic screen reader tags, and guarded experimental LoofiFaceID integration.
+* **FreeDesktop / KDE Current-Color-Scheme Iconography**: Embedded `<style id="current-color-scheme">` across 201 scalable vector SVGs and 288 optical variants reacting natively to active Plasma color schemes, accompanied by a multi-stage geometric Wi-Fi and signal family and dual-ring orbital radar busy indicators.
+* **Surface Opacity & Frosted Glass**: Adjust panel, popup, and window decoration translucency with live wallpaper blur simulation via the Control Center or `noxforge-opacity`, featuring self-healing against hollow user directories and safe D-Bus refresh.
+* **Read-Only Diagnostics & Auto-Sync (Schema 10)**: Built-in `noxforge-doctor` provides non-destructive inspection, edition verification, QML variant drift detection across all 12 variants, reduced-motion auditing, custom accent contrast checks, ecosystem alignment, and automated `--apply-sync [graphite|obsidian]` configuration alignment.
 
 ---
 
@@ -67,14 +67,14 @@ All visual assets in NoxForge are original works authored from vector source geo
 | **Window Decoration** | Graphite & Obsidian Aurorae | `/usr/share/aurorae/themes/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
 | **Task Switcher (Graphite)** | `io.github.loofiboss.noxforge.desktop` | `/usr/share/kwin/tabbox/io.github.loofiboss.noxforge.desktop/` |
 | **Task Switcher (Obsidian)** | `io.github.loofiboss.noxforge.obsidian.desktop` | `/usr/share/kwin/tabbox/io.github.loofiboss.noxforge.obsidian.desktop/` |
-| **Icon Theme** | `NoxForge` (193 scalable, 212 optical) | `/usr/share/icons/NoxForge/` |
+| **Icon Theme** | `NoxForge` (201 scalable, 288 optical) | `/usr/share/icons/NoxForge/` |
 | **Cursor Theme** | `NoxForge-Cursors` (24, 32, 48px) | `/usr/share/icons/NoxForge-Cursors/` |
 | **Sound Theme** | `NoxForge` (10 normalized events) | `/usr/share/sounds/NoxForge/` |
 | **Wallpapers** | Forge, Quiet, Ultrawide, Obsidian, Obsidian Ultrawide | `/usr/share/wallpapers/NoxForge{,-Quiet,-Ultrawide,-Obsidian,-Obsidian-Ultrawide}/` |
 | **Qt 6 Style Plugin** | `libnoxforge6.so` (Dynamic Accents & Sizing) | `/usr/lib64/qt6/plugins/styles/libnoxforge6.so` |
 | **Unified Control Suite** | `noxforge-ctl` CLI & Control Center GUI | `/usr/bin/noxforge-ctl` & `/usr/share/applications/io.github.loofiboss.noxforge.controlcenter.desktop` |
 | **Opacity Configurator** | `noxforge-opacity` (CLI & Qt 6 GUI) | `/usr/bin/noxforge-opacity` |
-| **Diagnostic Tool** | `noxforge-doctor` (Schema 7 & `--apply-sync`) | `/usr/bin/noxforge-doctor` |
+| **Diagnostic Tool** | `noxforge-doctor` (Schema 10 & `--apply-sync`) | `/usr/bin/noxforge-doctor` |
 | **Display Managers** | PLM Wallpaper asset & SDDM Themes | `/usr/share/wallpapers/NoxForge-Quiet/` & `/usr/share/sddm/themes/NoxForge{,Obsidian}/` |
 | **GTK Themes** | `NoxForge`, `NoxForgeObsidian` | `/usr/share/themes/NoxForge{,Obsidian}/` |
 | **KSyntaxHighlighting** | `NoxForge.theme`, `NoxForgeObsidian.theme` | `/usr/share/org.kde.syntax-highlighting/themes/` |
@@ -106,7 +106,7 @@ All visual assets in NoxForge are original works authored from vector source geo
   * [Quick Start](Quick-Start) — Instant setup commands, `noxforge-ctl`, and verification.
   * [Visual Gallery](Gallery-and-Assets) — Screenshots, wallpaper previews, and capture metadata.
 * **Configuration & Tuning**
-  * [Unified Control Suite & CLI](Control-Center-and-Unified-CLI) — Single-command profile switching, accent matrix selection, and 3-tab Control Center GUI.
+  * [Unified Control Suite & CLI](Control-Center-and-Unified-CLI) — Single-command profile switching, accent matrix selection, and 5-tab Control Center GUI.
   * [Opacity & Transparency Configurator](Opacity-and-Transparency-Configurator) — Presets, real-time GUI preview, CLI automation, and KWin Blur integration.
   * [Ecosystem & Application Parity](Ecosystem-and-Application-Themes) — Firefox, Zed, btop, Starship, Fastfetch, Discord, GTK 3/4, VS Code, Neovim, Helix, and Wayland terminals.
 * **Installation**
@@ -125,8 +125,8 @@ All visual assets in NoxForge are original works authored from vector source geo
   * [Native Qt 6 Style Plugin](Native-Qt6-Style-Plugin) — Dynamic C++ `QCommonStyle` plugin, dynamic accents, and QMenu sizing.
   * [Display Managers (PLM & SDDM)](Display-Managers-PLM-and-SDDM) — Plasma Login Manager wallpaper and SDDM compatibility themes.
 * **Design & Engineering**
-  * [Design System & Tokens](Design-System-and-Tokens) — Token Schema 10, Accent Matrix, surface hierarchy, and contrast contracts.
-  * [NoxForge Doctor Manual](Diagnostics-and-Doctor-Manual) — Schema 7 diagnostics, `--apply-sync`, and issue resolution.
+  * [Design System & Tokens](Design-System-and-Tokens) — Token Schema 13, Accent Matrix, surface hierarchy, and contrast contracts.
+  * [NoxForge Doctor Manual](Diagnostics-and-Doctor-Manual) — Schema 10 diagnostics, `--apply-sync`, and issue resolution.
   * [Troubleshooting & FAQ](Troubleshooting-and-FAQ) — Cache refreshing, display manager quirks, and diagnostics.
   * [Rollback & Uninstallation](Rollback-and-Uninstallation) — Reverting settings and removing packages safely.
   * [Building from Source](Building-from-Source) — CMake / Ninja build instructions and test suite execution.
