@@ -6,7 +6,7 @@
 
 ## 1. Overview & Capabilities
 
-Starting with **v17.0.0**, NoxForge includes an expanded command-line orchestration engine (`noxforge-ctl`) and a 5-tab interactive graphical interface (**NoxForge Control Center** / `noxforge-ctl gui` / application launcher).
+Starting with **v18.0.0**, NoxForge includes an expanded command-line orchestration engine (`noxforge-ctl`) and a 5-tab interactive graphical interface (**NoxForge Control Center** / `noxforge-ctl gui` / application launcher).
 
 ```text
 NoxForge Orchestration Architecture
@@ -18,13 +18,13 @@ NoxForge Orchestration Architecture
 │   ├── opacity    ── Panel, Popup & Titlebar Transparency Tuning
 │   ├── schedule   ── Automated Day/Night Diurnal Transitions (Configurable Times)
 │   ├── ecosystem  ── Developer Tools Theme Deployment (Ghostty, Zed, btop, Fastfetch, etc.)
-│   ├── doctor     ── System Integrity & Schema 10 Diagnostic Audit
+│   ├── doctor     ── System Integrity & Schema 11 Diagnostic Audit
 │   └── gui        ── Interactive 5-Tab Control Center Application
 └── NoxForge Control Center (PySide6 / Qt 6 GUI)
     ├── Tab 1: Profile & Accent (Visual Switches, Badges, Custom Hex, Live Sync)
     ├── Tab 2: Transparency & Depth (Live Wallpaper Blur Simulation, Preset Cards, Sliders)
     ├── Tab 3: Accessibility & Motion (Reduced Motion Detection, Contrast Calculator, Error Shake Trigger)
-    ├── Tab 4: System Health & Doctor (Doctor Schema 10 Audit, One-Click Repair, Copy Report)
+    ├── Tab 4: System Health & Doctor (Doctor Schema 11 Audit, One-Click Repair, Copy Report)
     └── Tab 5: Ecosystem & Apps (Opt-In Developer Tool Theme Synchronization)
 ```
 
@@ -35,7 +35,7 @@ Key capabilities:
 * **Developer Ecosystem Integration**: Audit and deploy themes to developer tools (`noxforge-ctl ecosystem apply [all|app]`) including Ghostty, Alacritty, Kitty, Foot, btop, Neovim, Helix, Zed, Starship, Fastfetch, VS Code, Discord, and Firefox.
 * **Integrated Transparency & Frosted Glass**: Adjust panel, dialog, tooltip, and Aurorae window decoration opacity via presets (`frost`, `glass`, `solid`, etc.) or fine-grained sliders.
 * **Configurable Diurnal Automation**: Systemd user timer with custom transition boundaries (`--day-time` and `--night-time`) to automatically transition between Graphite during daylight hours and Obsidian at night.
-* **Read-Only Diagnostics & Auto-Sync**: Integrated with `noxforge-doctor` Schema 10 to detect misaligned components, audit QML variants, check reduced-motion policies, and offer one-click non-destructive configuration repair.
+* **Read-Only Diagnostics & Auto-Sync**: Integrated with `noxforge-doctor` Schema 11 to detect misaligned components, audit QML variants, check reduced-motion policies, and offer one-click non-destructive configuration repair.
 
 ---
 
@@ -81,7 +81,7 @@ noxforge-ctl sync --dry-run --json
 ```
 
 #### 3. `accent` — Accent Matrix & Custom Hex Selection
-Select the active Forge accent highlight from Token Schema 13, or pass a custom hex color. Custom accents enforce mathematical relative luminance and require minimum 4.5:1 WCAG AA contrast against both graphite (`#141E25`) and obsidian (`#000000`) surfaces. Also automatically synchronizes user GTK 3 and GTK 4 accent overrides (`~/.config/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`):
+Select the active Forge accent highlight from Token Schema 14, or pass a custom hex color. Custom accents enforce mathematical relative luminance and require minimum 4.5:1 WCAG AA contrast against both graphite (`#141E25`) and obsidian (`#000000`) surfaces. Also automatically synchronizes user GTK 3 and GTK 4 accent overrides (`~/.config/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`):
 
 ```bash
 # Active Forge Lime (#A3FF47 - default focus & tactical signal)
@@ -225,7 +225,7 @@ The interface is organized into five dedicated tabs:
 * **Kinetic Error Shake Test**: Interactive trigger testing the 220ms damped spring horizontal error-shake (+/-8px -> +/-4px -> 0px) and verifying its clean static edge-flash fallback when reduced motion is enabled.
 
 ### Tab 4: System Health & Doctor
-* **Integrated Diagnostics**: Embedded `noxforge-doctor` Schema 10 report with one-click refresh.
+* **Integrated Diagnostics**: Embedded `noxforge-doctor` Schema 11 report with one-click refresh.
 * **Synchronization Monitor**: Visual status indicator reporting whether desktop surfaces are currently `synchronized`, `desynchronized`, or `customized`.
 * **One-Click "Align Configuration"**: Instantly repairs mixed or desynchronized surfaces (equivalent to `noxforge-doctor --apply-sync`).
 * **Copy Diagnostic Report**: Copies full JSON or human-readable diagnostic report for issue tracking.

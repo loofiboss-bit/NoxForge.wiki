@@ -1,4 +1,4 @@
-# Component Catalog & Architecture (NoxForge 17.0.0)
+# Component Catalog & Architecture (NoxForge 18.0.0)
 
 NoxForge is structured as a modular suite of KDE Plasma 6, Qt 6, and ecosystem components. Each component strictly adheres to standard XDG and KDE directory specifications, allowing them to function together as a unified desktop environment or operate independently.
 
@@ -29,7 +29,7 @@ Depending on whether you install via the system package manager (RPM / Arch) or 
 | **Unified Control CLI** | `/usr/bin/noxforge-ctl` | `~/.local/share/noxforge/bin/noxforge-ctl` |
 | **Control Center GUI** | `/usr/share/applications/io.github.loofiboss.noxforge.controlcenter.desktop` | `~/.local/share/noxforge/bin/noxforge-controlcenter` |
 | **Opacity Configurator**| `/usr/bin/noxforge-opacity` | `~/.local/share/noxforge/bin/noxforge-opacity` |
-| **Doctor Diagnostic**| `/usr/bin/noxforge-doctor` (Schema 10) | `~/.local/share/noxforge/bin/noxforge-doctor` |
+| **Doctor Diagnostic**| `/usr/bin/noxforge-doctor` (Schema 11) | `~/.local/share/noxforge/bin/noxforge-doctor` |
 | **GTK Themes & Dynamic Overrides** | `/usr/share/themes/NoxForge{,Obsidian}/` | `~/.config/gtk-{3.0,4.0}/gtk.css` |
 | **KSyntaxHighlighting** | `/usr/share/org.kde.syntax-highlighting/themes/` | `~/.local/share/org.kde.syntax-highlighting/themes/` |
 | **Browsers (Firefox)** | `/usr/share/noxforge/browsers/firefox/` | `~/.local/share/noxforge/browsers/firefox/` |
@@ -45,13 +45,13 @@ KDE discovers resources according to standard XDG data directory ordering:
 1. **User Data Root**: `$XDG_DATA_HOME` (default: `~/.local/share/`) has highest priority.
 2. **System Data Roots**: Ordered entries in `$XDG_DATA_DIRS` (default: `/usr/local/share:/usr/share`).
 
-### Shadowing Discovery in noxforge-doctor (Schema 10)
+### Shadowing Discovery in noxforge-doctor (Schema 11)
 If a component exists in both the user's home directory and the system root:
 * The user directory copy becomes the **`effectivePath`**.
 * The system copy is recorded in **`shadowedPaths`**.
 * The doctor evaluates the relationship between both copies:
   * **`duplicate-identical`**: Cryptographically identical payloads (benign notice).
-  * **`duplicate-customized`**: Valid user modifications (e.g. customized SVG opacity written by `noxforge-opacity` or Control Center with matching version metadata); classified as **info** and maintains an overall **`ok`** edition status. Doctor Schema 10 automatically prunes hollow directories.
+  * **`duplicate-customized`**: Valid user modifications (e.g. customized SVG opacity written by `noxforge-opacity` or Control Center with matching version metadata); classified as **info** and maintains an overall **`ok`** edition status. Doctor Schema 11 automatically prunes hollow directories.
   * **`duplicate-conflict`**: Unmatched payload differences indicating conflicting versions or corrupted assets; action recommended.
   * **`duplicate-unknown`**: Inaccessible or unreadable comparison.
 
@@ -67,7 +67,7 @@ If a component exists in both the user's home directory and the system root:
 | **Wayland Native Lock Screen (Graphite & Obsidian)** | Yes | Yes | Yes |
 | **KWin TabBox Parity (Graphite & Obsidian)** | Yes | Yes | Yes |
 | **Color Schemes & Konsole Profiles** | Yes | Yes | Yes |
-| **Tokens Schema 13 Accent Matrix & Custom Hex** | Yes | Yes | Yes |
+| **Tokens Schema 14 Accent Matrix & Custom Hex** | Yes | Yes | Yes |
 | **FreeDesktop Adaptive SVG Icons & Cursors** | Yes | Yes | Yes |
 | **Normalized Soundscape** | Optional | Yes | Yes |
 | **Wallpapers (5 Selectable Ratios & Themes)**| Yes | Yes | Yes |
@@ -75,7 +75,7 @@ If a component exists in both the user's home directory and the system root:
 | **Unified Control CLI (`noxforge-ctl`)** | In-tree script | Yes (User binary) | Yes (System `/usr/bin/noxforge-ctl`) |
 | **5-Tab Control Center GUI** | No | Yes (bundled script/launcher) | Yes (Application Launcher & Desktop file) |
 | **Opacity Configurator (`noxforge-opacity`)**| In-tree CLI | Yes (User binary & GUI) | Yes (System `/usr/bin` + Desktop Launcher) |
-| **Diagnostic Doctor CLI (Schema 10 & `--apply-sync`)** | No | Yes (User binary) | Yes (System `/usr/bin`) |
+| **Diagnostic Doctor CLI (Schema 11 & `--apply-sync`)** | No | Yes (User binary) | Yes (System `/usr/bin`) |
 | **Display Manager Assets** | No | No | Yes (PLM Wallpaper + 2 SDDM Themes) |
 | **Ecosystem CLI (`noxforge-ctl ecosystem apply`)** | Yes | Yes | Yes |
 | **Ecosystem Bundle (Firefox, Zed, btop, Starship, Discord)** | Yes | Yes | Yes |

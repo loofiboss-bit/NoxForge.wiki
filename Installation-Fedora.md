@@ -1,11 +1,11 @@
-# Installing NoxForge 17.0.0 on Fedora 44 KDE
+# Installing NoxForge 18.0.0 on Fedora 44 KDE
 
-NoxForge 17.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 18.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, developer tool ecosystem templates, fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 10).
+The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, developer tool ecosystem templates, fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 11).
 
 The matching source, portable, component, RPM, SRPM, qualification, and checksum
-artifacts are published in the [V17.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v17.0.0).
+artifacts are published in the [V18.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v18.0.0).
 
 ---
 
@@ -36,7 +36,7 @@ rpm -V noxforge
 noxforge-ctl status
 ```
 
-The V17.0.0 package identity is `noxforge-17.0.0-1.fc44`.
+The V18.0.0 package identity is `noxforge-18.0.0-1.fc44`.
 
 ---
 
@@ -170,8 +170,8 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 17.0.0-1.fc44
-Expected version: 17.0.0
+Package: 18.0.0-1.fc44
+Expected version: 18.0.0
 ```
 
 To automatically align any desynchronized surfaces:

@@ -1,4 +1,4 @@
-# Ecosystem & Application Parity (NoxForge 17.0.0)
+# Ecosystem & Application Parity (NoxForge 18.0.0)
 
 NoxForge extends beyond the KDE Plasma desktop shell to deliver a seamless visual experience across editors, terminals, browsers, and desktop applications.
 
@@ -29,7 +29,7 @@ gsettings set org.gnome.desktop.interface gtk-theme "NoxForge"
 ```
 
 ### Dynamic GTK 3/4 Accent Synchronization
-Starting in **v17.0.0**, setting the accent color with `noxforge-ctl accent [lime|cyan|violet|amber|system|custom]` automatically and non-destructively synchronizes the user's GTK 3 and GTK 4 CSS overrides in `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css`, keeping GNOME and GTK applications in perfect visual harmony with KDE Plasma.
+Starting in **v18.0.0**, setting the accent color with `noxforge-ctl accent [lime|cyan|violet|amber|system|custom]` automatically and non-destructively synchronizes the user's GTK 3 and GTK 4 CSS overrides in `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css`, keeping GNOME and GTK applications in perfect visual harmony with KDE Plasma.
 
 ### Flatpak Application Access
 Sandboxed Flatpak applications do not have unrestricted filesystem access to host theme paths by default. To allow Flatpaks to discover NoxForge themes:
@@ -201,7 +201,7 @@ In Vesktop Settings → **Themes**, toggle on **NoxForge** or **NoxForge Obsidia
 
 ## 5. Automated Ecosystem Deployment (`noxforge-ctl ecosystem`)
 
-Starting with **v17.0.0**, you no longer need to manually copy theme files into separate application directories. Use the `noxforge-ctl ecosystem` command or **Tab 5 ("Ecosystem & Apps")** in the Control Center GUI to automatically detect installed tools and non-destructively deploy themes:
+Starting with **v18.0.0**, you no longer need to manually copy theme files into separate application directories. Use the `noxforge-ctl ecosystem` command or **Tab 5 ("Ecosystem & Apps")** in the Control Center GUI to automatically detect installed tools and non-destructively deploy themes:
 
 ```bash
 # Check detection and theme deployment status across all tools:
@@ -235,6 +235,6 @@ noxforge-ctl switch graphite
 # Synchronize all desktop layers and active GTK themes:
 noxforge-ctl sync
 
-# Repair any desynchronized surfaces via doctor (Schema 10):
+# Repair any desynchronized surfaces via doctor (Schema 11):
 noxforge-doctor --apply-sync obsidian
 ```

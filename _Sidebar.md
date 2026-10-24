@@ -1,6 +1,6 @@
 ### [NoxForge Wiki](Home)
 
-**Total Single-Source Authority, Dynamic Accent Ecosystem & Portable Integrity · 17.0.0**
+**Libadwaita Parity, Reversible Ecosystem Engine v2 & Dynamic Control Core · 18.0.0**
 Target: Fedora 44 & Arch Linux  
 Plasma 6.7+ · Qt 6.11 · Wayland
 

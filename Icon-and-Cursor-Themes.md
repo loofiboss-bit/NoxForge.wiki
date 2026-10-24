@@ -1,4 +1,4 @@
-# Icon & Cursor Themes (NoxForge 17.0.0)
+# Icon & Cursor Themes (NoxForge 18.0.0)
 
 NoxForge includes original, fully custom vector icon and animated cursor suites designed for Wayland high-DPI precision.
 
@@ -21,7 +21,7 @@ The NoxForge icon theme features a disciplined technical look with balanced radi
 * **288 Dedicated 16px & 22px Optical Masters**: Rather than mathematically scaling down large icons (which causes sub-pixel blurring and mushy strokes), dense UI contexts like panel system trays and Dolphin toolbars use hand-crafted optical variants designed pixel-by-pixel for their grid size.
 
 ### Dynamic Palette Integration (FreeDesktop `current-color-scheme`)
-In NoxForge 17.0.0, SVG assets implement the modern FreeDesktop `<style id="current-color-scheme">` specification. Monochromatic and symbolic action icons dynamically adapt their fill and stroke colors directly from the active Plasma palette without requiring duplicated raster sheets or hardcoded themes.
+In NoxForge 18.0.0, SVG assets implement the modern FreeDesktop `<style id="current-color-scheme">` specification. Monochromatic and symbolic action icons dynamically adapt their fill and stroke colors directly from the active Plasma palette without requiring duplicated raster sheets or hardcoded themes.
 
 ### Precision Status Sets
 * **Geometric Wi-Fi Tiers**: Distinct arc-geometry icons for 0%, 25%, 50%, 75%, and 100% signal strengths, plus dedicated states for `acquiring` (pulsing geometry), `locked` (secured network badge), `hotspot`, and `disconnected` (with high-visibility cut-out notch).

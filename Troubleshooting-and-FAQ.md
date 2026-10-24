@@ -16,7 +16,7 @@ noxforge-ctl switch graphite   # or obsidian
 
 ### 2. How do I switch between Graphite and Obsidian, or change accent colors across all apps?
 **Answer**: 
-NoxForge 17.0.0 provides the Unified Control Suite for atomic switching:
+NoxForge 18.0.0 provides the Unified Control Suite for atomic switching:
 * **Switch Profile**:
   ```bash
   noxforge-ctl switch obsidian   # switches Global Theme, Aurorae, TabBox, Color Scheme, Wallpaper, Lock Screen
@@ -58,7 +58,7 @@ NoxForge 17.0.0 provides the Unified Control Suite for atomic switching:
 ### 4. How do I resolve `palette-desynchronization` reported by `noxforge-doctor`?
 **Answer**:
 * **Cause**: You have mixed selections between the standard Graphite palette and the Obsidian OLED palette (e.g. using `NoxForgeDark` color scheme with `io.github.loofiboss.noxforge.obsidian.desktop` Plasma Style or TabBox).
-* **Resolution (Doctor Schema 10 Automatic Repair)**:
+* **Resolution (Doctor Schema 11 Automatic Repair)**:
   Run the doctor with `--apply-sync`:
   ```bash
   # Converge all surfaces to Graphite:
@@ -82,13 +82,13 @@ NoxForge 17.0.0 provides the Unified Control Suite for atomic switching:
 **Answer**:
 * **No, your system is completely healthy!**
 * When you run `noxforge-ctl opacity` (or `noxforge-opacity`), it writes customized theme SVGs to your user directory (`~/.local/share/plasma/desktoptheme/`) so that system files in `/usr/share/` remain pristine and pass package verification (`rpm -V`).
-* Doctor Schema 10 recognizes these customized user SVGs, labels them `duplicate-customized` (informational), and keeps your overall edition status as **`ok`**. It also self-heals any orphaned empty override directories.
+* Doctor Schema 11 recognizes these customized user SVGs, labels them `duplicate-customized` (informational), and keeps your overall edition status as **`ok`**. It also self-heals any orphaned empty override directories.
 
 ---
 
 ### 6. How does Day/Night scheduling work, and how do I configure or disable it?
 **Answer**:
-* NoxForge 17.0.0 includes an automated diurnal schedule managed via a user systemd timer (`noxforge-schedule.timer`).
+* NoxForge 18.0.0 includes an automated diurnal schedule managed via a user systemd timer (`noxforge-schedule.timer`).
 * **Enable / Configure**:
   ```bash
   # Enable with custom day/night settings:
@@ -177,7 +177,7 @@ This grants Flatpak applications read-only access to `/usr/share/themes/` and `~
 ### 14. How do I verify that installed files haven't been tampered with?
 * On **Fedora**: Run `rpm -V noxforge`. Zero output indicates full cryptographic integrity.
 * On **Arch**: Run `pacman -Qk noxforge`.
-* On any edition: Run `noxforge-doctor --json` (validates against Doctor Schema 10 specifications).
+* On any edition: Run `noxforge-doctor --json` (validates against Doctor Schema 11 specifications).
 
 ---
 
@@ -187,14 +187,14 @@ This grants Flatpak applications read-only access to `/usr/share/themes/` and `~
 ---
 
 ### 16. Why does the lock screen flash red instead of shaking on failed authentication?
-**Answer**: In NoxForge 17.0.0, the single-source QML engine respects system accessibility settings. When **Reduced Motion** is enabled in KDE System Settings (or Tab 3 of Control Center), the 220ms spatial shake animation is automatically replaced by an accessible, static high-visibility perimeter edge-flash (`#FF6B7A`).
+**Answer**: In NoxForge 18.0.0, the single-source QML engine respects system accessibility settings. When **Reduced Motion** is enabled in KDE System Settings (or Tab 3 of Control Center), the 220ms spatial shake animation is automatically replaced by an accessible, static high-visibility perimeter edge-flash (`#FF6B7A`).
 
 ---
 
 ### 17. Can I unlock the screen or SDDM with an empty password?
-**Answer**: By default, NoxForge 17.0.0 sets `allowEmptyPassword = false` across both SDDM and the Lock Screen to prevent unintended unlocks. If you require passwordless login, this parameter can be explicitly adjusted in `qml/shared/lockscreen/LockScreen.qml` or via configuration.
+**Answer**: By default, NoxForge 18.0.0 sets `allowEmptyPassword = false` across both SDDM and the Lock Screen to prevent unintended unlocks. If you require passwordless login, this parameter can be explicitly adjusted in `qml/shared/lockscreen/LockScreen.qml` or via configuration.
 
 ---
 
 ### 18. How does LoofiFaceID integration work on the Lock Screen and SDDM?
-**Answer**: NoxForge 17.0.0 includes guarded, zero-overhead LoofiFaceID facial recognition integration (`/usr/libexec/loofi-face-auth-helper` or `/run/loofi-face-auth.sock`). If the service is present, the camera indicator glows and unlocks without password entry. If absent, the subsystem is cleanly inert with zero timeouts or performance penalties.
+**Answer**: NoxForge 18.0.0 includes guarded, zero-overhead LoofiFaceID facial recognition integration (`/usr/libexec/loofi-face-auth-helper` or `/run/loofi-face-auth.sock`). If the service is present, the camera indicator glows and unlocks without password entry. If absent, the subsystem is cleanly inert with zero timeouts or performance penalties.

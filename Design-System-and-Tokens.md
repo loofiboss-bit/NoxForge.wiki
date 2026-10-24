@@ -1,6 +1,6 @@
-# Design System & Tokens (Schema 13)
+# Design System & Tokens (Schema 14)
 
-The **NoxForge Design System** defines the authoritative rules, tokens, and metrics governing every component across the desktop. It is codified in `design/tokens.json` (Tokens Schema 13) and mechanically enforced across C++, QML, SVG, CSS, and editor formats.
+The **NoxForge Design System** defines the authoritative rules, tokens, and metrics governing every component across the desktop. It is codified in `design/tokens.json` (Tokens Schema 14) and mechanically enforced across C++, QML, SVG, CSS, and editor formats.
 
 ---
 
@@ -8,7 +8,7 @@ The **NoxForge Design System** defines the authoritative rules, tokens, and metr
 
 The system balances industrial restraint with tactical precision:
 * **Dual Palette Foundations**: Offers two locked palette targets: **Standard Graphite** (`#0D1419` base) for deep layered contrast, and **True Obsidian OLED** (`#000000` base) where individual OLED pixels turn off completely.
-* **The Forge Accent Matrix (Schema 13)**: Four curated tactical accents (`lime`, `cyan`, `violet`, `amber`), custom WCAG AA accents, and dynamic system accent mapping. Tokens Schema 13 introduces per-accent `surfaceSelected` and `surfaceSelectedObsidian` tokens to eliminate green-tint clashes across cyan, violet, amber, and custom accents.
+* **The Forge Accent Matrix (Schema 14)**: Four curated tactical accents (`lime`, `cyan`, `violet`, `amber`), custom WCAG AA accents, and dynamic system accent mapping. Tokens Schema 14 introduces per-accent `surfaceSelected` and `surfaceSelectedObsidian` tokens to eliminate green-tint clashes across cyan, violet, amber, and custom accents.
 * **The Forge Notch**: A signature 4px 45° chamfered detail applied to top-left corners of active, focused, or branded surfaces.
 * **Compositor Independence**: All UI elements maintain strict WCAG AAA/AA legibility even when compositor effects (such as background blur) are disabled.
 * **Dynamic Qt 6 Sizing & Tinting**: Native Qt 6 style dynamically harmonizes selection backgrounds (`activeSurfaceSelected`) and soft highlights (`activeAccentSoft`) from the active accent color in real time.
@@ -26,7 +26,7 @@ The system balances industrial restraint with tactical precision:
 | **Raised** | `surfaceRaised` | `#1B2831` (`27, 40, 49`) | `#121B21` (`18, 27, 33`) | Interactive buttons, cards, unselected tabs |
 | **Overlay** | `surfaceOverlay`| `#22323B` (`34, 50, 59`) | `#1A252C` (`26, 37, 44`) | Context menus, dropdown popups, Alt+Tab switchers |
 | **Hover** | `surfaceHover` | `#283942` (`40, 57, 66`) | `#202E38` (`32, 46, 56`) | Interactive hover feedback |
-| **Selected** | `surfaceSelected`| Dynamically accent-tinted (see Schema 13 Matrix below) | Selected list rows & highlighted items |
+| **Selected** | `surfaceSelected`| Dynamically accent-tinted (see Schema 14 Matrix below) | Selected list rows & highlighted items |
 
 ### Universal Boundary Tokens (Shared across palettes)
 * **`edgeHighlight`** (`#4B606A`): 1px perimeter keyline on active windows, popups, and dialogs.
@@ -35,9 +35,9 @@ The system balances industrial restraint with tactical precision:
 
 ---
 
-## 3. The Forge Accent Matrix (Schema 13)
+## 3. The Forge Accent Matrix (Schema 14)
 
-Token Schema 13 specifies the Accent Matrix across four curated palettes plus custom hex colors, defining dedicated selection surface fills for both graphite and obsidian canvases:
+Token Schema 14 specifies the Accent Matrix across four curated palettes plus custom hex colors, defining dedicated selection surface fills for both graphite and obsidian canvases:
 
 | Accent Key | Name | Primary Accent (`accent`) | Pressed (`accentPressed`) | Soft Surface (`accentSoft`) | Selection Surface (Graphite) | Selection Surface (Obsidian) | Primary Role |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
