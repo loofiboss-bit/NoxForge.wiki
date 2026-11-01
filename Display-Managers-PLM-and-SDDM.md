@@ -1,12 +1,12 @@
 # Display Managers (PLM & SDDM)
 
-Linux desktop environments are currently experiencing a transition in display managers. NoxForge handles both **Plasma Login Manager (PLM)** on Fedora 44 and standard **SDDM** on Arch Linux with explicit architectural boundaries.
+Linux desktop environments are currently experiencing a transition in display managers. NoxForge handles both **Plasma Login Manager (PLM)** on Fedora 44 and Fedora 45 and standard **SDDM** on Arch Linux with explicit architectural boundaries.
 
 ---
 
-## 1. Fedora 44: Plasma Login Manager (PLM)
+## 1. Fedora 44 & 45: Plasma Login Manager (PLM)
 
-Fedora 44 introduces **Plasma Login Manager (PLM)** as its default display manager, replacing SDDM.
+Fedora 44 and Fedora 45 use **Plasma Login Manager (PLM)** as their default display manager, replacing SDDM.
 
 ### Architecture & Security Model
 * **No Arbitrary 3rd-Party QML Greeters**: PLM runs in an isolated system security context. For security and architectural stability, upstream KDE and Fedora do not allow external packages to inject unverified QML code into the login greeter.

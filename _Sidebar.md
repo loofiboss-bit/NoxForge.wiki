@@ -1,8 +1,8 @@
 ### [NoxForge Wiki](Home)
 
-**Libadwaita Parity, Reversible Ecosystem Engine v2 & Dynamic Control Core · 18.0.0**
-Target: Fedora 44 & Arch Linux  
-Plasma 6.7+ · Qt 6.11 · Wayland
+**KDE Plasma 6.8 Union Style Engine, KWin CSD & Wayland Precision · 19.0.0**
+Target: Fedora 44, Fedora 45 & Arch Linux  
+Plasma 6.8+ · Qt 6.11 · Wayland
 
 ---
 
@@ -17,7 +17,7 @@ Plasma 6.7+ · Qt 6.11 · Wayland
 * [Ecosystem & Application Parity](Ecosystem-and-Application-Themes)
 
 #### 📦 Installation Guides
-* [Fedora 44 (COPR & Complete)](Installation-Fedora)
+* [Fedora 44 & 45 (COPR & Complete)](Installation-Fedora)
 * [Arch Linux (PKGBUILD)](Installation-Arch)
 * [Portable (User-Local)](Installation-Portable)
 * [KDE Store (Modular)](Installation-KDE-Store)

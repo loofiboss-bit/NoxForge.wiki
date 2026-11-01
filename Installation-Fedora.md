@@ -1,11 +1,11 @@
-# Installing NoxForge 18.0.0 on Fedora 44 KDE
+# Installing NoxForge 19.0.0 on Fedora 44 & Fedora 45 KDE
 
-NoxForge 18.0.0 provides a first-class, complete-system edition for **Fedora 44 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 19.0.0 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, developer tool ecosystem templates, fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 11).
+The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, developer tool ecosystem templates, fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 12).
 
 The matching source, portable, component, RPM, SRPM, qualification, and checksum
-artifacts are published in the [V18.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v18.0.0).
+artifacts are published in the [V19.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v19.0.0).
 
 ---
 
@@ -36,7 +36,7 @@ rpm -V noxforge
 noxforge-ctl status
 ```
 
-The V18.0.0 package identity is `noxforge-18.0.0-1.fc44`.
+The V19.0.0 package identities are `noxforge-19.0.0-1.fc44` and `noxforge-19.0.0-1.fc45`.
 
 ---
 
@@ -50,7 +50,7 @@ The Fedora RPM package strictly adheres to non-destructive system engineering gu
 
 ---
 
-## 3. Applying NoxForge on Fedora 44
+## 3. Applying NoxForge on Fedora 44 & 45
 
 ### Method A: Unified CLI / Control Center GUI (Recommended)
 
@@ -135,9 +135,9 @@ The RPM package installs `noxforge-ctl` and `noxforge-opacity` directly into `/u
 
 ---
 
-## 5. Fedora 44 Login Screen (PLM & SDDM)
+## 5. Fedora 44 & Fedora 45 Login Screen (PLM & SDDM)
 
-Fedora 44 uses **Plasma Login Manager (PLM)** by default.
+Fedora 44 and Fedora 45 use **Plasma Login Manager (PLM)** by default.
 
 ### Plasma Login Manager (PLM)
 * **Architecture**: PLM does not load third-party custom QML greeter themes for security and system stability reasons.
@@ -170,8 +170,8 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 18.0.0-1.fc44
-Expected version: 18.0.0
+Package: 19.0.0-1.fc44
+Expected version: 19.0.0
 ```
 
 To automatically align any desynchronized surfaces:

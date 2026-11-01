@@ -1,6 +1,6 @@
-# Installing NoxForge 18.0.0 on Arch Linux
+# Installing NoxForge 19.0.0 on Arch Linux
 
-NoxForge targets modern **Arch Linux** installations running **KDE Plasma 6.7+**, **KWin 6.7+**, and **Qt 6.11** under **Wayland**.
+NoxForge targets modern **Arch Linux** installations running **KDE Plasma 6.8+**, **KWin 6.8+**, and **Qt 6.11** under **Wayland**.
 
 The repository includes an updated `PKGBUILD` in `packaging/arch/` to build a clean native Arch package using standard `makepkg`.
 
@@ -36,8 +36,8 @@ For reproducible production packaging, download the release source archive and b
 export SRCDEST="$(mktemp -d)"
 
 # Download the exact release source archive and SHA256SUMS from GitHub Releases
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v18.0.0/noxforge-18.0.0-source.tar.xz -P "$SRCDEST/"
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v18.0.0/SHA256SUMS -P "$SRCDEST/"
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v19.0.0/noxforge-19.0.0-source.tar.xz -P "$SRCDEST/"
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v19.0.0/SHA256SUMS -P "$SRCDEST/"
 
 # Verify SHA-256 checksum
 (cd "$SRCDEST" && sha256sum -c --ignore-missing SHA256SUMS)

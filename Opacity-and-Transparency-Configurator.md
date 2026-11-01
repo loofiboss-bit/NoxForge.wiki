@@ -2,7 +2,7 @@
 
 `noxforge-opacity` is the official configuration suite for customizing surface transparency and frosted glass effects across NoxForge Plasma Desktop Themes and Aurorae window decorations on **KDE Plasma 6**.
 
-In **v18.0.0**, opacity and transparency tuning is also fully integrated into the **Unified Control Suite** via `noxforge-ctl opacity` and Tab 2 (Transparency & Depth) of the 5-tab **NoxForge Control Center** GUI.
+In **v19.0.0**, opacity and transparency tuning is also fully integrated into the **Unified Control Suite** via `noxforge-ctl opacity` and Tab 2 (Transparency & Depth) of the 5-tab **NoxForge Control Center** GUI.
 
 ---
 
@@ -134,9 +134,9 @@ When NoxForge is installed through Fedora RPM (`dnf`), Arch packages (`pacman`),
      `$XDG_DATA_HOME/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/`
      (typically `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/`).
 3. **KDE XDG Precedence**: KDE Plasma natively prioritizes `$XDG_DATA_HOME` over `$XDG_DATA_DIRS`. Plasma seamlessly loads your customized user SVGs without any system configuration hacking.
-4. **Doctor Schema 11 Coherence & Self-Healing**: The diagnostic tool `noxforge-doctor` inspects this directory and identifies user opacity customizations as:
+4. **Doctor Schema 12 Coherence & Self-Healing**: The diagnostic tool `noxforge-doctor` inspects this directory and identifies user opacity customizations as:
    `[info: duplicate-customized]`
-   This keeps the overall installation edition status as **`ok`** rather than flagging a conflict. Additionally, Doctor Schema 11 automatically self-heals by pruning orphaned or hollow user override directories that contain no actual customized assets.
+   This keeps the overall installation edition status as **`ok`** rather than flagging a conflict. Additionally, Doctor Schema 12 automatically self-heals by pruning orphaned or hollow user override directories that contain no actual customized assets.
 
 ---
 
@@ -147,7 +147,7 @@ Whenever opacity settings are modified:
 1. **SVG Cache Purge**: Automatically removes rendered Plasma binary theme caches:
    - `~/.cache/plasma_theme_*.kcache`
    - `~/.cache/plasma-svgelements-*`
-2. **Safe D-Bus Notification**: In v18.0.0, the tool sends clean D-Bus refresh signals to KWin and Plasma Shell while avoiding deprecated methods that could cause SIGSEGV on Plasma 6.7+ / Qt 6.11.
+2. **Safe D-Bus Notification**: In v19.0.0, the tool sends clean D-Bus refresh signals to KWin and Plasma Shell while avoiding deprecated methods that could cause SIGSEGV on Plasma 6.8+ / Qt 6.11.
 3. If `--no-reload` is passed, disk caches and reload signals are skipped (useful for batch scripts).
 
 ---

@@ -1,4 +1,4 @@
-# Native Qt 6 Style Plugin (NoxForge 18.0.0)
+# Native Qt 6 Style Plugin (NoxForge 19.0.0)
 
 The complete-system edition of NoxForge includes a high-performance, native C++ Qt 6 style plugin (`libnoxforge6.so`).
 
@@ -9,7 +9,7 @@ It translates the NoxForge design language into native Qt Widgets (such as Dolph
 ## 1. Architecture & Design Principles
 
 * **`QCommonStyle` Implementation**: Derived cleanly from Qt's standard `QCommonStyle` using modern C++20.
-* **Dynamic Palette & Accent Engine**: In Version 18.0.0, the plugin dynamically switches between **Graphite** (`NoxForgePalette::Standard`) and **Obsidian OLED** (`NoxForgePalette::Obsidian`) palettes and adapts to the Forge Accent Matrix (`lime`, `cyan`, `violet`, `amber`, and arbitrary WCAG AA custom hexes) at runtime without requiring desktop or application restarts.
+* **Dynamic Palette & Accent Engine**: In Version 19.0.0, the plugin dynamically switches between **Graphite** (`NoxForgePalette::Standard`) and **Obsidian OLED** (`NoxForgePalette::Obsidian`) palettes and adapts to the Forge Accent Matrix (`lime`, `cyan`, `violet`, `amber`, and arbitrary WCAG AA custom hexes) at runtime without requiring desktop or application restarts.
 * **Harmonized Surface Selection**: Implements dynamic C++ accent harmonization via `activeSurfaceSelected` and `activeAccentSoft`. When Cyan, Violet, Amber, or custom accents are selected, list and tree selection rows are automatically tinted with the matching accent tone rather than a conflicting green shade.
 * **Dynamic QMenu Geometry**: Intelligent action item margins, paddings, and font metrics prevent text clipping or label truncation across diverse font sizes, DPI settings, and fractional scaling factors (100% to 200%).
 * **Pure Public Qt APIs**: The plugin uses strictly public Qt 6 APIs (`Qt6Core`, `Qt6Gui`, `Qt6Widgets`). It completely eschews private Qt headers, guaranteeing binary stability and forward compatibility across Qt 6.7, 6.8, 6.9, 6.10, and 6.11+ updates.
@@ -33,7 +33,7 @@ namespace NoxForgePalette {
 ```
 
 ### Dynamic Accent Matrix & Custom Hex Adaptation
-In v18.0.0, the style engine queries the active accent highlight in four cascading tiers:
+In v19.0.0, the style engine queries the active accent highlight in four cascading tiers:
 1. `NOXFORGE_ACCENT_HEX` or `NOXFORGE_ACCENT` environment variables (`lime`, `cyan`, `violet`, `amber`, or `#RRGGBB`).
 2. Custom accent configuration in `~/.config/noxforge/accent.conf` or `tokens.json`.
 3. KDE configuration in `kdeglobals [General] AccentColor`.

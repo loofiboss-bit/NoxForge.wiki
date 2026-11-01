@@ -1,4 +1,4 @@
-# Portable User-Local Installation (NoxForge 18.0.0)
+# Portable User-Local Installation (NoxForge 19.0.0)
 
 The **Portable Edition** allows you to install NoxForge completely within your user directory (`$HOME/.local/share/`) without requiring root permissions, `sudo`, or package managers.
 
@@ -13,18 +13,18 @@ To ensure complete reversibility and stability without root:
 * **No Login Manager Writes**: Display managers (PLM, SDDM) run as root and are not modified by the portable user installer.
 * **Component Ownership Manifest**: The installer records every file placed on the filesystem into a manifest at `$XDG_DATA_HOME/noxforge/manifest.json`. The uninstaller references this manifest to ensure only project-owned files are deleted.
 * **No Settings Mutation**: The installer places files in standard XDG search paths but **never changes active KDE configuration** automatically.
-* **Full Developer Ecosystem Parity**: Starting in **v18.0.0**, the portable bundle packages all third-party developer tool themes (Zed, VS Code, Neovim, Helix, btop, Starship, Fastfetch, Discord, Firefox), `noxforge-ctl`, and the multi-tab Control Center GUI (`control_center.py`).
+* **Full Developer Ecosystem Parity**: Starting in **v19.0.0**, the portable bundle packages all third-party developer tool themes (Zed, VS Code, Neovim, Helix, btop, Starship, Fastfetch, Discord, Firefox), `noxforge-ctl`, and the multi-tab Control Center GUI (`control_center.py`).
 
 ---
 
 ## 2. Installation Steps
 
 ### Step 1: Download & Extract
-Download the portable archive (`noxforge-18.0.0-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
+Download the portable archive (`noxforge-19.0.0-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
 
 ```bash
 # Extract the portable bundle
-tar -xJf noxforge-18.0.0-portable.tar.xz
+tar -xJf noxforge-19.0.0-portable.tar.xz
 cd noxforge
 ```
 

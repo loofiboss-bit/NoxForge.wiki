@@ -1,4 +1,4 @@
-# Rollback & Clean Uninstallation (NoxForge 18.0.0)
+# Rollback & Clean Uninstallation (NoxForge 19.0.0)
 
 NoxForge is engineered to be 100% reversible. Because installation never alters existing configuration files destructively, rolling back or removing the theme is safe and straightforward.
 
@@ -44,7 +44,7 @@ Open **System Settings** and re-select standard KDE defaults:
 
 Once your desktop session is pointing back to default assets, execute the appropriate removal command for your edition:
 
-### Fedora 44 (RPM / DNF)
+### Fedora 44 and Fedora 45 (RPM / DNF)
 ```bash
 sudo dnf remove --no-autoremove noxforge
 ```
@@ -73,7 +73,7 @@ The uninstaller reads `$XDG_DATA_HOME/noxforge/manifest.json` and cleanly delete
 NoxForge operates strictly cleanly:
 * Once `noxforge-ctl schedule --disable` has been executed, there are no orphaned background daemons or timers.
 * Your core KDE configuration files (`~/.config/kdeglobals`, `~/.config/plasmarc`, etc.) revert safely to the selected standard theme.
-* Run `noxforge-doctor` (Doctor Schema 11) to verify clean removal:
+* Run `noxforge-doctor` (Doctor Schema 12) to verify clean removal:
 ```bash
 noxforge-doctor --json
 ```
