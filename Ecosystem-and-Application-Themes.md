@@ -1,4 +1,4 @@
-# Ecosystem & Application Parity (NoxForge 19.0.0)
+# Ecosystem & Application Parity (NoxForge 20.0.0)
 
 NoxForge extends beyond the KDE Plasma desktop shell to deliver a seamless visual experience across editors, terminals, browsers, and desktop applications.
 
@@ -29,12 +29,16 @@ gsettings set org.gnome.desktop.interface gtk-theme "NoxForge"
 ```
 
 ### Dynamic GTK 3/4 Accent Synchronization
-Starting in **v19.0.0**, setting the accent color with `noxforge-ctl accent [lime|cyan|violet|amber|system|custom]` automatically and non-destructively synchronizes the user's GTK 3 and GTK 4 CSS overrides in `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css`, keeping GNOME and GTK applications in perfect visual harmony with KDE Plasma.
+Setting the accent color with `noxforge-ctl accent [lime|cyan|violet|amber|system|custom]` automatically and non-destructively synchronizes the user's GTK 3 and GTK 4 CSS overrides in `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css`, keeping GNOME and GTK applications in perfect visual harmony with KDE Plasma.
 
 ### Flatpak Application Access
-Sandboxed Flatpak applications do not have unrestricted filesystem access to host theme paths by default. To allow Flatpaks to discover NoxForge themes:
+Sandboxed Flatpak applications do not have unrestricted filesystem access to host theme paths by default. To allow Flatpaks to discover NoxForge themes and Kinetic icons:
 ```bash
-flatpak override --user --filesystem=xdg-data/themes:ro
+noxforge-ctl flatpak --enable
+```
+Or manually:
+```bash
+flatpak override --user --filesystem=xdg-data/themes:ro --filesystem=xdg-data/icons:ro
 ```
 `noxforge-doctor` automatically checks for this override in its ecosystem audit.
 
@@ -201,7 +205,7 @@ In Vesktop Settings → **Themes**, toggle on **NoxForge** or **NoxForge Obsidia
 
 ## 5. Automated Ecosystem Deployment (`noxforge-ctl ecosystem`)
 
-Starting with **v19.0.0**, you no longer need to manually copy theme files into separate application directories. Use the `noxforge-ctl ecosystem` command or **Tab 5 ("Ecosystem & Apps")** in the Control Center GUI to automatically detect installed tools and non-destructively deploy themes:
+Use the `noxforge-ctl ecosystem` command or **Tab 5 ("Ecosystem & Apps")** in Control Center v5 to automatically detect installed tools (Ecosystem v3 adds **Yazi**, **Lazygit**, **Zellij**, and **Tmux** across 18 supported apps) and non-destructively deploy or restore themes with automatic `.noxforge.bak` backups:
 
 ```bash
 # Check detection and theme deployment status across all tools:
@@ -210,14 +214,17 @@ noxforge-ctl ecosystem status
 # Deploy themes to all detected ecosystem applications in one step:
 noxforge-ctl ecosystem apply all
 
-# Deploy themes only to specific applications:
-noxforge-ctl ecosystem apply zed ghostty btop fastfetch
+# Deploy themes only to specific applications (including Ecosystem v3 apps):
+noxforge-ctl ecosystem apply yazi lazygit zellij tmux zed ghostty btop
+
+# Restore original configs:
+noxforge-ctl ecosystem restore all
 
 # Preview actions without copying files:
 noxforge-ctl ecosystem apply all --dry-run --json
 ```
 
-Or open the **NoxForge Control Center** (`noxforge-ctl gui`), navigate to **Tab 5 (Ecosystem & Apps)**, and click **Apply Themes to Ecosystem**.
+Or open the **NoxForge Control Center v5** (`noxforge-ctl gui`), navigate to **Tab 5 (Ecosystem & Apps)**, and click **Apply Themes to Ecosystem**.
 
 ---
 
@@ -235,6 +242,6 @@ noxforge-ctl switch graphite
 # Synchronize all desktop layers and active GTK themes:
 noxforge-ctl sync
 
-# Repair any desynchronized surfaces via doctor (Schema 12):
+# Repair any desynchronized surfaces via doctor (Schema 13):
 noxforge-doctor --apply-sync obsidian
 ```

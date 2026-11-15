@@ -1,4 +1,4 @@
-# Window Decorations & Task Switcher (NoxForge 19.0.0)
+# Window Decorations & Task Switcher (NoxForge 20.0.0)
 
 Window management aesthetics and ergonomics in NoxForge are governed by the **Aurorae Window Decoration** and the **KWin TabBox (Task Switcher)**.
 
@@ -45,7 +45,7 @@ Both TabBox packages are generated deterministically from canonical single sourc
 * `io.github.loofiboss.noxforge.obsidian.desktop` (Obsidian OLED)
 
 ### Design & Motion Principles
-* **Pure OLED Parity**: The Obsidian switcher (`io.github.loofiboss.noxforge.obsidian.desktop`) renders against a true pitch-black `#000000` translucent background with strict Token Schema 15 and MotionPolicy enforcement.
+* **Pure OLED Parity**: The Obsidian switcher (`io.github.loofiboss.noxforge.obsidian.desktop`) renders against a true pitch-black `#000000` translucent background with strict Token Schema 16 and MotionPolicy enforcement.
 * **Text & Icon Focus**: Uses KWin's authoritative caption, application icon, and minimized status roles, avoiding blurry live thumbnail previews that consume unnecessary memory and compositor cycles.
 * **Fluid Alt+Tab Cycling**: Bidirectional index synchronization with `Connections` signal handling (`tabBox.currentIndex`), smooth mouse wheel and touchpad scrolling via `WheelHandler`, and keyboard arrow navigation with full RTL support.
 * **Tactile Elevation & Dynamic Accent**: Active cards feature tactile elevation (`scale: 1.03`), icon scale bounce (`scale: 1.08`), and an expanding accent indicator bar dynamically colored by the active Forge accent (Lime, Cyan, Violet, Amber, or custom).

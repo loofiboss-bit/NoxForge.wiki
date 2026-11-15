@@ -1,4 +1,4 @@
-# Quick Start Guide for NoxForge 19.0.0
+# Quick Start Guide for NoxForge 20.0.0
 
 This guide gets you up and running with NoxForge on your system within minutes. Choose the workflow matching your platform and requirements.
 
@@ -71,7 +71,7 @@ The portable edition installs cleanly into your user directory (`~/.local/share/
 ### Step 1: Extract & Test
 ```bash
 # Extract the portable archive
-tar -xJf noxforge-19.0.0-portable.tar.xz
+tar -xJf noxforge-20.0.0-portable.tar.xz
 cd noxforge
 
 # Perform a dry-run check (verifies files without writing)
@@ -91,7 +91,7 @@ cd noxforge
 
 ## 4. Applying NoxForge Desktop Profiles
 
-Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. Starting with **v19.0.0**, you can activate and align your desktop using the unified CLI, the graphical Control Center, or standard KDE System Settings:
+Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. Starting with **v20.0.0**, you can activate and align your desktop using the unified CLI, the graphical Control Center, or standard KDE System Settings:
 
 ### Option A: Unified Orchestration (Fastest — 1 Command)
 
@@ -181,7 +181,7 @@ Ensure your active selections across Plasma Style, Color Scheme, Aurorae, TabBox
 noxforge-doctor
 ```
 
-If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. In **Schema 12**, you can automatically align all active surfaces to either palette with a single non-destructive command:
+If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. In **Schema 13**, you can automatically align all active surfaces to either palette with a single non-destructive command:
 
 ```bash
 # Align all surfaces to Obsidian OLED:
@@ -194,4 +194,4 @@ noxforge-doctor --apply-sync graphite
 noxforge-doctor --remediation-plan
 ```
 
-Doctor Schema 12 also verifies single-source QML variant drift across all 12 targets, reduced-motion policy, custom accent contrast, and developer ecosystem alignment.
+Doctor Schema 13 also verifies single-source QML variant drift across all 12 targets, reduced-motion policy, custom accent contrast, and developer ecosystem alignment.

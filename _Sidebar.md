@@ -1,6 +1,6 @@
 ### [NoxForge Wiki](Home)
 
-**KDE Plasma 6.8 Union Style Engine, KWin CSD & Wayland Precision · 19.0.0**
+**Kinetic Iconography, Multi-Level Status Engine & Ecosystem v3 · 20.0.0**
 Target: Fedora 44, Fedora 45 & Arch Linux  
 Plasma 6.8+ · Qt 6.11 · Wayland
 

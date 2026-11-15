@@ -1,12 +1,12 @@
-# NoxForge Control Center & Unified CLI (`noxforge-ctl`)
+# NoxForge Control Center v5 & Unified CLI (`noxforge-ctl`)
 
-`noxforge-ctl` and the **NoxForge Control Center** provide a unified orchestration suite for switching palettes, customizing accent highlights, tuning transparency, managing diurnal schedules, deploying developer ecosystem themes, and verifying system health across **KDE Plasma 6**.
+`noxforge-ctl` and **NoxForge Control Center v5** provide a unified orchestration suite for switching palettes, customizing accent highlights, configuring Kinetic Iconography, tuning transparency, managing diurnal schedules, deploying Ecosystem v3 themes, and verifying system health across **KDE Plasma 6.8+**.
 
 ---
 
 ## 1. Overview & Capabilities
 
-Starting with **v19.0.0**, NoxForge includes an expanded command-line orchestration engine (`noxforge-ctl`) and a 5-tab interactive graphical interface (**NoxForge Control Center** / `noxforge-ctl gui` / application launcher).
+In **v20.0.0**, NoxForge includes an expanded command-line orchestration engine (`noxforge-ctl`) and a 5-tab interactive graphical interface (**NoxForge Control Center v5 Studio** / `noxforge-ctl gui` / application launcher).
 
 ```text
 NoxForge Orchestration Architecture
@@ -14,28 +14,31 @@ NoxForge Orchestration Architecture
 │   ├── switch     ── Rapid Profile Switching (Graphite ↔ Obsidian)
 │   ├── sync       ── Full Desktop Layer Synchronization (Plasma, GTK, Icons, Sounds)
 │   ├── accent     ── Forge Accent Matrix & WCAG AA Custom Hex (#RRGGBB)
+│   ├── icons      ── Kinetic Icon Studio (Custom Accent Tint & 16/22/auto Optical Mode)
 │   ├── status     ── Desktop Surface & Palette Inspection
 │   ├── opacity    ── Panel, Popup & Titlebar Transparency Tuning
 │   ├── schedule   ── Automated Day/Night Diurnal Transitions (Configurable Times)
-│   ├── ecosystem  ── Developer Tools Theme Deployment (Ghostty, Zed, btop, Fastfetch, etc.)
-│   ├── doctor     ── System Integrity & Schema 12 Diagnostic Audit
-│   └── gui        ── Interactive 5-Tab Control Center Application
-└── NoxForge Control Center (PySide6 / Qt 6 GUI)
-    ├── Tab 1: Profile & Accent (Visual Switches, Badges, Custom Hex, Live Sync)
+│   ├── ecosystem  ── Ecosystem v3 Theme Deployment (18 Apps incl. Yazi, Lazygit, Zellij, Tmux)
+│   ├── flatpak    ── Read-Only Flatpak GTK/Qt/Icon Override Management
+│   ├── doctor     ── System Integrity & Schema 13 Diagnostic Audit
+│   └── gui        ── Interactive 5-Tab Control Center v5 Studio
+└── NoxForge Control Center v5 (PySide6 / Qt 6 GUI)
+    ├── Tab 1: Profile & Accent (Visual Switches, Custom Hex, Kinetic Icon Studio, Live Sync)
     ├── Tab 2: Transparency & Depth (Live Wallpaper Blur Simulation, Preset Cards, Sliders)
-    ├── Tab 3: Accessibility & Motion (Reduced Motion Detection, Contrast Calculator, Error Shake Trigger)
-    ├── Tab 4: System Health & Doctor (Doctor Schema 12 Audit, One-Click Repair, Copy Report)
-    └── Tab 5: Ecosystem & Apps (Opt-In Developer Tool Theme Synchronization)
+    ├── Tab 3: Accessibility & Motion (Reduced Motion, Plasma 6.8 Union/KWin CSD, Contrast Calculator)
+    ├── Tab 4: System Health & Doctor (Doctor Schema 13 Audit, One-Click Repair, Copy Report)
+    └── Tab 5: Ecosystem & Apps (18-App Ecosystem v3 Synchronization & Flatpak Overrides)
 ```
 
 Key capabilities:
 * **Single-Command Profile Switching**: Instantly switch between the default layered **Graphite** palette (`#0D1419`) and the pure **Obsidian OLED** true-black palette (`#000000`) across all desktop surfaces.
 * **Forge Accent Matrix & Custom Hex**: Select between curated Forge accents (`lime`, `cyan`, `violet`, `amber`, `system`) or any custom hex code (`custom '#HEX'`) with mathematical relative luminance WCAG AA (4.5:1) validation and automatic GTK 3/4 synchronization.
+* **Kinetic Icon Studio (`icons`)**: Customize icon accent tinting and optical icon density (`16`, `22`, `auto`) and preview live animated 16-frame sprites and Battery/Wi-Fi/Volume multi-level ladders inside Control Center v5.
 * **Desktop Layer Synchronization**: The `sync` command aligns all desktop layers (Look-and-Feel, color scheme, Plasma style, widget style, window decorations, icons, cursors, sounds, and GTK 3/4 themes) in one step.
-* **Developer Ecosystem Integration**: Audit and deploy themes to developer tools (`noxforge-ctl ecosystem apply [all|app]`) including Ghostty, Alacritty, Kitty, Foot, btop, Neovim, Helix, Zed, Starship, Fastfetch, VS Code, Discord, and Firefox.
+* **Developer Ecosystem v3 Integration**: Audit and deploy themes to 18 developer tools (`noxforge-ctl ecosystem apply [all|app]`) including **Yazi**, **Lazygit**, **Zellij**, **Tmux**, Ghostty, Alacritty, Kitty, Foot, btop, Neovim, Helix, Zed, Starship, Obsidian, Rofi, VS Code, Discord, and Firefox.
 * **Integrated Transparency & Frosted Glass**: Adjust panel, dialog, tooltip, and Aurorae window decoration opacity via presets (`frost`, `glass`, `solid`, etc.) or fine-grained sliders.
 * **Configurable Diurnal Automation**: Systemd user timer with custom transition boundaries (`--day-time` and `--night-time`) to automatically transition between Graphite during daylight hours and Obsidian at night.
-* **Read-Only Diagnostics & Auto-Sync**: Integrated with `noxforge-doctor` Schema 12 to detect misaligned components, audit QML variants, check reduced-motion policies, and offer one-click non-destructive configuration repair.
+* **Read-Only Diagnostics & Auto-Sync**: Integrated with `noxforge-doctor` Schema 13 (`iconLevelMatrix`, `animations`, `unionStyleStatus`, `waylandCompositor`) to detect misaligned components, audit QML variants, check reduced-motion policies, and offer one-click non-destructive configuration repair.
 
 ---
 
@@ -44,7 +47,7 @@ Key capabilities:
 ### Synopsis
 
 ```bash
-noxforge-ctl {switch,sync,accent,status,opacity,doctor,schedule,ecosystem,union,kwin-csd,completion,gui} [options]
+noxforge-ctl {switch,sync,accent,icons,status,opacity,doctor,schedule,ecosystem,flatpak,union,kwin-csd,motion,wallpaper,export,import,preset,completion,gui} [options]
 ```
 
 ### Subcommands & Workflows
@@ -81,7 +84,7 @@ noxforge-ctl sync --dry-run --json
 ```
 
 #### 3. `accent` — Accent Matrix & Custom Hex Selection
-Select the active Forge accent highlight from Token Schema 15, or pass a custom hex color. Custom accents enforce mathematical relative luminance and require minimum 4.5:1 WCAG AA contrast against both graphite (`#141E25`) and obsidian (`#000000`) surfaces. Also automatically synchronizes user GTK 3 and GTK 4 accent overrides (`~/.config/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`):
+Select the active Forge accent highlight from Token Schema 16, or pass a custom hex color. Custom accents enforce mathematical relative luminance and require minimum 4.5:1 WCAG AA contrast against both graphite (`#141E25`) and obsidian (`#000000`) surfaces. Also automatically synchronizes user GTK 3 and GTK 4 accent overrides (`~/.config/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`):
 
 ```bash
 # Active Forge Lime (#A3FF47 - default focus & tactical signal)
@@ -225,7 +228,7 @@ The interface is organized into five dedicated tabs:
 * **Kinetic Error Shake Test**: Interactive trigger testing the 220ms damped spring horizontal error-shake (+/-8px -> +/-4px -> 0px) and verifying its clean static edge-flash fallback when reduced motion is enabled.
 
 ### Tab 4: System Health & Doctor
-* **Integrated Diagnostics**: Embedded `noxforge-doctor` Schema 12 report with one-click refresh.
+* **Integrated Diagnostics**: Embedded `noxforge-doctor` Schema 13 report with one-click refresh.
 * **Synchronization Monitor**: Visual status indicator reporting whether desktop surfaces are currently `synchronized`, `desynchronized`, or `customized`.
 * **One-Click "Align Configuration"**: Instantly repairs mixed or desynchronized surfaces (equivalent to `noxforge-doctor --apply-sync`).
 * **Copy Diagnostic Report**: Copies full JSON or human-readable diagnostic report for issue tracking.

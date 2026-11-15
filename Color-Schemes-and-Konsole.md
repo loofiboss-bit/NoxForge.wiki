@@ -1,4 +1,4 @@
-# Color Schemes & Terminal Profiles (NoxForge 19.0.0)
+# Color Schemes & Terminal Profiles (NoxForge 20.0.0)
 
 NoxForge provides two complete color schemes for KDE applications and corresponding terminal color profiles for **Konsole**, designed to eliminate glare and eye strain.
 
@@ -29,9 +29,9 @@ Engineered specifically for OLED displays and extreme dark-mode enthusiasts:
 
 ---
 
-## 2. Text & Accent Tokens (Token Schema 15)
+## 2. Text & Accent Tokens (Token Schema 16)
 
-NoxForge 19.0.0 uses **Tokens Schema 15**, introducing dedicated `surfaceSelected` and `surfaceSelectedObsidian` tokens for every accent palette, ensuring tree views, list selections, and menu highlights harmonize naturally without green-tint bleed on cool or warm accents:
+NoxForge 20.0.0 uses **Tokens Schema 16**, introducing dedicated `surfaceSelected` and `surfaceSelectedObsidian` tokens for every accent palette, ensuring tree views, list selections, and menu highlights harmonize naturally without green-tint bleed on cool or warm accents:
 
 | Token | Hex Value | RGB | Role | Contrast vs Background |
 | :--- | :--- | :--- | :--- | :---: |
@@ -49,7 +49,7 @@ NoxForge 19.0.0 uses **Tokens Schema 15**, introducing dedicated `surfaceSelecte
 | `negative` | `#FF6B7A` | `255, 107, 122` | Errors and destructive confirmations | **5.67 : 1** |
 
 ### Custom Accent Tokens
-In addition to the 4 canonical presets, NoxForge 19.0.0 supports arbitrary user-defined hex accents via `noxforge-ctl accent custom --hex "<HEX>"`. Custom accents are strictly validated against WCAG AA standards (minimum **4.5:1** contrast ratio against `#0D1419`) and compute corresponding `surfaceSelected` tinting automatically.
+In addition to the 4 canonical presets, NoxForge 20.0.0 supports arbitrary user-defined hex accents via `noxforge-ctl accent custom --hex "<HEX>"`. Custom accents are strictly validated against WCAG AA standards (minimum **4.5:1** contrast ratio against `#0D1419`) and compute corresponding `surfaceSelected` tinting automatically.
 
 ---
 
@@ -84,7 +84,7 @@ NoxForge ships two dedicated `.colorscheme` files for KDE's Konsole terminal emu
 
 ## 4. Rapid CLI Palette & Accent Switching
 
-In v19.0.0, use `noxforge-ctl` to switch color palettes and accents across your entire desktop in seconds (which automatically writes GTK 3/4 CSS overrides and broadcasts KDE plasma color settings):
+In v20.0.0, use `noxforge-ctl` to switch color palettes and accents across your entire desktop in seconds (which automatically writes GTK 3/4 CSS overrides and broadcasts KDE plasma color settings):
 
 ```bash
 # Switch to Obsidian OLED

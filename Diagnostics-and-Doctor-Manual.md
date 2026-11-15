@@ -1,6 +1,6 @@
-# NoxForge 19.0.0 Doctor Manual (Schema 12)
+# NoxForge 20.0.0 Doctor Manual (Schema 13)
 
-`noxforge-doctor` is the built-in diagnostic and health inspection CLI tool for NoxForge. It validates component discovery, file integrity, edition coherence, active desktop configuration, palette synchronization, QML variant drift, reduced motion compliance, custom accent contrast, and developer ecosystem alignment.
+`noxforge-doctor` is the built-in diagnostic and health inspection CLI tool for NoxForge. It validates component discovery, file integrity, edition coherence, active desktop configuration, palette synchronization, Kinetic multi-level icon matrices and animated sprites, QML variant drift, reduced motion compliance, custom accent contrast, and developer ecosystem alignment.
 
 ---
 
@@ -8,7 +8,7 @@
 
 * **Pure Read-Only Operations**: The doctor **never writes files, never modifies settings, never clears caches, never restarts processes, and never requests root/sudo privileges** (unless `--apply-sync` is explicitly invoked by the user to align user-level KDE configs).
 * **Zero Host Contamination**: It can inspect your live running desktop or an isolated offline build tree via `--root`.
-* **Standardized JSON Schema 12**: Provides rich, machine-readable JSON for automated continuous integration, provisioning scripts, ecosystem audits, and system health checks. Top-level objects include `edition`, `loginSurface`, `paletteSynchronization`, `qmlVariantDrift`, `reducedMotion`, `customAccentContrast`, `faceAuthApi`, `ecosystem`, `versionCoherence`, `criticalIcons`, and `iconAdaptation`.
+* **Standardized JSON Schema 13**: Provides rich, machine-readable JSON for automated continuous integration, provisioning scripts, ecosystem audits, and system health checks. Top-level objects include `edition`, `loginSurface`, `paletteSynchronization`, `iconLevelMatrix`, `animations`, `unionStyleStatus`, `waylandCompositor`, `qmlVariantDrift`, `reducedMotion`, `customAccentContrast`, `faceAuthApi`, `ecosystem`, `versionCoherence`, `criticalIcons`, and `iconAdaptation`.
 * **QML Variant Drift Detection**: Audits all 12 generated QML variant files (Lock Screen, SDDM, TabBox main & Switcher, Splash, Logout) against canonical templates in `qml/shared/` under Schema 2.
 * **Palette Synchronization Tracking**: Verifies whether active desktop surfaces (Color Scheme, Plasma Style, Aurorae, TabBox, Splash, Lock Screen, and Wallpapers) match either the Standard Graphite or Obsidian OLED profile.
 * **Automated Non-Destructive Alignment**: Introduces `--apply-sync [graphite|obsidian]` to automatically align desynchronized desktop surfaces without modifying root or package files.
@@ -44,7 +44,7 @@ noxforge-ctl doctor
 # Portable user-local installation
 "${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-doctor"
 
-# Emit Schema 12 JSON for automation or scripting
+# Emit Schema 13 JSON for automation or scripting
 noxforge-doctor --json
 
 # Align desktop surfaces to Obsidian OLED
@@ -62,7 +62,7 @@ noxforge-doctor --root /tmp/noxforge-stage --json
 
 ---
 
-## 3. Interpreting Doctor Output (Schema 12)
+## 3. Interpreting Doctor Output (Schema 13)
 
 ### Standard Text Report
 Running `noxforge-doctor` on a healthy complete-system installation produces:
@@ -72,27 +72,27 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized (standard)
-Package: 19.0.0-1.fc44
-Expected version: 19.0.0
-  global-theme: found (19.0.0)
+Package: 20.0.0-1.fc44
+Expected version: 20.0.0
+  global-theme: found (20.0.0)
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.desktop/metadata.json
-  global-theme-obsidian: found (19.0.0)
+  global-theme-obsidian: found (20.0.0)
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.obsidian.desktop/metadata.json
   lockscreen: found
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.desktop/contents/lockscreen/LockScreen.qml
   lockscreen-obsidian: found
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.obsidian.desktop/contents/lockscreen/LockScreen.qml
-  plasma-style: found (19.0.0)
+  plasma-style: found (20.0.0)
     effective: /usr/share/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/metadata.json
-  plasma-style-obsidian: found (19.0.0)
+  plasma-style-obsidian: found (20.0.0)
     effective: /usr/share/plasma/desktoptheme/io.github.loofiboss.noxforge.obsidian.desktop/metadata.json
   color-scheme: found
     effective: /usr/share/color-schemes/NoxForgeDark.colors
   color-scheme-obsidian: found
     effective: /usr/share/color-schemes/NoxForgeObsidian.colors
-  aurorae: found (19.0.0)
+  aurorae: found (20.0.0)
     effective: /usr/share/aurorae/themes/io.github.loofiboss.noxforge.desktop/metadata.desktop
-  aurorae-obsidian: found (19.0.0)
+  aurorae-obsidian: found (20.0.0)
     effective: /usr/share/aurorae/themes/io.github.loofiboss.noxforge.obsidian.desktop/metadata.desktop
   icons: found
     effective: /usr/share/icons/NoxForge/index.theme
@@ -100,19 +100,19 @@ Expected version: 19.0.0
     effective: /usr/share/icons/NoxForge-Cursors/index.theme
   sounds: found
     effective: /usr/share/sounds/NoxForge/index.theme
-  wallpaper: found (19.0.0)
+  wallpaper: found (20.0.0)
     effective: /usr/share/wallpapers/NoxForge/metadata.json
-  kwin-switcher: found (19.0.0)
+  kwin-switcher: found (20.0.0)
     effective: /usr/share/kwin/tabbox/io.github.loofiboss.noxforge.desktop/metadata.json
-  kwin-switcher-obsidian: found (19.0.0)
+  kwin-switcher-obsidian: found (20.0.0)
     effective: /usr/share/kwin/tabbox/io.github.loofiboss.noxforge.obsidian.desktop/metadata.json
   qt-style: found
     discovered: /usr/lib64/qt6/plugins/styles/libnoxforge6.so
-  sddm: found (19.0.0)
-  sddm-obsidian: found (19.0.0)
-  control-suite: found (19.0.0)
+  sddm: found (20.0.0)
+  sddm-obsidian: found (20.0.0)
+  control-suite: found (20.0.0)
     effective: /usr/bin/noxforge-ctl
-  opacity-configurator: found (19.0.0)
+  opacity-configurator: found (20.0.0)
     effective: /usr/bin/noxforge-opacity
   gtk-themes: found
   syntax-themes: found
@@ -134,7 +134,7 @@ Active settings (read-only):
   kwinSwitcher: io.github.loofiboss.noxforge.desktop
   plasmaStyle: io.github.loofiboss.noxforge.desktop
   qtStyle: NoxForge
-Diagnostics (Schema 12):
+Diagnostics (Schema 13):
   qmlVariantDrift: synchronized (12 targets verified)
   reducedMotion: respect-system (durationFactor=1.0)
   customAccentContrast: not-applicable (preset lime active)
@@ -153,7 +153,7 @@ The doctor's `issues` array categorizes findings by code and severity:
 | Issue Code | Severity | Root Cause | Recommended Action |
 | :--- | :---: | :--- | :--- |
 | **`missing-required`** | **Error** | A mandatory component for the detected edition is missing from disk. | Reinstall the package via DNF/pacman or rerun the portable installer. |
-| **`mixed-versions`** | **Error** | Installed component versions disagree with each other or the installed VERSION marker. | Upgrade all components to version 19.0.0 to ensure token consistency. |
+| **`mixed-versions`** | **Error** | Installed component versions disagree with each other or the installed VERSION marker. | Upgrade all components to version 20.0.0 to ensure token consistency. |
 | **`version-incoherence`** | **Warning** | Divergent legacy copies detected across component roots. | Remove shadowed older copies or align installation directories. |
 | **`qml-variant-drift`** | **Warning** | Generated QML variant differs from canonical shared template in `qml/shared/`. | Regenerate variants (`scripts/generate_design_system.py`) or reinstall package. |
 | **`custom-accent-low-contrast`**| **Warning**| Active custom accent fails WCAG AA (4.5:1) minimum contrast against dark surfaces. | Select a brighter accent hex using `noxforge-ctl accent custom '#HEX'`. |
@@ -166,7 +166,7 @@ The doctor's `issues` array categorizes findings by code and severity:
 
 ## 5. Non-Destructive Alignment & Remediation
 
-In Schema 12, resolving misaligned palettes can be performed in one non-destructive command:
+In Schema 13, resolving misaligned palettes can be performed in one non-destructive command:
 
 ```bash
 # Automatically align all desktop surfaces to Obsidian OLED:

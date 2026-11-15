@@ -1,4 +1,4 @@
-# Look-and-Feel & Plasma Style (NoxForge 19.0.0)
+# Look-and-Feel & Plasma Style (NoxForge 20.0.0)
 
 The shell visual experience of NoxForge is driven by two tightly coupled components: the **Global Theme (Look-and-Feel)** and the **Plasma Style (Desktop Theme)**.
 

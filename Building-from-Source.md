@@ -1,4 +1,4 @@
-# Building NoxForge 19.0.0 from Source & Developer Reference
+# Building NoxForge 20.0.0 from Source & Developer Reference
 
 This guide covers building NoxForge from source, compiling the single-source QML schemas, running the test suites, verifying contracts, and assembling release packages.
 
@@ -52,7 +52,7 @@ The compiled runtime-adaptive Qt 6 style plugin will be emitted at:
 `build/plugins/styles/libnoxforge6.so`
 
 ### Single-Source QML Generation (Schema 2)
-In NoxForge 19.0.0, the 12 QML variant targets across Graphite and Obsidian are compiled from `qml/shared/`. To manually recompile or verify variants:
+In NoxForge 20.0.0, the 12 QML variant targets across Graphite and Obsidian are compiled from `qml/shared/`. To manually recompile or verify variants:
 ```bash
 python3 scripts/compile_qml_variants.py
 ```
@@ -130,7 +130,7 @@ You can test installing to a temporary staging root without affecting your activ
 # Install to local staging folder
 DESTDIR="$PWD/stage" cmake --install build
 
-# Inspect the staged filesystem using the doctor (Doctor Schema 12)
+# Inspect the staged filesystem using the doctor (Doctor Schema 13)
 python3 tools/noxforge-doctor --root "$PWD/stage" --json
 
 # Test repair dry-run on staged files:
@@ -144,7 +144,7 @@ python3 tools/noxforge-doctor --root "$PWD/stage" --apply-sync graphite --dry-ru
 To generate the complete set of release packages (portable bundle, store packages, and source tarball):
 
 ```bash
-# Build portable archive (noxforge-19.0.0-portable.tar.xz):
+# Build portable archive (noxforge-20.0.0-portable.tar.xz):
 ./packaging/portable/build-portable.sh
 
 # Build store modular component packages:

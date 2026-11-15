@@ -21,7 +21,7 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 ## 3. Unified Control Suite & Opacity Configurator
 
 ![NoxForge Opacity Configurator GUI](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/noxforge-opacity-gui.png)
-*The Qt 6 graphical interface for NoxForge configuration. NoxForge 19.0.0 expands this into the 5-tab Unified Control Center (`noxforge-ctl gui` / `control_center.py`) featuring Profile & Accent Matrix selection (`lime`, `cyan`, `violet`, `amber`, and WCAG AA custom hexes), Transparency & Depth with live 60fps desktop preview and simulated frosted glass blur, Accessibility & Motion controls, System Health & Doctor diagnostics, Ecosystem app theming, and automated Day/Night diurnal scheduling.*
+*The Qt 6 graphical interface for NoxForge configuration. NoxForge 20.0.0 expands this into Control Center v5 Studio (`noxforge-ctl gui` / `control_center.py`) featuring Profile & Accent Matrix selection (`lime`, `cyan`, `violet`, `amber`, and WCAG AA custom hexes), the **Kinetic Icon Studio** (live animated sprites, Battery/Wi-Fi/Volume slider, `16px`/`22px`/`scalable` optical toggle), Transparency & Depth with live 60fps desktop preview and simulated frosted glass blur, Accessibility & Motion controls, System Health & Doctor diagnostics (Schema 13), Ecosystem v3 app theming, and automated Day/Night diurnal scheduling.*
 
 ---
 

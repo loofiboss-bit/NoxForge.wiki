@@ -1,11 +1,11 @@
-# Installing NoxForge 19.0.0 on Fedora 44 & Fedora 45 KDE
+# Installing NoxForge 20.0.0 on Fedora 44 & Fedora 45 KDE
 
-NoxForge 19.0.0 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 20.0.0 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, developer tool ecosystem templates, fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 12).
+The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), Plasma 6.8 `plasma-union` styles, Kinetic Iconography (404 scalable + 684 optical + 16-frame sprites), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center v5 Studio** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, Ecosystem v3 developer tool templates (Yazi, Lazygit, Zellij, Tmux, etc.), fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 13).
 
 The matching source, portable, component, RPM, SRPM, qualification, and checksum
-artifacts are published in the [V19.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v19.0.0).
+artifacts are published in the [V20.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v20.0.0).
 
 ---
 
@@ -36,7 +36,7 @@ rpm -V noxforge
 noxforge-ctl status
 ```
 
-The V19.0.0 package identities are `noxforge-19.0.0-1.fc44` and `noxforge-19.0.0-1.fc45`.
+The V20.0.0 package identities are `noxforge-20.0.0-1.fc44` and `noxforge-20.0.0-1.fc45`.
 
 ---
 
@@ -170,8 +170,8 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 19.0.0-1.fc44
-Expected version: 19.0.0
+Package: 20.0.0-1.fc44
+Expected version: 20.0.0
 ```
 
 To automatically align any desynchronized surfaces:

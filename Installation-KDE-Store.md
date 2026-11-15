@@ -1,6 +1,6 @@
-# Installing NoxForge 19.0.0 via KDE Store (Modular Components)
+# Installing NoxForge 20.0.0 via KDE Store (Modular Components)
 
-NoxForge 19.0.0 is published through the [NoxForge KDE Store product](https://store.kde.org/p/2367662/) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
+NoxForge 20.0.0 is published through the [NoxForge KDE Store product](https://store.kde.org/p/2367662/) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
 
 ---
 
@@ -8,7 +8,7 @@ NoxForge 19.0.0 is published through the [NoxForge KDE Store product](https://st
 
 It is essential to understand the technical boundary of the KDE Store:
 
-* **Independent Modular Packages**: Desktop components (Color Schemes, Aurorae Decorations, Icons, Cursors, Plasma Styles, Wallpapers, GTK, syntax, editor, and terminal assets) are distributed as distinct archives. The Global Theme listing is the coordinator package; the exact V19.0.0 component archives are linked from the [GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v19.0.0).
+* **Independent Modular Packages**: Desktop components (Color Schemes, Aurorae Decorations, Icons, Cursors, Plasma Styles, Wallpapers, GTK, syntax, editor, and terminal assets) are distributed as distinct archives. The Global Theme listing is the coordinator package; the exact V20.0.0 component archives are linked from the [GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v20.0.0).
 * **Dual Palette Offerings**: Both **NoxForge** (Graphite) and **NoxForge Obsidian** (True OLED Black) are available as dedicated Global Theme and Plasma Style listings.
 * **Not a Single-Click System Overhaul**: Installing the "Global Theme" from the KDE Store installs the Look-and-Feel definition (including splash and lock screens) and attempts to download dependent components, but **cannot install native C++ shared libraries** (`libnoxforge6.so`) or configure system login managers (PLM / SDDM).
 * **Application Controls**: The KDE Store edition configures Qt application styling to use the standard **Breeze** widget engine.

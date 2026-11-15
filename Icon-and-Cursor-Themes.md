@@ -1,4 +1,4 @@
-# Icon & Cursor Themes (NoxForge 19.0.0)
+# Icon & Cursor Themes (NoxForge 20.0.0)
 
 NoxForge includes original, fully custom vector icon and animated cursor suites designed for Wayland high-DPI precision.
 
@@ -6,26 +6,28 @@ NoxForge includes original, fully custom vector icon and animated cursor suites 
 
 ---
 
-## 1. Icon Suite (`NoxForge`)
+## 1. Kinetic Icon Suite (`NoxForge`)
 
 The NoxForge icon theme features a disciplined technical look with balanced radii, restrained lime accents, and high legibility across dark backgrounds.
 
 ### Icon Inventory & Optical Density
-* **201 Scalable Vector Icons**: Master SVGs covering standard FreeDesktop categories:
+* **404 Scalable Vector Icons**: Master SVGs covering standard FreeDesktop categories:
   * `actions` (navigation, file operations, media controls)
   * `applets` (volume, battery, network, bluetooth, klipper, plasmavault)
   * `categories` (multimedia, system, utilities, preferences)
   * `devices` (drives, displays, keyboards, cameras, phones)
   * `places` (home, desktop, documents, downloads, music, trash)
   * `status` (security, battery levels, network strength, errors)
-* **288 Dedicated 16px & 22px Optical Masters**: Rather than mathematically scaling down large icons (which causes sub-pixel blurring and mushy strokes), dense UI contexts like panel system trays and Dolphin toolbars use hand-crafted optical variants designed pixel-by-pixel for their grid size.
+* **684 Dedicated 16px & 22px Optical Masters** (`342` `16x16` + `342` `22x22`): Rather than mathematically scaling down large icons (which causes sub-pixel blurring and mushy strokes), dense UI contexts like panel system trays and Dolphin toolbars use hand-crafted optical variants (`2px` and `1.5px` strokes) designed pixel-by-pixel for their grid size.
+* **16-Frame Sprite Animations**: Native sprite SVGs (`process-working.svg`, `process-syncing.svg`) in `animations/22`.
+* **16 Plasma Desktop Theme Icon Sheets**: 8 dedicated multi-level sheets each for Graphite and Obsidian (`battery`, `audio`, `network`, `emblem`, `system-tray`, etc.).
 
 ### Dynamic Palette Integration (FreeDesktop `current-color-scheme`)
-In NoxForge 19.0.0, SVG assets implement the modern FreeDesktop `<style id="current-color-scheme">` specification. Monochromatic and symbolic action icons dynamically adapt their fill and stroke colors directly from the active Plasma palette without requiring duplicated raster sheets or hardcoded themes.
+In NoxForge 20.0.0, SVG assets implement the modern FreeDesktop `<style id="current-color-scheme">` specification and Plasma `ColorScheme` CSS classes, paired with CLI/Studio tinting (`noxforge-ctl icons --accent "#HEX" --optical 16|22|auto`).
 
-### Precision Status Sets
-* **Geometric Wi-Fi Tiers**: Distinct arc-geometry icons for 0%, 25%, 50%, 75%, and 100% signal strengths, plus dedicated states for `acquiring` (pulsing geometry), `locked` (secured network badge), `hotspot`, and `disconnected` (with high-visibility cut-out notch).
-* **Comprehensive Battery Suite**: Stepped battery icons spanning `battery-000` through `battery-100` in 10-step increments, complete with charging lightning bolts, low-power warning states, and critical battery alert markers.
+### Multi-Level Status Engine (10% / 20% / 25% Ladders)
+* **Geometric Wi-Fi & Signal Tiers**: Deterministic 20%/25% SVG ladders for signal strength (`0`, `25`, `50`, `75`, `100`), plus dedicated states for `acquiring`, `locked`, `hotspot`, and `disconnected`.
+* **Comprehensive Battery, Brightness & Audio Suites**: 10%-step battery charging/discharging ladders (`battery-000` through `battery-100`), display brightness ladders, microphone sensitivity ladders, and volume mute/low/medium/high/overdrive states.
 * **Dual-Ring Radar Busy Indicator**: High-precision dual-ring orbital spinner for asynchronous and ongoing background jobs.
 
 ### Accent Budget & Safety
