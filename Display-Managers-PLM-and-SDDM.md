@@ -1,6 +1,6 @@
-# Display Managers (PLM & SDDM)
+# Display Managers (PLM & SDDM) — NoxForge 21.0.0
 
-Linux desktop environments are currently experiencing a transition in display managers. NoxForge handles both **Plasma Login Manager (PLM)** on Fedora 44 and Fedora 45 and standard **SDDM** on Arch Linux with explicit architectural boundaries.
+NoxForge handles both **Plasma Login Manager (PLM)** on Fedora 44 & Fedora 45 and **SDDM** on Arch Linux / upgraded Fedora systems with strict, non-destructive architectural boundaries.
 
 ---
 
@@ -9,17 +9,16 @@ Linux desktop environments are currently experiencing a transition in display ma
 Fedora 44 and Fedora 45 use **Plasma Login Manager (PLM)** as their default display manager, replacing SDDM.
 
 ### Architecture & Security Model
-* **No Arbitrary 3rd-Party QML Greeters**: PLM runs in an isolated system security context. For security and architectural stability, upstream KDE and Fedora do not allow external packages to inject unverified QML code into the login greeter.
-* **Wallpaper-First Integration**: NoxForge provides the official **NoxForge Quiet** wallpaper asset (`/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png`). This wallpaper was designed specifically to align with PLM’s login controls and typography. Users on OLED screens can also select **NoxForge Obsidian**.
-* **Non-Destructive Defaults**: NoxForge never modifies `/etc/plasmalogin.conf` during package installation. Users select the background through KDE System Settings.
+* **No Arbitrary 3rd-Party QML Greeters**: PLM runs in an isolated security context; upstream KDE and Fedora intentionally prevent third-party packages from injecting unverified QML greeters.
+* **True PNG24 Wallpaper-First Integration**: NoxForge provides the official **NoxForge Quiet** PNG24 wallpaper (`/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png`, plus `2560x1440`, `2560x1600`, `3840x2160`, `3840x2400`, and `images_dark/`), engineered to frame PLM's login controls with zero gradient banding. OLED users can also select **NoxForge Obsidian**.
+* **Non-Destructive Defaults**: Installing NoxForge never modifies `/etc/plasmalogin.conf` or switches display manager units. Users configure the login wallpaper explicitly in System Settings.
 
-### How noxforge-doctor Inspects PLM
-The diagnostic tool reads PLM configuration deterministically following system precedence:
+### How `noxforge-doctor` (Schema 14) Inspects PLM
+`noxforge-doctor` reads PLM configuration deterministically in standard vendor/host precedence order:
 1. Vendor defaults in `/usr/lib/plasmalogin.conf`
 2. Host configuration in `/etc/plasmalogin.conf`
 3. Lexicographically sorted drop-in overrides in `/etc/plasmalogin.conf.d/*.conf`
 
-The doctor outputs:
 ```json
 "loginSurface": {
   "manager": "plasmalogin",
@@ -36,7 +35,7 @@ The doctor outputs:
 
 ## 2. SDDM Compatibility Themes
 
-For systems upgraded from previous Fedora releases and **Arch Linux** installations utilizing SDDM, NoxForge includes two dedicated SDDM themes:
+For **Arch Linux** and systems continuing to use SDDM, the complete-system edition installs two optional compatibility themes:
 * `NoxForge` (`/usr/share/sddm/themes/NoxForge/`)
 * `NoxForgeObsidian` (`/usr/share/sddm/themes/NoxForgeObsidian/`)
 
@@ -44,22 +43,18 @@ For systems upgraded from previous Fedora releases and **Arch Linux** installati
 | :---: | :---: |
 | ![SDDM Standard Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
-### Modernized SDDM Features (v17 Single-Source Authority)
-* **Single-Source QML Generation**: Generated deterministically from canonical template `qml/shared/sddm/Main.qml` with automated headers under Schema 2.
-* **Security & Credential Policies**: Enforces `allowEmptyPassword=false` by default to prevent accidental unlock cycles on headless or unconfigured credentials.
-* **Password Visibility Toggle**: Features an accessible `Show/Hide Password` toggle with a 5-second automatic hide timeout.
-* **Kinetic Error Feedback & Reduced Motion**: 220ms damped horizontal error-shake on authentication failure, replaced cleanly by a 220ms static edge-flash (`ColorScheme-NegativeText`) when reduced motion is enabled.
-* **Screen Reader Accessibility**: Semantic `Accessible.role`, `Accessible.name`, and `Accessible.description` tags on password input, login buttons, and error banners.
-* **Guarded LoofiFaceID Factor**: Non-invasive face-authentication hooks checking `typeof sddm.registerFaceAuthenticationUi === "function"`; cleanly falls back to password when APIs or hardware are absent.
-* **Centered Precision Card**: The login card is geometrically centered across all monitor resolutions, from 1080p laptops to 4K ultrawides.
-* **User Monogram & Avatar**: Displays a rounded avatar container with smooth monogram initials fallback when a face image is absent.
-* **Display Clock**: Features clean, light-weight 64px numeric typography (`displayClock`) with zero layout jitter.
-* **Kirigami Platform Units**: Built using KDE's lightweight Kirigami units, keeping cold first-frame startup time under 15ms.
+### Single-Source SDDM Features (Schema 2)
+* **Single-Source QML Authority**: Generated deterministically from `qml/shared/sddm/Main.qml` (part of NoxForge 21.0.0's 18-target QML generation contract).
+* **Security Defaults & Visibility Toggle**: Enforces `allowEmptyPassword=false` by default and includes an accessible `Show/Hide Password` toggle with a 5-second auto-hide timeout.
+* **Kinetic Error Feedback & Reduced Motion**: 220ms damped horizontal error-shake on auth failure, replaced cleanly by a 220ms static edge-flash (`ColorScheme-NegativeText`) under reduced motion.
+* **Screen Reader Accessibility**: Semantic `Accessible.role`, `Accessible.name`, and `Accessible.description` metadata on inputs, login controls, and error banners.
+* **Guarded LoofiFaceID Factor**: Checks `typeof sddm.registerFaceAuthenticationUi === "function"` and cleanly falls back to password entry when absent.
+* **Precision Layout**: Geometrically centered login card, rounded user avatar with monogram fallback, 64px fixed-metric display clock, and fast Kirigami startup.
 
 ### Activating SDDM Theme (Arch / Upgraded Fedora)
 1. Open **System Settings** → **Colors & Themes** → **Login Screen (SDDM)**.
 2. Select **NoxForge** or **NoxForge Obsidian** and click **Apply**.
-3. Or write to `/etc/sddm.conf.d/10-noxforge.conf`:
+3. Or configure `/etc/sddm.conf.d/10-noxforge.conf`:
    ```ini
    [Theme]
    Current=NoxForgeObsidian
@@ -69,5 +64,5 @@ For systems upgraded from previous Fedora releases and **Arch Linux** installati
 
 ## 3. Boundary Rules & Safety
 
-* **No Service Switching**: Installing the NoxForge package will never attempt to run `systemctl enable sddm` or disable `plasmalogin`.
-* **Safe Coexistence**: Having both the PLM wallpaper asset and the SDDM theme files installed simultaneously is completely normal. The doctor recognizes both and identifies whichever display manager is currently running as the active target.
+* **No Service Switching**: Installing or removing NoxForge never runs `systemctl enable sddm` or disables `plasmalogin`.
+* **Safe Coexistence**: Having both PLM wallpaper assets and optional SDDM theme files installed simultaneously is normal; `noxforge-doctor` detects whichever display manager is active.

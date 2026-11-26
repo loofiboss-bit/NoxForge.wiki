@@ -1,32 +1,26 @@
-# Quick Start Guide for NoxForge 20.0.0
+# Quick Start Guide for NoxForge 21.0.0
 
-This guide gets you up and running with NoxForge on your system within minutes. Choose the workflow matching your platform and requirements.
+Get up and running with **NoxForge 21.0.0** in minutes. Pick the installation path matching your platform.
 
 ---
 
-## 1. Fedora 44 & 45 KDE (Complete System Edition)
+## 1. Fedora 44 & 45 KDE (Complete System Edition — Recommended)
 
-The complete edition installs all shell components, wallpapers, sound assets, the dynamic native Qt 6 application style (`libnoxforge6.so`), the **NoxForge Control Center** and `noxforge-ctl` CLI, the `noxforge-opacity` configurator, and the system diagnostic CLI tool.
+Installs all shell components, Duotone icons (`482 + 1,052`), Wayland scalable cursors (`368`), Tactile Forge Audio v2 (`32` events), PNG24 wallpapers (`46`), Aurorae v2, event-driven native Qt 6 style (`libnoxforge6.so`), **Live Control Core** (`noxforge-ctl`), **Control Center v6**, `noxforge-opacity`, **Ecosystem v4** (`25` apps), and **Doctor Schema 14**.
 
-### Step 1: Enable the COPR Repository & Install
+### Step 1: Enable COPR & Install
 ```bash
-# Enable the official repository
 sudo dnf copr enable loofitheboss/noxforge
-
-# Install package with refreshed repository metadata
 sudo dnf install --refresh noxforge
 ```
 
-### Step 2: Verify Package Integrity & Health
-NoxForge packages never run modifying scriptlets during installation. Verify the RPM payload, check desktop status, and run the read-only doctor:
+### Step 2: Verify Integrity & Health
 ```bash
-# Verify RPM files match package checksums (zero output indicates 100% integrity)
+# Empty output = 100% RPM digest integrity
 rpm -V noxforge
 
-# Check theme component discovery and status
+# Check component discovery & Schema 14 diagnostics
 noxforge-ctl status
-
-# Run diagnostic health check
 noxforge-ctl doctor
 ```
 
@@ -39,159 +33,117 @@ Login surface: plasmalogin (active, available)
 
 ---
 
-## 2. Arch Linux (PKGBUILD)
+## 2. Arch Linux (`PKGBUILD`)
 
-The Arch Linux journey compiles the native style and packages all assets using standard `makepkg`.
-
-### Step 1: Download & Build
 ```bash
-# Clone the repository
 git clone https://github.com/loofiboss-bit/NoxForge.git
 cd NoxForge/packaging/arch
-
-# Build the package in a clean build environment
 makepkg --cleanbuild -s
+sudo pacman -U noxforge-21.0.0-*.pkg.tar.zst
 
-# Install the generated package
-sudo pacman -U noxforge-*.pkg.tar.zst
-```
-
-### Step 2: Verify Health
-```bash
-noxforge-ctl status
-noxforge-ctl doctor
+noxforge-ctl status && noxforge-ctl doctor
 ```
 
 ---
 
-## 3. Portable User-Local Edition (Any Modern Plasma 6.8+)
+## 3. Portable User-Local Edition (Any Plasma 6.8+ / Wayland)
 
-The portable edition installs cleanly into your user directory (`~/.local/share/`) without requiring `root` or `sudo` privileges. It uses KDE's standard Breeze control engine and is 100% reversible.
+Zero-root install into `~/.local/share/` (uses Breeze for Qt controls, 100% manifest-reversible):
 
-### Step 1: Extract & Test
 ```bash
-# Extract the portable archive
-tar -xJf noxforge-20.0.0-portable.tar.xz
-cd noxforge
-
-# Perform a dry-run check (verifies files without writing)
+tar -xJf noxforge-21.0.0-portable.tar.xz
+cd noxforge-21.0.0-portable
 ./scripts/install.sh --user --dry-run
-```
-
-### Step 2: Install & Inspect
-```bash
-# Perform user-local installation
 ./scripts/install.sh --user
 
-# Run the portable diagnostic doctor
 "${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-doctor"
 ```
 
 ---
 
-## 4. Applying NoxForge Desktop Profiles
+## 4. Activating NoxForge (Live Hot-Reload)
 
-Package installation intentionally **never applies the theme automatically** or rewrites your desktop settings. Starting with **v20.0.0**, you can activate and align your desktop using the unified CLI, the graphical Control Center, or standard KDE System Settings:
+Installation never mutates your desktop automatically. Activate and synchronize your entire desktop with **v21.0.0's Live Control Core**:
 
-### Option A: Unified Orchestration (Fastest — 1 Command)
-
-Use `noxforge-ctl` to instantly synchronize all desktop surfaces (Color Scheme, Plasma Style, Aurorae, TabBox Switcher, Splash, Lock Screen, and GTK 3/4):
-
+### Option A: One-Command Orchestration (Recommended)
 ```bash
-# Switch to True Obsidian OLED (#000000)
-noxforge-ctl switch obsidian
+# Synchronize complete desktop stack (Plasma, Qt 6, Aurorae v2, Icons, Cursors, Audio, GTK 3/4)
+noxforge-ctl sync
 
-# Or switch to Standard Graphite (#0D1419)
+# Switch between True Obsidian OLED (#000000) and Standard Graphite (#0D1419)
+noxforge-ctl switch obsidian
 noxforge-ctl switch graphite
 
-# Select your preferred accent highlight (with automatic GTK 3/4 sync):
+# Pick from 6 WCAG-AA curated accents, custom hex, or extract from your wallpaper:
 noxforge-ctl accent lime       # Electric Lime (#A3FF47)
-noxforge-ctl accent cyan       # Technical Cyan (#22D3EE)
-noxforge-ctl accent violet     # Restrained Violet (#A78BFA)
-noxforge-ctl accent amber      # Forge Amber (#FBBF24)
-noxforge-ctl accent custom '#22D3EE' # Custom hex (enforces WCAG AA 4.5:1 contrast)
+noxforge-ctl accent cyan       # Forge Cyan (#22D3EE)
+noxforge-ctl accent violet     # Cyber Violet (#A78BFA)
+noxforge-ctl accent amber      # Molten Amber (#FBBF24)
+noxforge-ctl accent crimson    # Forge Crimson (#FF8FA3)
+noxforge-ctl accent ice        # Titanium Ice (#93C5FD)
+noxforge-ctl accent custom '#38BDF8'
+noxforge-ctl accent --from-wallpaper --sync-wallpaper
 
-# Deploy themes to developer tools (terminals, editors, shell):
+# Save a Named Preset for instant recall
+noxforge-ctl preset save workstation
+
+# Configure Fastfetch Kinetic Studio v2 (main / cyber / minimal)
+noxforge-ctl fastfetch --preset main
+
+# Deploy themes to 25 detected Ecosystem v4 apps & enable Flatpak overrides
 noxforge-ctl ecosystem apply all
+noxforge-ctl flatpak --enable
 ```
 
-Alternatively, launch the graphical 5-tab interface from your application launcher or terminal:
+Or launch **NoxForge Control Center v6** (async PySide6 GUI with native QStyle dogfooding):
 ```bash
 noxforge-ctl gui
 ```
 
 ### Option B: Manual Selection in KDE System Settings
 
-Open **System Settings** to configure surfaces individually:
+#### Standard Graphite (`#0D1419`)
+1. **Global Theme**: **NoxForge** *(leave "Desktop and window layout" unchecked to keep your panels)*.
+2. **Application Style**: **NoxForge** *(Complete Edition)* or **Breeze** *(Portable / Store)*.
+3. **Plasma Style**, **Window Decorations**, **Task Switcher**, **Screen Locking**: **NoxForge**.
+4. **Colors**: **NoxForge Dark**.
+5. **Icons**, **Cursors**, **System Sounds**: **NoxForge**, **NoxForge-Cursors**, **NoxForge**.
+6. **Wallpaper**: **NoxForge Forge** or **NoxForge Quiet**.
 
-#### Standard Graphite Theme (`#0D1419`)
-1. **Global Theme**: Select **NoxForge**.
-   *(Note: Leave "Desktop and window layout" unchecked to keep your existing panel configurations).*
-2. **Application Style** (Qt):
-   * Complete Edition (Fedora/Arch): Select **NoxForge**.
-   * Portable / Store: Select **Breeze**.
-3. **Plasma Style**: Select **NoxForge**.
-4. **Color Scheme**: Select **NoxForge Dark**.
-5. **Window Decorations**: Select **NoxForge**.
-6. **Task Switcher (Alt+Tab)**: Select **NoxForge**.
-7. **Screen Locking**: Select **NoxForge**.
-8. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
-9. **Wallpaper**: Select **NoxForge Forge** or **NoxForge Quiet**.
-
-#### True Obsidian OLED Theme (`#000000`)
-1. **Global Theme**: Select **NoxForge Obsidian**.
-2. **Application Style**: Select **NoxForge** (the Qt plugin dynamically adapts to pure black).
-3. **Plasma Style**: Select **NoxForge Obsidian**.
-4. **Color Scheme**: Select **NoxForge Obsidian**.
-5. **Window Decorations**: Select **NoxForge Obsidian**.
-6. **Task Switcher (Alt+Tab)**: Select **NoxForge Obsidian**.
-7. **Screen Locking**: Select **NoxForge Obsidian**.
-8. **Icons & Cursors**: Select **NoxForge** and **NoxForge-Cursors**.
-9. **Wallpaper**: Select **NoxForge Obsidian** (or **NoxForge Obsidian Ultrawide**).
+#### True Obsidian OLED (`#000000`)
+Select **NoxForge Obsidian** for Global Theme, Plasma Style, Color Scheme, Window Decorations, Task Switcher, Screen Locking, and Wallpaper; keep **Application Style** on **NoxForge** (it adapts to `#000000` automatically), **Icons** on **NoxForge**, and **Cursors** on **NoxForge-Cursors**.
 
 ---
 
 ## 5. Dialing in Transparency & Frosted Glass
 
-If you prefer transparent panels and floating dialogs with KWin Blur instead of opaque surfaces:
-
 ```bash
-# Apply recommended frosted glass preset (78% opacity with KWin blur):
+# Recommended frosted glass (78% opacity with KWin Blur):
 noxforge-ctl opacity --preset frost
 
-# Apply to both panels and window titlebars:
+# Include Aurorae v2 window titlebars:
 noxforge-ctl opacity --preset frost --aurorae
 
-# Or launch the interactive Qt 6 graphical configurator with live preview:
-noxforge-ctl gui
-```
-
-To revert transparency back to standard factory opacity at any time:
-```bash
+# Revert to factory opacity anytime:
 noxforge-ctl opacity --reset
 ```
 
 ---
 
-## 6. Verifying Palette Synchronization & One-Click Repair
-
-Ensure your active selections across Plasma Style, Color Scheme, Aurorae, TabBox, and Wallpapers are fully aligned:
+## 6. Verifying Health & One-Click Sync Repair
 
 ```bash
 noxforge-doctor
 ```
 
-If any surface is mismatched, the doctor alerts you with `palette-desynchronization`. In **Schema 13**, you can automatically align all active surfaces to either palette with a single non-destructive command:
+If any surfaces are mixed between Graphite and Obsidian (`palette-desynchronization`), align them cleanly with Doctor Schema 14:
 
 ```bash
-# Align all surfaces to Obsidian OLED:
 noxforge-doctor --apply-sync obsidian
-
-# Align all surfaces to Standard Graphite:
+# Or Standard Graphite:
 noxforge-doctor --apply-sync graphite
-
-# Or preview suggested shell commands without executing them:
+# Preview without modifying:
 noxforge-doctor --remediation-plan
 ```
 
-Doctor Schema 13 also verifies single-source QML variant drift across all 12 targets, reduced-motion policy, custom accent contrast, and developer ecosystem alignment.
+Doctor Schema 14 also verifies `qtStyleLoadable`, `kwinBlurStatus`, `gtkImportIntegrity`, `flatpakIconAccess`, `dayNightTimerStatus`, all **18** QML variant targets, reduced-motion policy, and all **25** Ecosystem v4 tools.

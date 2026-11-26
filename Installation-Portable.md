@@ -1,125 +1,111 @@
-# Portable User-Local Installation (NoxForge 20.0.0)
+# Portable User-Local Installation (NoxForge 21.0.0)
 
-The **Portable Edition** allows you to install NoxForge completely within your user directory (`$HOME/.local/share/`) without requiring root permissions, `sudo`, or package managers.
+The **Portable Edition** installs NoxForge completely inside your user directory (`$HOME/.local/share/`) with zero root permissions, `sudo`, or system package changes.
 
-It is ideal for users testing NoxForge on non-RPM/Arch distributions (e.g. openSUSE, Debian, generic Wayland setups) or users who prefer strict isolation from system directories.
+It is ideal for testing NoxForge on any modern **KDE Plasma 6.8+ / Wayland** distribution (e.g. openSUSE Tumbleweed, KDE Neon, Debian Testing, NixOS) or keeping strict user-local isolation.
 
 ---
 
 ## 1. Architectural Boundaries
 
-To ensure complete reversibility and stability without root:
-* **Widget Engine**: Uses KDE's standard **Breeze** application controls. The native C++ Qt plugin (`libnoxforge6.so`) is omitted because third-party Qt style plugins must reside in system library directories to avoid security vulnerabilities.
-* **No Login Manager Writes**: Display managers (PLM, SDDM) run as root and are not modified by the portable user installer.
-* **Component Ownership Manifest**: The installer records every file placed on the filesystem into a manifest at `$XDG_DATA_HOME/noxforge/manifest.json`. The uninstaller references this manifest to ensure only project-owned files are deleted.
-* **No Settings Mutation**: The installer places files in standard XDG search paths but **never changes active KDE configuration** automatically.
-* **Full Developer Ecosystem Parity**: Includes third-party developer tool themes (Yazi, Lazygit, Zellij, Tmux, Zed, VS Code, Neovim, Helix, btop, Starship, Fastfetch, Discord, Firefox), `noxforge-ctl`, Kinetic Icon Studio, and the 5-tab Control Center v5 GUI (`control_center.py`).
+To guarantee 100% reversibility without root:
+* **Widget Engine**: Uses KDE's standard **Breeze** application controls. The native C++ Qt 6 plugin (`libnoxforge6.so`) is omitted because system Qt style plugins live in root library paths.
+* **No Login Manager Writes**: Display managers (PLM, SDDM) run as root and are never touched by the user-local installer.
+* **Component Ownership Manifest**: Records every installed file into `$XDG_DATA_HOME/noxforge/manifest.json` so `./scripts/uninstall.sh --user` deletes strictly NoxForge-owned files.
+* **No Settings Mutation**: Places files in XDG search paths and **never changes active KDE settings** automatically.
+* **Full Tooling & Ecosystem v4**: Bundles `noxforge-ctl` (Live Control Core, 6 accents, Wallpaper Extractor, Named Presets, Fastfetch Kinetic Studio v2), **Control Center v6** (`control_center.py`), `noxforge-opacity`, `noxforge-doctor` (Schema 14), and all **25 Ecosystem v4** app templates.
 
 ---
 
 ## 2. Installation Steps
 
-### Step 1: Download & Extract
-Download the portable archive (`noxforge-20.0.0-portable.tar.xz`) from the [GitHub Releases](https://github.com/loofiboss-bit/NoxForge/releases) page:
+### Step 1: Download, Verify & Extract
+Download `noxforge-21.0.0-portable.tar.xz` and `SHA256SUMS` from the [v21.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.0):
 
 ```bash
+# Verify SHA-256 digest
+sha256sum -c --ignore-missing SHA256SUMS
+
 # Extract the portable bundle
-tar -xJf noxforge-20.0.0-portable.tar.xz
-cd noxforge
+tar -xJf noxforge-21.0.0-portable.tar.xz
+cd noxforge-21.0.0-portable
 ```
 
 ### Step 2: Perform a Dry-Run
-Before writing any files to disk, run the installer in dry-run mode to inspect the destination paths:
-
+Inspect exact destination paths before writing any files:
 ```bash
 ./scripts/install.sh --user --dry-run
 ```
-
-The script will list the exact target directories inside `~/.local/share/` and verify that prerequisites are satisfied.
 
 ### Step 3: Install
 ```bash
 ./scripts/install.sh --user
 ```
 
-This installs:
-* Look-and-Feel packages (Standard & Obsidian with native single-source Lock Screens) to `~/.local/share/plasma/look-and-feel/`
-* Plasma Styles (Standard & Obsidian) to `~/.local/share/plasma/desktoptheme/`
-* Color schemes (`NoxForgeDark`, `NoxForgeObsidian`) to `~/.local/share/color-schemes/`
-* Aurorae window decorations to `~/.local/share/aurorae/themes/`
-* KWin TabBox switchers (Standard & Obsidian) to `~/.local/share/kwin/tabbox/`
-* Icons (404 scalable, 684 optical variants, 16-frame animations) and Cursors to `~/.local/share/icons/`
-* Sound theme to `~/.local/share/sounds/`
-* Wallpapers (Forge, Quiet, Ultrawide, Obsidian, Obsidian Ultrawide) to `~/.local/share/wallpapers/`
-* Developer ecosystem templates (terminals, editors, browsers, apps, fastfetch) to `~/.local/share/noxforge/`
-* Portable tools (`noxforge-ctl`, `noxforge-doctor`, `noxforge-opacity`, `control_center.py`) to `~/.local/share/noxforge/bin/`
+This installs into `~/.local/share/`:
+* Look-and-Feel packages (Graphite & Obsidian with all 18 single-source QML variants incl. LockScreen, OSD & SystemDialog)
+* Plasma Styles (Graphite & Obsidian, 43 widget families, overhauled `.svgz` sheets) + 10-module Plasma 6.8 Union CSS
+* Color schemes (`NoxForgeDark`, `NoxForgeObsidian`) & Konsole profiles
+* Aurorae v2 window decorations & dual KWin TabBox switchers
+* Duotone Surface icons (`482` scalable + `1,052` optical `16–64px` + 16-frame spinners) & Wayland scalable cursors (`368` artifacts)
+* Tactile Forge Audio v2 (`32` sound events)
+* True PNG24 wallpapers (`46` artifacts across `16:9`, `16:10`, `21:9`, `32:9`, and `images_dark/`)
+* Ecosystem v4 templates (`25` apps) & GTK 3/4 themes
+* Portable CLI/GUI binaries (`noxforge-ctl`, `noxforge-doctor`, `noxforge-opacity`, `control_center.py`) in `~/.local/share/noxforge/bin/`
 
 ---
 
-## 3. Running the Portable Diagnostic Tool
-
-Verify that KDE can see all newly installed user-local components:
+## 3. Verifying with Portable Doctor (Schema 14)
 
 ```bash
 "${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-doctor"
 ```
 
-In portable mode, the doctor reports:
+Expected output:
 ```text
 NoxForge doctor: ok
 Edition: portable (ok)
 ```
-The doctor intentionally marks native Qt style and login manager integrations as `not-applicable` for the portable edition, recognizing the installation as fully complete and healthy within its design boundaries.
+In portable mode, the native Qt 6 style plugin and system display manager integrations are intentionally marked `not-applicable`, keeping the edition healthy within its rootless boundary.
 
 ---
 
-## 4. Activating Desktop Profiles
+## 4. Activating Desktop Profiles & Tuning
 
-You can activate your profile using the portable `noxforge-ctl` binary:
+Use the portable `noxforge-ctl` binary:
 
 ```bash
-# Switch to Obsidian OLED
-"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl" switch obsidian
+NOXCTL="${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl"
 
-# Select Forge Lime accent
-"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl" accent lime
+# Switch to Obsidian OLED (or graphite) with live hot-reload
+"$NOXCTL" switch obsidian
+
+# Select an accent (6 curated accents, custom hex, or --from-wallpaper)
+"$NOXCTL" accent lime
+"$NOXCTL" accent --from-wallpaper --sync-wallpaper
+
+# Apply frosted glass transparency
+"$NOXCTL" opacity --preset frost
+
+# Deploy Ecosystem v4 themes (25 apps) & Flatpak overrides
+"$NOXCTL" ecosystem apply all
+"$NOXCTL" flatpak --enable
+
+# Launch Control Center v6 GUI
+"$NOXCTL" gui
 ```
 
-Or open **System Settings** and activate components manually:
-* **Global Theme** → **NoxForge** or **NoxForge Obsidian**
-* **Application Style** → **Breeze**
-* **Plasma Style** → **NoxForge** or **NoxForge Obsidian**
-* **Colors** → **NoxForge Dark** or **NoxForge Obsidian**
-* **Window Decorations** → **NoxForge** or **NoxForge Obsidian**
-* **Task Switcher** → **NoxForge** or **NoxForge Obsidian**
-* **Screen Locking** → **NoxForge** or **NoxForge Obsidian**
-* **Icons** → **NoxForge**
-* **Cursors** → **NoxForge-Cursors**
-* **Wallpaper** → Choose your preferred NoxForge wallpaper
+Or configure surfaces manually in **System Settings** (keeping **Application Style** on **Breeze**).
 
 ---
 
-## 5. Adjusting Transparency
-
-The portable bundle includes `noxforge-ctl` and `noxforge-opacity`:
+## 5. Clean & Exact Uninstallation
 
 ```bash
-# Apply frosted glass preset:
-"${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl" opacity --preset frost
-```
-
----
-
-## 6. Clean & Precise Uninstallation
-
-To completely remove all installed portable files without leaving orphaned directories:
-
-```bash
-# Preview files to be deleted
+# Preview exact files to remove
 ./scripts/uninstall.sh --user --dry-run
 
-# Perform deletion
+# Execute clean manifest-backed removal
 ./scripts/uninstall.sh --user
 ```
-
-The uninstaller parses the recorded manifest and removes strictly the files that were copied during installation, leaving all other user themes and settings completely intact.
+The uninstaller removes strictly the files recorded in `$XDG_DATA_HOME/noxforge/manifest.json`, leaving all other user themes and settings untouched.

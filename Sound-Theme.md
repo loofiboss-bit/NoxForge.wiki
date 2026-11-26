@@ -1,56 +1,38 @@
-# Sound Theme
+# Sound Theme — Tactile Forge Audio v2 (NoxForge 21.0.0)
 
-NoxForge includes a custom, acoustically engineered system sound suite designed to provide immediate auditory feedback without jarring chimes, loud bells, or harsh dings.
-
----
-
-## 1. Acoustic Philosophy & Soundscape
-
-Modern desktop notifications often suffer from inconsistent volume spikes, piercing frequencies, and repetitive fatigue. The NoxForge audio soundscape follows strict acoustic design principles:
-
-* **Short Acoustic Signatures**: Transient events (clicks, closes, connections) last between 45ms and 180ms, providing tactile confirmation without lingering reverb.
-* **Warm Frequency Envelope**: High frequencies above 8 kHz are gently rolled off to eliminate harsh "ticking" or "clipping" artifacts through laptop speakers and high-end headphones.
-* **Semantic Tonal Identity**: Sounds share harmonically related carrier frequencies, reinforcing the desktop's cohesive identity.
+NoxForge 21.0.0 introduces **Tactile Forge Audio v2** — a custom DSP-synthesized Freedesktop system sound suite providing crisp, restrained auditory feedback without harsh chimes or clipping.
 
 ---
 
-## 2. Audio Engineering Standards
+## 1. Acoustic Philosophy & Engineering Standards
 
-All audio files in the theme are generated deterministically and mastered to broadcast-grade loudness criteria:
+* **Short Tactile Transients**: Mechanical and state-change events last 45ms–180ms with warm high-frequency roll-off above 8 kHz to prevent fatigue on headphones and laptop speakers.
+* **Broadcast-Grade Loudness Normalization**:
 
 | Metric | Target Specification | Purpose |
 | :--- | :--- | :--- |
-| **Standard Event Loudness** | **-23 dBFS RMS** (± 0.5 dB) | Standardized EBU R128 conversational volume level |
-| **Alarm / Alert Loudness** | **-20 dBFS RMS** | 3 dB above ambient level to ensure prompt user awareness |
-| **True Peak Ceiling** | **-3 dBFS Peak** | Guarantees zero clipping distortion across all DACs and sound cards |
-| **Audio Container / Codec** | **Ogg / Vorbis** (Q6+) | Open standard format fully supported by PipeWire, PulseAudio, and ALSA |
+| **Standard Event Loudness** | **-23 dBFS RMS** (± 0.5 dB) | Consistent EBU R128 conversational loudness |
+| **Alarm / Alert Loudness** | **-20 dBFS RMS** | Gentle +3 dB prominence for urgent prompts |
+| **True Peak Ceiling** | **-3 dBFS Peak** | Zero clipping across all DACs and PipeWire sinks |
+| **Audio Format** | **Ogg / Vorbis (`.oga`)** | Native PipeWire, PulseAudio, and Freedesktop sound theme support |
 
 ---
 
-## 3. Shipped Event Inventory
+## 2. Tactile Forge Audio v2 Inventory (27 WAV Sources / 32 Events)
 
-The theme includes 10 distinct semantic audio events placed in `/usr/share/sounds/NoxForge/`:
+All **27 distinct DSP WAV masters** (`source/*.wav`) are deterministically encoded into **32 Freedesktop `.oga` events** in `/usr/share/sounds/NoxForge/stereo/` (with `# @noxforge-version: 21.0.0` metadata in `index.theme`):
 
-| Sound Event | File Name | Acoustic Character |
-| :--- | :--- | :--- |
-| **Login** | `desktop-login.ogg` | Upward harmonic progression confirming system readiness |
-| **Logout** | `desktop-logout.ogg` | Soft settling cadence signaling session closure |
-| **Information** | `dialog-information.ogg` | Neutral two-tone chime |
-| **Warning** | `dialog-warning.ogg` | Mid-frequency cautionary interval |
-| **Error / Critical** | `dialog-error.ogg` | Firm, low-damped alert prompt |
-| **Terminal Bell** | `bell-terminal.ogg` | Subdued 60ms non-piercing blip |
-| **Window Close** | `window-close.ogg` | Tactile damped transient |
-| **Trash Empty** | `trash-empty.ogg` | Compact physical rustle |
-| **Device Connect** | `device-added.ogg` | Rising double-tap |
-| **Device Disconnect**| `device-removed.ogg` | Falling double-tap |
+* **Session & Power**: `desktop-login`, `desktop-logout`, `service-login`, `service-logout`, `power-plug`, `power-unplug`, `battery-low`, `battery-caution`
+* **Dialogs & Prompts**: `dialog-information`, `dialog-warning`, `dialog-error`, `dialog-question`, `outcome-success`, `outcome-failure`
+* **Messages & Calls**: `message-new-instant`, `message-new-email`, `phone-incoming-call`, `bell`, `bell-window-system`
+* **Tactile UI & Hardware**: `audio-volume-change`, `button-pressed`, `button-toggle-on`, `button-toggle-off`, `window-close`, `trash-empty`, `device-added`, `device-removed`, `completion-sucess`, `completion-fail`, `completion-partial`, `completion-rotation`, `screen-capture`
 
 ---
 
-## 4. Activation in KDE System Settings
+## 3. Activation
 
-To enable the sound theme:
-
-1. Open **System Settings** → **Colors & Themes** → **System Sounds**.
-2. Set **Sound Theme** to **NoxForge**.
-3. Adjust the master notification volume slider as desired.
-4. Click **Apply**.
+```bash
+# Synchronize automatically as part of NoxForge:
+noxforge-ctl sync
+```
+Or manually in **System Settings** → **Colors & Themes** → **System Sounds** → select **NoxForge**.

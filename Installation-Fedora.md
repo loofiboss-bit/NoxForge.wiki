@@ -1,96 +1,98 @@
-# Installing NoxForge 20.0.0 on Fedora 44 & Fedora 45 KDE
+# Installing NoxForge 21.0.0 on Fedora 44 & Fedora 45 KDE
 
-NoxForge 20.0.0 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR project](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 21.0.0 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR repository](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The RPM package provides the dynamic Qt 6 application style (`libnoxforge6.so`), Plasma 6.8 `plasma-union` styles, Kinetic Iconography (404 scalable + 684 optical + 16-frame sprites), all desktop theme components (Graphite & Obsidian variants), `noxforge-ctl` CLI, **NoxForge Control Center v5 Studio** GUI (5-tab suite), `noxforge-opacity` configurator, GTK 3/4 themes, syntax and terminal integrations, wallpapers, sounds, Ecosystem v3 developer tool templates (Yazi, Lazygit, Zellij, Tmux, etc.), fastfetch branding, man pages (`noxforge-ctl.1`, `noxforge-doctor.1`, `noxforge-opacity.1`), and the system diagnostic CLI `noxforge-doctor` (Schema 13).
+The signed RPM package installs the event-driven native Qt 6 application style (`libnoxforge6.so`), 10-module Plasma 6.8 `plasma-union` CSS, **Duotone Surface Iconography** (`482` scalable + `1,052` optical icons across `16–64px` + 16-frame animated spinners), **368** scalable Wayland + 5-size 4× AA cursor artifacts, **Tactile Forge Audio v2** (`32` sound events), **46** true PNG24 wallpapers (`16:9`, `16:10`, `21:9`, `32:9`, `images_dark/`), **Aurorae v2** window decorations, **18** single-source QML surfaces (incl. OSD & SystemDialog), differentiated GTK 3.0 & Libadwaita GTK 4.0 themes, **Live Control Core** (`noxforge-ctl`), **Control Center v6** GUI, `noxforge-opacity`, **Ecosystem v4** (`25` apps + Fastfetch Kinetic Studio v2), man pages, and **Doctor Schema 14** (`noxforge-doctor`).
 
-The matching source, portable, component, RPM, SRPM, qualification, and checksum
-artifacts are published in the [V20.0.0 GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v20.0.0).
+Matching source, portable, modular Store, RPM, SRPM, qualification, and `SHA256SUMS` artifacts are published in the [v21.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.0).
 
 ---
 
 ## 1. Installation via Fedora COPR
 
-The recommended installation method uses the maintained repository `loofitheboss/noxforge`:
-
 ```bash
 # Enable the official Fedora COPR repository
 sudo dnf copr enable loofitheboss/noxforge
 
-# Install the package with refreshed metadata
+# Install (or upgrade) NoxForge with refreshed metadata
 sudo dnf install --refresh noxforge
 ```
 
 ### Checking Package Installation
 
-Confirm the package is installed and verify that none of the installed files have been modified or corrupted:
+Confirm the signed package version and verify cryptographic file integrity:
 
 ```bash
 # Display package version and build details
 rpm -q --info noxforge
 
-# Verify file integrity against package digests (clean output = 100% verified)
+# Verify file integrity against RPM digests (empty output = 100% verified)
 rpm -V noxforge
 
 # Inspect theme discovery and desktop status
 noxforge-ctl status
 ```
 
-The V20.0.0 package identities are `noxforge-20.0.0-1.fc44` and `noxforge-20.0.0-1.fc45`.
+The v21.0.0 package identities are `noxforge-21.0.0-1.fc44` and `noxforge-21.0.0-1.fc45`.
+
+*(If you previously installed an older user-local portable copy in `~/.local/share/`, clear any shadowed files first with `./scripts/uninstall.sh --user` so Plasma loads the v21.0.0 system RPM cleanly.)*
 
 ---
 
 ## 2. Package Design & Safety Boundaries
 
-The Fedora RPM package strictly adheres to non-destructive system engineering guidelines:
-
-* **Scriptlet-Free Design**: The RPM contains no `%post`, `%postun`, `%pre`, or `%preun` scripts that restart services, switch display managers, modify your personal `$HOME` configuration files, or rewrite existing desktop layouts.
-* **Strict Filesystem Boundaries**: All components reside strictly in standard system directories (`/usr/share/`, `/usr/bin/`, `/usr/lib64/`). No files are dropped in `/etc/` or user home folders.
-* **Preservation of Panels**: When activating the Global Theme, KDE will prompt whether to apply the theme's layout. If you have customized panels or docks, simply leave "Desktop and window layout" **unchecked**.
+The Fedora RPM package strictly follows non-destructive packaging discipline:
+* **Scriptlet-Free Design**: Contains no `%post`, `%postun`, `%pre`, or `%preun` scriptlets that restart services, switch display managers, mutate `$HOME`, or rewrite layouts.
+* **Strict Filesystem Boundaries**: All payload files live cleanly under `/usr/share/`, `/usr/bin/`, and `/usr/lib64/` — zero files in `/etc/` or user home directories.
+* **Panel Layout Preservation**: When applying the Global Theme in System Settings, leave **"Desktop and window layout"** unchecked to keep your custom panels and widgets intact.
 
 ---
 
 ## 3. Applying NoxForge on Fedora 44 & 45
 
-### Method A: Unified CLI / Control Center GUI (Recommended)
+### Method A: Live Control Core CLI & Control Center v6 (Recommended)
 
-In v17, you can apply your complete visual profile across all surfaces in one command:
+Apply your entire visual profile across all desktop layers with live hot-reload:
 
 ```bash
-# Apply True Obsidian OLED across all desktop surfaces:
-noxforge-ctl switch obsidian
+# Synchronize complete desktop stack (Plasma, Qt 6, Aurorae v2, Icons, Cursors, Audio, GTK 3/4)
+noxforge-ctl sync
 
-# Or apply Standard Graphite:
+# Switch between True Obsidian OLED (#000000) and Standard Graphite (#0D1419)
+noxforge-ctl switch obsidian
 noxforge-ctl switch graphite
 
-# Select active Forge accent (non-destructively synchronizes GTK 3/4):
-noxforge-ctl accent lime
+# Choose from 6 WCAG-AA accents, custom hex, or extract directly from your wallpaper
+noxforge-ctl accent lime       # or cyan, violet, amber, crimson, ice
+noxforge-ctl accent --from-wallpaper --sync-wallpaper
 
-# Deploy developer ecosystem themes (terminals, editors, shell):
+# Save a named preset for instant recall
+noxforge-ctl preset save daily-forge
+
+# Deploy Ecosystem v4 themes (25 apps) & configure Flatpak sandbox access
 noxforge-ctl ecosystem apply all
+noxforge-ctl flatpak --enable
 ```
 
-Or open the graphical 5-tab interface from **Application Launcher > Settings > NoxForge Control Center**, or by running:
+Or launch **NoxForge Control Center v6** from **Application Launcher > Settings > NoxForge Control Center**, or via:
 ```bash
 noxforge-ctl gui
 ```
 
 ### Method B: Step-by-Step Activation in Plasma System Settings
 
-Open **System Settings** to configure individual components:
-
 #### Graphite Experience (`#0D1419`)
 ```text
 System Settings
 ├── Colors & Themes
 │   ├── Global Theme ───────── Select "NoxForge"
-│   ├── Application Style ──── Select "NoxForge" (Qt 6 native widget style)
+│   ├── Application Style ──── Select "NoxForge" (native Qt 6 plugin)
 │   ├── Plasma Style ───────── Select "NoxForge"
 │   ├── Colors ─────────────── Select "NoxForge Dark"
-│   ├── Window Decorations ─── Select "NoxForge"
-│   ├── Icons ──────────────── Select "NoxForge"
+│   ├── Window Decorations ─── Select "NoxForge" (Aurorae v2)
+│   ├── Icons ──────────────── Select "NoxForge" (Duotone Surface)
 │   ├── Cursors ────────────── Select "NoxForge-Cursors"
-│   └── System Sounds ──────── Select "NoxForge"
+│   └── System Sounds ──────── Select "NoxForge" (Tactile Forge Audio v2)
 ├── Window Management
 │   └── Task Switcher ──────── Select "NoxForge"
 ├── Screen Locking ─────────── Select "NoxForge"
@@ -103,10 +105,10 @@ System Settings
 System Settings
 ├── Colors & Themes
 │   ├── Global Theme ───────── Select "NoxForge Obsidian"
-│   ├── Application Style ──── Select "NoxForge" (dynamically adapts to pure black)
+│   ├── Application Style ──── Select "NoxForge" (auto-adapts to #000000)
 │   ├── Plasma Style ───────── Select "NoxForge Obsidian"
 │   ├── Colors ─────────────── Select "NoxForge Obsidian"
-│   ├── Window Decorations ─── Select "NoxForge Obsidian"
+│   ├── Window Decorations ─── Select "NoxForge Obsidian" (Aurorae v2)
 │   ├── Icons ──────────────── Select "NoxForge"
 │   ├── Cursors ────────────── Select "NoxForge-Cursors"
 │   └── System Sounds ──────── Select "NoxForge"
@@ -121,44 +123,29 @@ System Settings
 
 ## 4. Fine-Tuning Transparency & Frosted Glass
 
-The RPM package installs `noxforge-ctl` and `noxforge-opacity` directly into `/usr/bin/`:
+```bash
+# Apply recommended frosted glass (78% opacity with KWin Blur):
+noxforge-ctl opacity --preset frost
 
-* Launch the Control Center GUI (Opacity & Glass tab):
-  ```bash
-  noxforge-ctl gui
-  ```
-* Or apply the recommended frosted glass preset via CLI:
-  ```bash
-  noxforge-ctl opacity --preset frost
-  ```
-*(All opacity changes write safely to user-local directories below `~/.local/share/plasma/desktoptheme/`, preserving the clean state of `rpm -V noxforge`).*
+# Include Aurorae v2 window titlebars:
+noxforge-ctl opacity --preset frost --aurorae
+
+# Or use Control Center v6 live preview:
+noxforge-ctl gui --tab opacity
+```
+*(All opacity overrides write cleanly into `~/.local/share/plasma/desktoptheme/`, keeping `rpm -V noxforge` spotless.)*
 
 ---
 
 ## 5. Fedora 44 & Fedora 45 Login Screen (PLM & SDDM)
 
-Fedora 44 and Fedora 45 use **Plasma Login Manager (PLM)** by default.
-
-### Plasma Login Manager (PLM)
-* **Architecture**: PLM does not load third-party custom QML greeter themes for security and system stability reasons.
-* **NoxForge Integration**: NoxForge provides the official **NoxForge Quiet** wallpaper asset specifically balanced for login screens.
-* **How to Configure**:
-  1. Open **System Settings** → **Colors & Themes** → **Login Screen (SDDM or Plasma Login)**.
-  2. Click **Background** / **Select Image**.
-  3. Choose the installed wallpaper located at:
-     `/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png` (or 2560x1440).
-  4. Click **Apply**.
-
-### SDDM Compatibility Themes
-If your Fedora installation was upgraded from an earlier release that continues to use SDDM:
-* Standard and Obsidian SDDM themes are installed at `/usr/share/sddm/themes/NoxForge/` and `/usr/share/sddm/themes/NoxForgeObsidian/`.
-* They can be selected directly under **System Settings** → **Login Screen (SDDM)**.
+Fedora 44 and Fedora 45 default to **Plasma Login Manager (PLM)**:
+* **NoxForge Integration**: Select the true-PNG24 **NoxForge Quiet** wallpaper in **System Settings → Colors & Themes → Login Screen** (`/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png` or `2560x1440.png`, or **NoxForge Obsidian** for OLED displays).
+* **Optional SDDM Compatibility**: On upgraded systems still running SDDM, select `NoxForge` or `NoxForgeObsidian` under **Login Screen (SDDM)**.
 
 ---
 
-## 6. Verifying Installation Health & One-Click Repair
-
-Run the system doctor to check all component registrations, palette synchronization, and active configurations:
+## 6. Verifying Health with Doctor Schema 14
 
 ```bash
 noxforge-ctl doctor
@@ -170,13 +157,13 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 20.0.0-1.fc44
-Expected version: 20.0.0
+Package: 21.0.0-1.fc45
+Expected version: 21.0.0
 ```
 
-To automatically align any desynchronized surfaces:
+Align any desynchronized surfaces non-destructively:
 ```bash
 noxforge-doctor --apply-sync obsidian
-# Or preview suggested actions without modifying files:
+# Or inspect suggested commands first:
 noxforge-doctor --remediation-plan
 ```

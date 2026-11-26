@@ -1,67 +1,56 @@
 # Opacity & Transparency Configurator (`noxforge-opacity`)
 
-`noxforge-opacity` is the official configuration suite for customizing surface transparency and frosted glass effects across NoxForge Plasma Desktop Themes and Aurorae window decorations on **KDE Plasma 6**.
+`noxforge-opacity` configures surface transparency and frosted glass effects across NoxForge Plasma Desktop Themes and **Aurorae v2** window decorations on **KDE Plasma 6.8+**.
 
-In **v20.0.0**, opacity and transparency tuning is also fully integrated into the **Unified Control Suite** via `noxforge-ctl opacity` and Tab 2 (Transparency & Depth) of the 5-tab **NoxForge Control Center** GUI.
+In **v21.0.0**, opacity tuning is fully integrated into the **Live Control Core** (`noxforge-ctl opacity`), Named Presets (`noxforge-ctl preset`), and **Tab 2 (Transparency & Depth)** of **NoxForge Control Center v6**.
 
 ---
 
 ## 1. Overview & Visual Design
 
-NoxForge is engineered with an OLED-first aesthetic, featuring deep graphite (`#0D1419`) and pure obsidian (`#000000`) surfaces with high factory opacity (94%–98%) to eliminate distracting visual noise and text bleed-through.
+NoxForge ships with OLED-first high factory opacity (`94%–98%`) across Graphite (`#0D1419`) and Obsidian (`#000000`) surfaces to maximize contrast and eliminate visual clutter.
 
-For users who prefer translucent surfaces with visible desktop wallpaper bleed-through paired with KDE's **KWin Blur** effect, `noxforge-opacity` allows dialing in precision transparency levels safely, reversibly, and without requiring root privileges.
+When you want frosted glass panels, popups, or Aurorae v2 titlebars paired with KDE's **KWin Blur** effect, `noxforge-opacity` applies precision transparency safely, reversibly, and without root privileges.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/noxforge-opacity-gui.png" width="900" alt="NoxForge Depth & Opacity Configurator Qt 6 Interface" />
-  <p><em>The NoxForge Opacity Configurator featuring 60fps real-time desktop preview, simulated frosted glass blur, preset cards, and precision sliders.</em></p>
+  <p><em>Real-time 60fps desktop preview with simulated frosted glass blur, preset cards, and independent sliders.</em></p>
 </div>
 
 ---
 
 ## 2. Presets & Recommended Values
 
-The engine includes five carefully balanced presets designed to maintain contrast compliance while providing distinct visual aesthetics:
-
 | Preset | Panel | Dialogs & Menus | Widgets & Popups | Tooltips | Titlebars (Active / Inactive) | Description |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`solid`** | 98% | 99% | 98% | 100% | 100% / 90% | Pitch-black, OLED pure solid; minimum light bleed |
-| **`original`** | 94% | 94% | 92% | 96% | 100% / 90% | Factory default NoxForge Everyday Precision |
-| **`frost`** *(rec.)* | **78%** | **78%** | **76%** | **88%** | **85% / 75%** | **Recommended sweet spot**; beautiful frosted glass with KWin Blur |
-| **`glass`** | 60% | 62% | 60% | 80% | 75% / 65% | Deep translucent glass; distinct wallpaper bleed |
-| **`ultra`** | 40% | 45% | 40% | 70% | 60% / 50% | High transparency aesthetic; requires dark/contrasting wallpaper |
+| **`solid`** | 98% | 99% | 98% | 100% | 100% / 90% | Pure OLED solid; minimal light bleed |
+| **`original`** | 94% | 94% | 92% | 96% | 100% / 90% | Factory default NoxForge everyday precision |
+| **`frost`** *(rec.)* | **78%** | **78%** | **76%** | **88%** | **85% / 75%** | **Recommended** balanced frosted glass with KWin Blur |
+| **`glass`** | 60% | 62% | 60% | 80% | 75% / 65% | Translucent glass; distinct wallpaper bleed |
+| **`ultra`** | 40% | 45% | 40% | 70% | 60% / 50% | High transparency; pair with dark wallpapers |
 
 ---
 
-## 3. Interactive Graphical Interface (Control Center & GUI)
+## 3. Interactive Graphical Interface (Control Center v6 & Standalone)
 
-The graphical configurator provides a fluid desktop experience embedded within Tab 2 of the **NoxForge Control Center** (`noxforge-ctl gui` or `noxforge-ctl gui --tab opacity`) and standalone as `tools/opacity_gui.py`:
+Accessible inside **Tab 2 of Control Center v6** (`noxforge-ctl gui --tab opacity`) or standalone via `noxforge-opacity --gui`:
 
-### Key Features
-* **Live 60fps Desktop Preview**: Renders an interactive canvas simulating active panels, application launcher menus, taskbar entries, clock applet, and a Dolphin window preview.
-* **Active Wallpaper Sampling**: Automatically extracts and samples the active Plasma desktop wallpaper from `~/.config/plasma-org.kde.plasma.desktop-appletsrc` (handling percent-encoded URLs and relative paths).
-* **Simulated Frosted Glass Blur**: Uses high-performance image filtering to simulate KWin's compositor blur in real-time as you adjust sliders.
-* **Dual Palette Targeting**: Target either **Graphite**, **Obsidian OLED**, or **Both (Synchronized)**.
-* **Titlebar Transparency Integration**: Option to simultaneously adjust Aurorae window decoration frames (`--aurorae`).
-* **Non-Blocking Background Worker**: Applies changes asynchronously in a dedicated worker thread with cooperative lifecycle management, keeping the UI silky smooth.
-* **High-DPI Scaling Protection**: Built with `QScrollArea` and guaranteed slider hitboxes, preventing layout compression across fractional display scales (125%, 150%, 175%, 200%).
+* **Live 60fps Desktop Preview**: Renders panels, launcher menus, taskbar, clock, and window frames against your active Plasma wallpaper with live blur simulation.
+* **Dual Palette Targeting**: Target **Graphite**, **Obsidian OLED**, or **Both**.
+* **Aurorae v2 Titlebar Integration**: Optionally adjust Aurorae v2 window frame opacity (`--aurorae`) while preserving stepped ambient shadows and flush maximized frames.
+* **Async Background Execution**: Runs changes off the UI thread so sliders and previews remain silky smooth across fractional scales (`100%–200%`).
 
-### Launching the GUI
 ```bash
-# Launch unified Control Center directly on the Transparency & Depth tab:
+# Launch Control Center v6 directly on the Transparency & Depth tab:
 noxforge-ctl gui --tab opacity
 
 # Or launch standalone Opacity Configurator:
 noxforge-opacity --gui
 ```
 
-*(Note: On headless or lightweight environments without PySide6/Qt, the tool gracefully falls back to `kdialog`, `zenity`, or CLI mode).*
-
 ---
 
-## 4. Command-Line Interface (CLI Reference)
-
-You can manage opacity using either `noxforge-ctl opacity` or the direct `noxforge-opacity` CLI utility:
+## 4. Command-Line Reference
 
 ```text
 usage: noxforge-opacity [-h] [--preset PRESET] [--level LEVEL] [--opacity OPACITY]
@@ -71,95 +60,52 @@ usage: noxforge-opacity [-h] [--preset PRESET] [--level LEVEL] [--opacity OPACIT
 ```
 
 ### Common Workflows
-
-#### 1. Apply Recommended Frosted Glass Preset
 ```bash
-# Via unified CLI:
+# Apply recommended frosted glass preset (78% opacity)
 noxforge-ctl opacity --preset frost
 
-# Or via dedicated tool:
-noxforge-opacity --preset frost
-```
-
-#### 2. Apply Custom Opacity Level
-```bash
-# Percentage notation (e.g. 75% opacity / 25% transparency):
+# Apply custom opacity percentage (e.g. 75%)
 noxforge-ctl opacity --level 75
-```
 
-#### 3. Apply to Both Panels and Window Titlebars
-```bash
+# Apply frosted glass to both Plasma panels and Aurorae v2 titlebars
 noxforge-ctl opacity --preset frost --aurorae
-```
 
-#### 4. Target a Specific Palette
-```bash
-# Apply only to Obsidian OLED theme:
+# Target only Obsidian OLED or only Graphite
 noxforge-opacity --preset glass --target obsidian
-
-# Apply only to Graphite theme:
 noxforge-opacity --preset frost --target standard
-```
 
-#### 5. Inspect Current Opacity Status
-```bash
-# Human-readable status report:
+# Inspect current opacity status (text or JSON)
 noxforge-opacity --status
-
-# Machine-readable JSON output:
 noxforge-opacity --status --json
-```
 
-#### 6. Dry Run (Preview Changes Without Writing)
-```bash
+# Dry-run preview without writing
 noxforge-opacity --preset glass --dry-run
-```
 
-#### 7. Reset to Factory Defaults
-```bash
+# Reset to factory defaults
 noxforge-ctl opacity --reset
 ```
 
 ---
 
-## 5. System Safety & Packaging Protection
+## 5. System Safety & Doctor Schema 14 Coherence
 
-When NoxForge is installed through Fedora RPM (`dnf`), Arch packages (`pacman`), or system-wide in `/usr/share/`:
-
-1. **Zero System File Mutation**: `noxforge-opacity` **never** attempts to write to `/usr/share/` or modify root files. This ensures your package manager verification (`rpm -V noxforge` or `pacman -Qk noxforge`) always passes with zero errors.
-2. **User-Local Override Architecture**:
-   - The configurator reads source SVGs from system or base paths.
-   - It modifies opacity attributes in memory.
-   - It writes the customized SVG assets into your user data directory:
-     `$XDG_DATA_HOME/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/`
-     (typically `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/`).
-3. **KDE XDG Precedence**: KDE Plasma natively prioritizes `$XDG_DATA_HOME` over `$XDG_DATA_DIRS`. Plasma seamlessly loads your customized user SVGs without any system configuration hacking.
-4. **Doctor Schema 13 Coherence & Self-Healing**: The diagnostic tool `noxforge-doctor` inspects this directory and identifies user opacity customizations as:
-   `[info: duplicate-customized]`
-   This keeps the overall installation edition status as **`ok`** rather than flagging a conflict. Additionally, Doctor Schema 13 automatically self-heals by pruning orphaned or hollow user override directories that contain no actual customized assets.
+When installed via Fedora RPM (`dnf`) or Arch (`pacman`):
+1. **Zero System File Mutation**: Never writes to `/usr/share/`, keeping `rpm -V noxforge` and `pacman -Qk noxforge` 100% clean.
+2. **User-Local Override Architecture**: Writes customized `.svgz` assets cleanly into `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge*.desktop/`, which KDE prioritizes via XDG precedence.
+3. **Doctor Schema 14 Recognition**: `noxforge-doctor` identifies user opacity customizations as `[info: duplicate-customized]` (keeping edition status `ok`) and audits KWin blur availability under `kwinBlurStatus`.
 
 ---
 
-## 6. Cache Invalidation & Safe Plasma Refresh
+## 6. Cache Invalidation & Safe Plasma 6.8 Refresh
 
-Whenever opacity settings are modified:
-
-1. **SVG Cache Purge**: Automatically removes rendered Plasma binary theme caches:
-   - `~/.cache/plasma_theme_*.kcache`
-   - `~/.cache/plasma-svgelements-*`
-2. **Safe D-Bus Notification**: In v20.0.0, the tool sends clean D-Bus refresh signals to KWin and Plasma Shell while avoiding deprecated methods that could cause SIGSEGV on Plasma 6.8+ / Qt 6.11.
-3. If `--no-reload` is passed, disk caches and reload signals are skipped (useful for batch scripts).
+Whenever opacity changes are applied:
+1. Purges Plasma's binary SVG caches (`~/.cache/plasma_theme_*.kcache`, `~/.cache/plasma-svgelements-*`).
+2. Sends safe Plasma 6.8+ / Qt 6.11 D-Bus refresh signals to KWin and Plasma Shell (pass `--no-reload` in batch scripts to skip).
 
 ---
 
-## 7. Optimizing KWin Desktop Effects for Transparency
+## 7. Optimizing KWin Blur for Frosted Glass
 
-To achieve optimal aesthetics with transparent panels and dialogs:
-
-1. Open **System Settings** → **Workspace Behavior** (or **Window Management**) → **Desktop Effects**.
-2. Ensure **Blur** is checked and enabled.
-3. Click the settings gear icon next to **Blur**:
-   - Set **Blur strength** to medium or high (4–7).
-   - Set **Noise strength** to low or subtle (0–2).
-4. Ensure **Background contrast** is enabled for enhanced text separation over bright wallpapers.
-
+1. Open **System Settings** → **Window Management** → **Desktop Effects**.
+2. Enable **Blur** (verified automatically by `noxforge-doctor` `kwinBlurStatus`).
+3. Recommended settings: **Blur strength** `4–7`, **Noise strength** `0–2`, with **Background contrast** enabled.

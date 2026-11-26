@@ -1,61 +1,41 @@
-# Icon & Cursor Themes (NoxForge 20.0.0)
+# Icon & Cursor Themes (NoxForge 21.0.0)
 
-NoxForge includes original, fully custom vector icon and animated cursor suites designed for Wayland high-DPI precision.
+NoxForge 21.0.0 ships **Duotone Surface Iconography** and **5-size 4× AA Xcursors + Plasma 6 Wayland scalable SVG cursors** engineered for fractional scaling and high-DPI clarity.
 
-![Dolphin File Manager and Icon Suite](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
+![Duotone Iconography and Scalable Cursors](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
 
 ---
 
-## 1. Kinetic Icon Suite (`NoxForge`)
+## 1. Duotone Surface Icon Suite (`NoxForge`)
 
-The NoxForge icon theme features a disciplined technical look with balanced radii, restrained lime accents, and high legibility across dark backgrounds.
+The NoxForge icon theme pairs crisp monoline glyphs at small toolbar sizes with tactile Duotone Surface plates, inner bevels, and chamfered Forge Notches at larger desktop sizes.
 
-### Icon Inventory & Optical Density
-* **404 Scalable Vector Icons**: Master SVGs covering standard FreeDesktop categories:
-  * `actions` (navigation, file operations, media controls)
-  * `applets` (volume, battery, network, bluetooth, klipper, plasmavault)
-  * `categories` (multimedia, system, utilities, preferences)
-  * `devices` (drives, displays, keyboards, cameras, phones)
-  * `places` (home, desktop, documents, downloads, music, trash)
-  * `status` (security, battery levels, network strength, errors)
-* **684 Dedicated 16px & 22px Optical Masters** (`342` `16x16` + `342` `22x22`): Rather than mathematically scaling down large icons (which causes sub-pixel blurring and mushy strokes), dense UI contexts like panel system trays and Dolphin toolbars use hand-crafted optical variants (`2px` and `1.5px` strokes) designed pixel-by-pixel for their grid size.
-* **16-Frame Sprite Animations**: Native sprite SVGs (`process-working.svg`, `process-syncing.svg`) in `animations/22`.
-* **16 Plasma Desktop Theme Icon Sheets**: 8 dedicated multi-level sheets each for Graphite and Obsidian (`battery`, `audio`, `network`, `emblem`, `system-tray`, etc.).
+### Icon Inventory & Multi-Scale Optical Density
+* **482 Scalable Vector Icons**: Master SVGs across all FreeDesktop categories:
+  * `apps` (**56 curated application icons** — browsers, editors, terminals, media, dev tools)
+  * `mimetypes` (**30 distinct mimetype icons** — Rust, Python, C++, CMake, JSON, XML, RPM, Flatpak, archives, media)
+  * `places` (**28 places & semantic folders**, including 6 accent folders: `folder-lime`, `folder-cyan`, `folder-violet`, `folder-amber`, `folder-crimson`, `folder-ice`)
+  * `actions`, `animations`, `applets`, `categories`, `devices`, `emblems`, `preferences`, and `status`
+* **1,052 Optical Variants (`16x16`, `22x22`, `32x32`, `48x48`, `64x64`)**:
+  * **`16x16` & `22x22`**: Crisp monoline optical masters (`1.9px` / `1.75px` strokes) optimized for dense system trays, menus, and Dolphin toolbars.
+  * **`32x32`, `48x48` & `64x64`**: Full **Duotone Surface** masters (`1.7px` stroke, surface plate fill, subtle inner bevel, and Forge Notch accent) for file manager icon grids and application launchers.
+* **16-Frame Sprite Animations**: Native sprite SVGs (`process-working.svg`, `process-syncing.svg`) across `16x16`, `22x22`, and `scalable/animations/` with `prefers-reduced-motion` gating.
+* **16 Plasma Desktop Theme Icon Sheets**: 8 multi-level sheets each for Graphite and Obsidian (`audio`, `battery`, `kdeconnect`, `media`, `network`, `notification`, `osd`, `system`).
 
-### Dynamic Palette Integration (FreeDesktop `current-color-scheme`)
-In NoxForge 20.0.0, SVG assets implement the modern FreeDesktop `<style id="current-color-scheme">` specification and Plasma `ColorScheme` CSS classes, paired with CLI/Studio tinting (`noxforge-ctl icons --accent "#HEX" --optical 16|22|auto`).
-
-### Multi-Level Status Engine (10% / 20% / 25% Ladders)
-* **Geometric Wi-Fi & Signal Tiers**: Deterministic 20%/25% SVG ladders for signal strength (`0`, `25`, `50`, `75`, `100`), plus dedicated states for `acquiring`, `locked`, `hotspot`, and `disconnected`.
-* **Comprehensive Battery, Brightness & Audio Suites**: 10%-step battery charging/discharging ladders (`battery-000` through `battery-100`), display brightness ladders, microphone sensitivity ladders, and volume mute/low/medium/high/overdrive states.
-* **Dual-Ring Radar Busy Indicator**: High-precision dual-ring orbital spinner for asynchronous and ongoing background jobs.
-
-### Accent Budget & Safety
-* **≤ 8% Accent Area**: Electric lime (`#A3FF47`) or active accent token is restricted to 8% or less of an icon's visible surface area. It acts as an active status pip or functional indicator, never as an overwhelming flood.
-* **Inheritance & Third-Party Applications**: The index theme defines an explicit overlay inheritance chain:
-  ```ini
-  Inherits=breeze-dark,breeze,hicolor
-  ```
-  Third-party applications (such as Firefox, LibreOffice, Steam, or VS Code) retain their authentic application branding without missing icons or broken fallbacks.
-* **Zero Symlinks**: To ensure sandboxed Flatpak and containerized applications can read icons reliably, all aliases are emitted as standalone physical files.
+### Dynamic Palette Integration & Multi-Level Status Engine
+* Embedded `<style id="current-color-scheme">` and Plasma `ColorScheme` CSS classes adapt natively to active color schemes and `noxforge-ctl icons --accent "#HEX"`.
+* Deterministic **10% battery** (`battery-000`..`100`, charging, power profiles), **20%/25% Wi-Fi & mobile**, brightness, keyboard backlight, microphone, and volume (including mute & overdrive) ladders.
+* **Inheritance & Zero Symlinks**: `Inherits=breeze-dark,breeze,hicolor` preserves authentic third-party app fallbacks, and all icon aliases are emitted as standalone physical files (zero symlinks) for Flatpak sandbox reliability.
 
 ---
 
 ## 2. Cursor Suite (`NoxForge-Cursors`)
 
-The cursor suite provides crisp, razor-sharp pointers with zero blur across standard and fractional display scales.
+NoxForge 21.0.0 delivers both crisp multi-size bitmap Xcursors and native Plasma 6 Wayland vector cursors (`368` verified cursor artifacts, zero symlinks).
 
-### Sizes & High-DPI Scaling
-The cursor theme compiles full Xcursor chunks across three canonical sizes:
-* **24 px**: Standard 100% display scaling.
-* **32 px**: 125% – 150% fractional display scaling.
-* **48 px**: 200% high-DPI scaling (4K / Retina).
-
-### Geometry & Hotspots
-* **1.75px Normalized Stroke**: A high-contrast outer keyline ensures the cursor remains visible over pitch-black terminals as well as bright white document windows.
-* **Canvas Interior**: The cursor body is filled with the canonical dark canvas tone (`#0D1419`), with an electric lime tip marker at the exact interaction coordinate.
-* **Verified Canonical Hotspots**: Every hotspot coordinate (arrow tip, crosshair center, text I-beam baseline, resize anchor) is mathematically locked and verified against the artwork contract.
+### Sizes & High-DPI Wayland Scaling
+* **5-Size 4× Supersampled Xcursors (`cursors/`)**: 96 physical Xcursor files compiled across **`24`, `32`, `36`, `48`, and `64` px** (covering 100%, 125%, 150%, 200%, and 250%+ fractional scales cleanly) with a `1 px` dark contrast halo so pointers stay sharp on both bright white documents and pitch-black OLED terminals.
+* **Plasma 6 Wayland Scalable Cursors (`cursors_scalable/`)**: 96 cursor directories (`<name>/<name>.svg` + `metadata.json` with exact hotspot coordinates) enabling razor-sharp vector rendering at any fractional Wayland scale factor in KWin 6.8+.
 
 ### Animated Busy & Progress States
-* **12 Frames at 80 ms**: The `wait` (spinning watch) and `progress` (arrow + spinner) cursors use a 12-frame smooth rotation sequence running at 80ms per frame.
-* **CPU Efficiency**: The animations use pre-rendered Xcursor frame chunks handled directly by the Wayland compositor, consuming zero runtime CPU or background cycles.
+* **12 Frames at 80 ms** across all 5 Xcursor sizes (`60` frames per animated cursor for `wait`, `progress`, `watch`, `half-busy`, `left_ptr_watch`), rendered natively by KWin with zero background CPU overhead.

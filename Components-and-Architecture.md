@@ -1,59 +1,50 @@
-# Component Catalog & Architecture (NoxForge 20.0.0)
+# Component Catalog & Architecture (NoxForge 21.0.0)
 
-NoxForge is structured as a modular suite of KDE Plasma 6, Qt 6, and ecosystem components. Each component strictly adheres to standard XDG and KDE directory specifications, allowing them to function together as a unified desktop environment or operate independently.
+NoxForge is structured as a modular suite of KDE Plasma 6.8+, Qt 6, and Ecosystem v4 components adhering strictly to XDG and KDE directory standards so they operate seamlessly either as a complete system edition or as modular user-local assets.
 
 ---
 
 ## 1. System Filesystem Roots vs User Roots
 
-Depending on whether you install via the system package manager (RPM / Arch) or the user-local portable script, components reside in specific directory trees:
-
 | Component Area | System Path (RPM / Arch) | User Path (Portable / Store) |
 | :--- | :--- | :--- |
-| **Global Theme (Graphite)** | `/usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.desktop/` | `~/.local/share/plasma/look-and-feel/io.github.loofiboss.noxforge.desktop/` |
-| **Global Theme (Obsidian)** | `/usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.obsidian.desktop/` | `~/.local/share/plasma/look-and-feel/io.github.loofiboss.noxforge.obsidian.desktop/` |
-| **Lock Screen (Graphite & Obsidian)** | `look-and-feel/.../contents/lockscreen/LockScreen.qml` | `look-and-feel/.../contents/lockscreen/LockScreen.qml` |
-| **Plasma Style (Graphite)** | `/usr/share/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/` | `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/` |
-| **Plasma Style (Obsidian)** | `/usr/share/plasma/desktoptheme/io.github.loofiboss.noxforge.obsidian.desktop/` | `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge.obsidian.desktop/` |
-| **Color Schemes** | `/usr/share/color-schemes/NoxForge{Dark,Obsidian}.colors` | `~/.local/share/color-schemes/NoxForge{Dark,Obsidian}.colors` |
-| **Konsole Profiles** | `/usr/share/konsole/NoxForge{,Obsidian}.colorscheme` | `~/.local/share/konsole/NoxForge{,Obsidian}.colorscheme` |
-| **Aurorae Decoration**| `/usr/share/aurorae/themes/io.github.loofiboss.noxforge{,.obsidian}.desktop/` | `~/.local/share/aurorae/themes/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
-| **KWin TabBox (Graphite)** | `/usr/share/kwin/tabbox/io.github.loofiboss.noxforge.desktop/` | `~/.local/share/kwin/tabbox/io.github.loofiboss.noxforge.desktop/` |
-| **KWin TabBox (Obsidian)** | `/usr/share/kwin/tabbox/io.github.loofiboss.noxforge.obsidian.desktop/` | `~/.local/share/kwin/tabbox/io.github.loofiboss.noxforge.obsidian.desktop/` |
-| **Icon Theme** | `/usr/share/icons/NoxForge/` | `~/.local/share/icons/NoxForge/` |
-| **Cursor Theme** | `/usr/share/icons/NoxForge-Cursors/` | `~/.local/share/icons/NoxForge-Cursors/` |
-| **Sound Theme** | `/usr/share/sounds/NoxForge/` | `~/.local/share/sounds/NoxForge/` |
-| **Wallpapers** | `/usr/share/wallpapers/NoxForge{,-Quiet,-Ultrawide,-Obsidian,-Obsidian-Ultrawide}/` | `~/.local/share/wallpapers/NoxForge{,...}/` |
-| **Qt 6 Style Plugin**| `/usr/lib64/qt6/plugins/styles/libnoxforge6.so` | *(Not applicable; system only)* |
-| **Display Managers** | PLM Wallpaper asset & SDDM Themes (`NoxForge`, `NoxForgeObsidian`) | *(Not applicable; system only)* |
-| **Unified Control CLI** | `/usr/bin/noxforge-ctl` | `~/.local/share/noxforge/bin/noxforge-ctl` |
-| **Control Center GUI** | `/usr/share/applications/io.github.loofiboss.noxforge.controlcenter.desktop` | `~/.local/share/noxforge/bin/noxforge-controlcenter` |
-| **Opacity Configurator**| `/usr/bin/noxforge-opacity` | `~/.local/share/noxforge/bin/noxforge-opacity` |
-| **Doctor Diagnostic**| `/usr/bin/noxforge-doctor` (Schema 13) | `~/.local/share/noxforge/bin/noxforge-doctor` |
-| **GTK Themes & Dynamic Overrides** | `/usr/share/themes/NoxForge{,Obsidian}/` | `~/.config/gtk-{3.0,4.0}/gtk.css` |
+| **Global Theme (Graphite & Obsidian)** | `/usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge{,.obsidian}.desktop/` | `~/.local/share/plasma/look-and-feel/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
+| **Single-Source QML Surfaces (18 targets)** | LockScreen, Splash, Logout, **OSD (`Osd`/`OsdItem`)**, **SystemDialog**, TabBox, SDDM | LockScreen, Splash, Logout, **OSD**, **SystemDialog**, TabBox |
+| **Plasma Style (Graphite & Obsidian)** | `/usr/share/plasma/desktoptheme/io.github.loofiboss.noxforge{,.obsidian}.desktop/` | `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
+| **Plasma 6.8 Union CSS (10 Modules)** | `/usr/share/plasma/union/styles/noxforge{,-obsidian}/` | `~/.local/share/plasma/union/styles/noxforge{,-obsidian}/` |
+| **Color Schemes & Konsole** | `/usr/share/color-schemes/NoxForge{Dark,Obsidian}.colors`, `/usr/share/konsole/` | `~/.local/share/color-schemes/`, `~/.local/share/konsole/` |
+| **Aurorae v2 Decorations** | `/usr/share/aurorae/themes/io.github.loofiboss.noxforge{,.obsidian}.desktop/` | `~/.local/share/aurorae/themes/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
+| **KWin TabBox (Graphite & Obsidian)** | `/usr/share/kwin/tabbox/io.github.loofiboss.noxforge{,.obsidian}.desktop/` | `~/.local/share/kwin/tabbox/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
+| **Duotone Icon Theme (482 + 1,052)** | `/usr/share/icons/NoxForge/` | `~/.local/share/icons/NoxForge/` |
+| **Wayland Scalable Cursors (368 artifacts)** | `/usr/share/icons/NoxForge-Cursors/` | `~/.local/share/icons/NoxForge-Cursors/` |
+| **Tactile Forge Audio v2 (32 events)** | `/usr/share/sounds/NoxForge/` | `~/.local/share/sounds/NoxForge/` |
+| **True PNG24 Wallpapers (46 artifacts)** | `/usr/share/wallpapers/NoxForge{,-Quiet,-Ultrawide,-Obsidian,-Obsidian-Ultrawide}/` | `~/.local/share/wallpapers/NoxForge{,...}/` |
+| **Native Qt 6 Style Plugin** | `/usr/lib64/qt6/plugins/styles/libnoxforge6.so` | *(System edition only)* |
+| **Display Managers** | PLM Wallpaper (`NoxForge-Quiet`) + optional SDDM (`NoxForge`, `NoxForgeObsidian`) | *(System edition only)* |
+| **Unified Live Control CLI** | `/usr/bin/noxforge-ctl` | `~/.local/share/noxforge/bin/noxforge-ctl` |
+| **Control Center v6 GUI** | `/usr/share/applications/io.github.loofiboss.noxforge.controlcenter.desktop` | `~/.local/share/noxforge/bin/noxforge-controlcenter` |
+| **Opacity Configurator** | `/usr/bin/noxforge-opacity` | `~/.local/share/noxforge/bin/noxforge-opacity` |
+| **Doctor Diagnostic CLI** | `/usr/bin/noxforge-doctor` (**Schema 14**) | `~/.local/share/noxforge/bin/noxforge-doctor` |
+| **Differentiated GTK 3.0 & Libadwaita GTK 4.0** | `/usr/share/themes/NoxForge{,Obsidian}/` | `~/.config/gtk-{3.0,4.0}/gtk.css` |
 | **KSyntaxHighlighting** | `/usr/share/org.kde.syntax-highlighting/themes/` | `~/.local/share/org.kde.syntax-highlighting/themes/` |
-| **Browsers (Firefox)** | `/usr/share/noxforge/browsers/firefox/` | `~/.local/share/noxforge/browsers/firefox/` |
-| **Editors (Zed, VSCode, Nvim, Helix)** | `/usr/share/noxforge/editors/{zed,vscode,neovim,helix}/` | `~/.local/share/noxforge/editors/...` |
-| **Terminals (btop, Starship, Shells)** | `/usr/share/noxforge/terminals/{btop,starship,...}/` | `~/.local/share/noxforge/terminals/...` |
-| **Desktop Apps (Discord)** | `/usr/share/noxforge/apps/discord/` | `~/.local/share/noxforge/apps/discord/` |
+| **Ecosystem v4 Templates (25 Apps)** | `/usr/share/noxforge/{apps,browsers,editors,terminals,tools}/` | `~/.local/share/noxforge/{apps,browsers,editors,terminals,tools}/` |
 
 ---
 
 ## 2. Component Precedence & Shadowing Rules
 
-KDE discovers resources according to standard XDG data directory ordering:
-1. **User Data Root**: `$XDG_DATA_HOME` (default: `~/.local/share/`) has highest priority.
-2. **System Data Roots**: Ordered entries in `$XDG_DATA_DIRS` (default: `/usr/local/share:/usr/share`).
+KDE discovers resources using standard XDG ordering:
+1. **User Data Root**: `$XDG_DATA_HOME` (`~/.local/share/`) has highest precedence.
+2. **System Data Roots**: `$XDG_DATA_DIRS` (`/usr/local/share:/usr/share`).
 
-### Shadowing Discovery in noxforge-doctor (Schema 13)
-If a component exists in both the user's home directory and the system root:
-* The user directory copy becomes the **`effectivePath`**.
-* The system copy is recorded in **`shadowedPaths`**.
-* The doctor evaluates the relationship between both copies:
-  * **`duplicate-identical`**: Cryptographically identical payloads (benign notice).
-  * **`duplicate-customized`**: Valid user modifications (e.g. customized SVG opacity written by `noxforge-opacity` or Control Center with matching version metadata); classified as **info** and maintains an overall **`ok`** edition status. Doctor Schema 13 automatically prunes hollow directories.
-  * **`duplicate-conflict`**: Unmatched payload differences indicating conflicting versions or corrupted assets; action recommended.
-  * **`duplicate-unknown`**: Inaccessible or unreadable comparison.
+### Shadowing Discovery in `noxforge-doctor` (Schema 14)
+When a component exists in both user and system roots:
+* The user directory copy becomes **`effectivePath`**; the system copy is listed in **`shadowedPaths`**.
+* Doctor Schema 14 classifies the relationship honestly (without blind `metadata_version` fallbacks):
+  * **`duplicate-identical`**: Cryptographically identical payloads (info).
+  * **`duplicate-customized`**: Valid user opacity/accent overrides written by `noxforge-opacity` or `noxforge-ctl` with matching version metadata — keeps edition status **`ok`**.
+  * **`duplicate-conflict`**: Outdated or divergent user copy shadowing a newer system package — remove with `./scripts/uninstall.sh --user`.
+  * **`duplicate-unknown`**: Unreadable comparison target.
 
 ---
 
@@ -61,33 +52,28 @@ If a component exists in both the user's home directory and the system root:
 
 | Capability | Store / Modular | Portable User-Local | Complete System (RPM / Arch) |
 | :--- | :---: | :---: | :---: |
-| **Graphite Global Theme & Plasma Style** | Yes | Yes | Yes |
-| **Obsidian OLED Global Theme & Plasma Style** | Yes | Yes | Yes |
-| **Single-Source QML Engine (Schema 2)** | Yes | Yes | Yes |
-| **Wayland Native Lock Screen (Graphite & Obsidian)** | Yes | Yes | Yes |
-| **KWin TabBox Parity (Graphite & Obsidian)** | Yes | Yes | Yes |
-| **Color Schemes & Konsole Profiles** | Yes | Yes | Yes |
-| **Tokens Schema 16 Accent Matrix & Custom Hex** | Yes | Yes | Yes |
-| **FreeDesktop Adaptive SVG Icons & Cursors** | Yes | Yes | Yes |
-| **Normalized Soundscape** | Optional | Yes | Yes |
-| **Wallpapers (5 Selectable Ratios & Themes)**| Yes | Yes | Yes |
-| **Application Style Engine** | Breeze | Breeze | Dynamic Qt 6 (`libnoxforge6.so`) with Accent Harmonization & QMenu Engine |
-| **Unified Control CLI (`noxforge-ctl`)** | In-tree script | Yes (User binary) | Yes (System `/usr/bin/noxforge-ctl`) |
-| **5-Tab Control Center GUI** | No | Yes (bundled script/launcher) | Yes (Application Launcher & Desktop file) |
-| **Opacity Configurator (`noxforge-opacity`)**| In-tree CLI | Yes (User binary & GUI) | Yes (System `/usr/bin` + Desktop Launcher) |
-| **Diagnostic Doctor CLI (Schema 13 & `--apply-sync`)** | No | Yes (User binary) | Yes (System `/usr/bin`) |
-| **Display Manager Assets** | No | No | Yes (PLM Wallpaper + 2 SDDM Themes) |
-| **Ecosystem CLI (`noxforge-ctl ecosystem apply`)** | Yes | Yes | Yes |
-| **Ecosystem Bundle (Firefox, Zed, btop, Starship, Discord)** | Yes | Yes | Yes |
-| **Privileges Required** | None | None | Root / Sudo (for DNF/pacman) |
+| **Graphite & Obsidian Global Themes + Plasma Styles** | Yes | Yes | Yes |
+| **18 Single-Source QML Surfaces (incl. OSD & SystemDialog)** | Yes | Yes | Yes |
+| **Plasma 6.8 Union CSS (10 Modules)** | Yes | Yes | Yes |
+| **Aurorae v2 (Ambient Shadows, Flush Maximized, Accent Rail)** | Yes | Yes | Yes |
+| **Color Schemes, Konsole & 6-Accent Schema 17 Matrix** | Yes | Yes | Yes |
+| **Duotone Surface Icons (482 + 1,052) & Wayland Scalable Cursors** | Yes | Yes | Yes |
+| **Tactile Forge Audio v2 (32 Events)** | Optional | Yes | Yes |
+| **True PNG24 Wallpapers (16:9, 16:10, 21:9, 32:9, `images_dark/`)** | Yes | Yes | Yes |
+| **Application Style Engine** | Breeze | Breeze | Native Qt 6 (`libnoxforge6.so`, event-driven `QFileSystemWatcher`) |
+| **Live Control CLI (`noxforge-ctl`: presets, wallpaper extractor, hot-reload)** | In-tree script | Yes (User binary) | Yes (`/usr/bin/noxforge-ctl`) |
+| **Control Center v6 GUI (Async `CommandWorker`, Native QStyle)** | No | Yes | Yes (Desktop Launcher) |
+| **Opacity Configurator (`noxforge-opacity`)** | In-tree CLI | Yes | Yes (`/usr/bin/noxforge-opacity`) |
+| **Honest Doctor CLI (Schema 14 & `--apply-sync`)** | No | Yes | Yes (`/usr/bin/noxforge-doctor`) |
+| **Display Manager Assets (PLM Quiet + optional SDDM)** | No | No | Yes |
+| **Ecosystem v4 (25 Apps + Flatpak Overrides)** | Yes | Yes | Yes |
+| **Privileges Required** | None | None | Root / Sudo (DNF / pacman) |
 
 ---
 
 ## 4. Packaging Principles & Safety
 
-NoxForge enforces strict engineering rules across all packages:
-
-1. **Zero Symlinks**: All packages reject filesystem symlinks. Every asset is committed as a concrete physical file to ensure maximum compatibility and avoid Flatpak sandbox breakage.
-2. **Pure Read-Only Diagnostics**: The diagnostic doctor inspects running sessions, config files, and library directories in read-only mode. It never mutates configuration or executes privilege escalation.
-3. **Safe Local Customization**: Tools that customize appearance (`noxforge-ctl`, `noxforge-opacity`) operate purely in `$XDG_DATA_HOME` and `$XDG_CONFIG_HOME`, preserving package manager verification (`rpm -V`).
-4. **No Unprompted Session Disruption**: Installing or removing NoxForge will never kill active applications, restart KWin/Plasma, or alter user configuration files.
+1. **Zero Symlinks**: Every asset is shipped as a concrete physical file (including all 368 cursor artifacts and 1,534 icon files) to avoid Flatpak and packaging breakage.
+2. **Pure Read-Only Diagnostics**: `noxforge-doctor` never writes files or elevates privileges unless `--apply-sync` is explicitly invoked.
+3. **Zero System Mutation**: `noxforge-ctl` and `noxforge-opacity` write exclusively inside `$XDG_DATA_HOME` and `$XDG_CONFIG_HOME`, keeping `rpm -V noxforge` and `pacman -Qk noxforge` 100% clean.
+4. **No Unprompted Session Disruption**: Installing or removing NoxForge never restarts Plasma/KWin, switches display managers, or overwrites user layouts.

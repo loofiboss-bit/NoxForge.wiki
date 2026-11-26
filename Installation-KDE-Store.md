@@ -1,57 +1,54 @@
-# Installing NoxForge 20.0.0 via KDE Store (Modular Components)
+# Installing NoxForge 21.0.0 via KDE Store (Modular Components)
 
-NoxForge 20.0.0 is published through the [NoxForge KDE Store product](https://store.kde.org/p/2367662/) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
+NoxForge 21.0.0 is published on the [NoxForge KDE Store product page](https://store.kde.org/p/2367662/) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
 
 ---
 
 ## 1. The KDE Store Architecture & Boundaries
 
-It is essential to understand the technical boundary of the KDE Store:
+* **Independent Modular Packages**: Desktop components (Color Schemes, Aurorae v2 Decorations, Duotone Icons, Wayland Scalable Cursors, Plasma Styles, PNG24 Wallpapers, Tactile Forge Audio v2, GTK 3/4, syntax, editor, and terminal assets) are distributed as distinct archives. The Global Theme listing is the coordinator package; all 12 exact v21.0.0 modular archives are published in the [v21.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.0).
+* **Dual Palette Offerings**: Both **NoxForge** (Graphite `#0D1419`) and **NoxForge Obsidian** (True OLED Black `#000000`) ship as dedicated Global Theme archives (`noxforge-21.0.0-global-theme.tar.xz` and `noxforge-21.0.0-global-theme-obsidian.tar.xz`).
+* **Not a Single-Click System Overhaul**: Installing a Global Theme from KDE Store installs Look-and-Feel metadata, Splash, Lock Screen, OSD, and SystemDialog QML, but **cannot install native C++ shared libraries** (`libnoxforge6.so`) or configure system display managers (PLM / SDDM).
+* **Application Controls**: Store and Portable editions configure Qt application controls to use KDE's standard **Breeze** style.
 
-* **Independent Modular Packages**: Desktop components (Color Schemes, Aurorae Decorations, Icons, Cursors, Plasma Styles, Wallpapers, GTK, syntax, editor, and terminal assets) are distributed as distinct archives. The Global Theme listing is the coordinator package; the exact V20.0.0 component archives are linked from the [GitHub release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v20.0.0).
-* **Dual Palette Offerings**: Both **NoxForge** (Graphite) and **NoxForge Obsidian** (True OLED Black) are available as dedicated Global Theme and Plasma Style listings.
-* **Not a Single-Click System Overhaul**: Installing the "Global Theme" from the KDE Store installs the Look-and-Feel definition (including splash and lock screens) and attempts to download dependent components, but **cannot install native C++ shared libraries** (`libnoxforge6.so`) or configure system login managers (PLM / SDDM).
-* **Application Controls**: The KDE Store edition configures Qt application styling to use the standard **Breeze** widget engine.
+If you want the event-driven native Qt 6 style plugin (`libnoxforge6.so`), `noxforge-ctl`, Control Center v6, and `noxforge-doctor` Schema 14, use the [Fedora COPR Complete Edition](Installation-Fedora) or [Arch Linux Guide](Installation-Arch).
 
-If you require the unified dynamic Qt 6 application style plugin and system doctor, use the [Fedora Complete Edition](Installation-Fedora) or [Arch Linux Guide](Installation-Arch).
-
-Verify any downloaded archive against the release `SHA256SUMS` file.
+Always verify downloaded archives against the release `SHA256SUMS` file.
 
 ---
 
 ## 2. Installing Components via System Settings
 
-You can search and install each NoxForge element through its respective section in **System Settings**:
+Search and install each component in its matching section of **System Settings**:
 
-| Component Area | System Settings Path | Search Keyword | What it Installs |
+| Component Area | System Settings Path | Search Keyword | What It Installs |
 | :--- | :--- | :--- | :--- |
-| **Global Theme** | *Colors & Themes* → *Global Theme* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | Layout definitions, splash screen, native lock screen QML |
-| **Plasma Style** | *Colors & Themes* → *Plasma Style* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | Panel backgrounds, widgets, launcher styling, popups |
-| **Color Scheme** | *Colors & Themes* → *Colors* → *Get New...* | `NoxForge Dark` or `NoxForge Obsidian` | System color palettes (`NoxForgeDark.colors`, `NoxForgeObsidian.colors`) |
-| **Window Decoration** | *Colors & Themes* → *Window Decorations* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | Aurorae window titlebar, buttons, 6px border geometry |
-| **Task Switcher** | *Window Management* → *Task Switcher* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | TabBox window switcher layouts |
-| **Icons** | *Colors & Themes* → *Icons* → *Get New...* | `NoxForge` | Scalable vector icons and 16/22px optical variants |
-| **Cursors** | *Colors & Themes* → *Cursors* → *Get New...* | `NoxForge-Cursors` | 24, 32, 48px Xcursor animated pointer suite |
-| **Wallpapers** | Right-click Desktop → *Configure Wallpaper* → *Add Image* | `NoxForge` | 16:9 Forge, Quiet, Obsidian, and 21:9 Ultrawides |
+| **Global Theme** | *Colors & Themes* → *Global Theme* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | Coordinator metadata, Splash, Lock Screen, OSD & SystemDialog QML |
+| **Plasma Style** | *Colors & Themes* → *Plasma Style* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | Panels, 43 widget families, overhauled SVG sheets, popups |
+| **Color Scheme** | *Colors & Themes* → *Colors* → *Get New...* | `NoxForge Dark` or `NoxForge Obsidian` | `NoxForgeDark.colors` & `NoxForgeObsidian.colors` |
+| **Window Decoration** | *Colors & Themes* → *Window Decorations* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | Aurorae v2 titlebar, ambient shadows, flush maximized frames |
+| **Task Switcher** | *Window Management* → *Task Switcher* → *Get New...* | `NoxForge` or `NoxForge Obsidian` | Graphite & Obsidian KWin TabBox layouts |
+| **Icons** | *Colors & Themes* → *Icons* → *Get New...* | `NoxForge` | Duotone Surface icons (`482` scalable + `1,052` optical `16–64px`) |
+| **Cursors** | *Colors & Themes* → *Cursors* → *Get New...* | `NoxForge-Cursors` | `96` 5-size 4× AA Xcursors + `96` scalable Wayland cursors |
+| **System Sounds** | *Colors & Themes* → *System Sounds* | `NoxForge` | Tactile Forge Audio v2 (`32` events) |
+| **Wallpapers** | Right-click Desktop → *Configure Wallpaper* | `NoxForge` | `46` true PNG24 wallpapers (`16:9`, `16:10`, `21:9`, `32:9`, `images_dark/`) |
 
 ---
 
 ## 3. Recommended Activation Order
 
-When assembling the theme from individual Store packages:
-
 1. Install and apply the **Color Scheme** (`NoxForge Dark` or `NoxForge Obsidian`).
 2. Install and apply the matching **Plasma Style** (`NoxForge` or `NoxForge Obsidian`).
 3. Install and apply the matching **Window Decoration** (`NoxForge` or `NoxForge Obsidian`).
 4. Install and apply the matching **Task Switcher** (`NoxForge` or `NoxForge Obsidian`).
-5. Install and apply the **Icons** (`NoxForge`) and **Cursors** (`NoxForge-Cursors`).
-6. Ensure **Application Style** remains set to **Breeze**.
-7. Set your chosen desktop wallpaper and lock screen.
+5. Install and apply **Icons** (`NoxForge`), **Cursors** (`NoxForge-Cursors`), and optionally **System Sounds** (`NoxForge`).
+6. Keep **Application Style** set to **Breeze**.
+7. Set your preferred NoxForge wallpaper and lock screen.
 
 ---
 
 ## 4. Troubleshooting Store Packages
 
-* **Missing Sub-Components**: If installing the Global Theme alone leaves icons or decorations looking default, open the individual component pages in System Settings and install the missing piece manually using the table above.
-* **Stale Previews**: After installing a new package, close and re-open System Settings so KNewStuff updates its cached metadata list.
-* **Tuning Opacity**: If you want transparency on Store-installed Plasma Styles, you can download `tools/noxforge-opacity` or `tools/noxforge-ctl` from the repository and run `python3 noxforge-ctl opacity --preset frost`; it will safely modify your user-installed Plasma Style.
+* **Missing Sub-Components**: If installing only the Global Theme leaves icons or decorations on Breeze, install each individual component archive from the [v21.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.0) using its matching System Settings page.
+* **Stale Previews**: Close and reopen System Settings (or run `kbuildsycoca6 --noincremental`) so KNewStuff refreshes cached metadata.
+* **Tuning Opacity**: Download `tools/noxforge-opacity` or `tools/noxforge-ctl` from the repository and run `python3 noxforge-ctl opacity --preset frost` to adjust transparency cleanly in `~/.local/share/`.

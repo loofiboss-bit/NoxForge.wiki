@@ -1,54 +1,58 @@
-# Visual Gallery & Asset Provenance
+# Visual Gallery & Asset Provenance (NoxForge 21.0.0)
 
-This gallery showcases high-resolution captures of NoxForge across core desktop workflows, alongside cryptographic and provenance records.
+This gallery showcases refreshed **v21.0.0** captures of NoxForge across core desktop workflows, alongside capture provenance records.
 
 ---
 
 ## 1. Desktop Shell & Workspace
 
 ![NoxForge Hero Desktop Showcase](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/01_hero_desktop_showcase.png)
-*Captured at 2560×1440 (1.0 scale). Features active developer workflow with floating Dolphin, Konsole running fastfetch telemetry, signature Forge Notch, and Electric Lime panel indicators.*
+*Captured at 2560×1440 (1.0 scale). Showcases Graphite (`#0D1419`), Aurorae v2 window craft, Duotone Surface icons, Fastfetch Kinetic Studio v2 telemetry, and the signature Forge Notch.*
 
 ---
 
 ## 2. Dual Palettes: Graphite & Obsidian OLED
 
 ![Dual Palettes: Graphite and Obsidian](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/02_dual_palettes_obsidian.png)
-*Side-by-side comparison illustrating NoxForge Dark (Graphite `#0D1419`) alongside NoxForge Obsidian (`#000000` true OLED black), highlighting consistent 10:1 text contrast and restrained Electric Lime state accents.*
+*Side-by-side comparison of NoxForge Dark (Graphite `#0D1419`) and NoxForge Obsidian (`#000000` true OLED black) across native Qt 6, Plasma 6.8, and Ecosystem v4 surfaces.*
 
 ---
 
-## 3. Unified Control Suite & Opacity Configurator
+## 3. Control Center v6 & Opacity Configurator
 
 ![NoxForge Opacity Configurator GUI](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/noxforge-opacity-gui.png)
-*The Qt 6 graphical interface for NoxForge configuration. NoxForge 20.0.0 expands this into Control Center v5 Studio (`noxforge-ctl gui` / `control_center.py`) featuring Profile & Accent Matrix selection (`lime`, `cyan`, `violet`, `amber`, and WCAG AA custom hexes), the **Kinetic Icon Studio** (live animated sprites, Battery/Wi-Fi/Volume slider, `16px`/`22px`/`scalable` optical toggle), Transparency & Depth with live 60fps desktop preview and simulated frosted glass blur, Accessibility & Motion controls, System Health & Doctor diagnostics (Schema 13), Ecosystem v3 app theming, and automated Day/Night diurnal scheduling.*
+*NoxForge 21.0.0 powers **Control Center v6 Studio** (`noxforge-ctl gui`) with async `CommandWorker(QThread)` execution, native `libnoxforge6.so` QStyle dogfooding, reactive Obsidian `#000000` surfaces, the **6-Accent Forge Matrix** (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), **Wallpaper Accent Extractor**, **Named Presets**, **Duotone & Kinetic Icon Studio**, live 60fps frosted-glass preview, Accessibility & Plasma 6.8 Union/CSD controls, **Doctor Schema 14**, and **25-app Ecosystem v4** synchronization.*
 
 ---
 
-## 4. Application Windows & File Management
+## 4. Application Windows, Duotone Icons & Native Qt 6
 
-### Dolphin & Vector Icon Theme
+### Dolphin & Duotone Surface Iconography
 ![Dolphin and Icon Suite](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
-*Dolphin file manager demonstrating the `NoxForge` icon theme across places, folders, and actions. Note the crisp 16px and 22px optical variants in the location bar and navigation sidebar.*
+*Dolphin displaying the v21.0.0 `NoxForge` icon theme (`482` scalable + `1,052` optical icons): crisp monoline `16px`/`22px` toolbar/sidebar glyphs paired with layered Duotone Surface `32px`/`48px`/`64px` folders, mimetypes, and app icons.*
 
-### System Settings & Native Qt 6 Controls
+### Original Iconography Showcase
+![Original Duotone Iconography](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/06_original_iconography.png)
+*Expanded v21.0.0 Duotone Surface icon grid highlighting 56 curated applications, 30 mimetypes, 28 places (with 6 accent-matched folder palettes), and 16-frame animated spinners.*
+
+### System Settings & Event-Driven Native Qt 6 Controls
 ![System Settings and Qt Controls](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/system-settings.png)
-*KDE System Settings rendered via the runtime-adaptive `libnoxforge6.so` Qt 6 style. Demonstrates 4px corner radii, sunken text input wells, dynamic QMenu sizing, and Forge Accent focus rings.*
+*KDE System Settings rendered through event-driven `libnoxforge6.so` (`QFileSystemWatcher` accent cache, expanded `CC_Dial`/`CC_SpinBox`/`CC_Slider` ticks/dock/toolbar primitives, 4px radii, and dynamic `QMenu` spacing).*
 
 ---
 
-## 5. Shell Interactions & Overlays
+## 5. Shell Interactions, Aurorae v2 & Overlays
 
 ### Application Launcher (Kickoff)
 | Blur Compositing Active | Compositor Blur Disabled |
 | :---: | :---: |
 | ![Launcher with Blur](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/launcher.png) | ![Launcher without Blur](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/launcher-no-blur.png) |
 
-*The application launcher maintains strict contrast and optical legibility regardless of whether Wayland compositor blur is enabled or disabled.*
+*Maintains full WCAG AAA/AA legibility whether KWin compositor blur is active or disabled.*
 
-### Aurorae Window Decorations & Dual KWin TabBox Switchers
-![Aurorae Titlebars and KWin TabBox](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/aurorae-tabbox.png)
-*Demonstrating the 26px compact titlebar, solid 6px border geometry, 12×2px active lime rail, crisp 1px perimeter outlines, soft ambient window shadows, and the centered active pill on KWin TabBox (available in both Graphite and Obsidian parity switchers).*
+### Aurorae v2 Window Craft & Dual KWin TabBox Switchers
+![Aurorae v2 Window Craft and KWin TabBox](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/aurorae-tabbox.png)
+*Demonstrating Aurorae v2 stepped filter-free ambient window shadows (`Shadow=true`), flush maximized frames (`TitleEdgeTopMaximized=0`), live accent-synced top rails, crisp 1px borders, and dual Graphite/Obsidian KWin TabBox switchers.*
 
 ---
 
@@ -58,19 +62,21 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 | :---: | :---: |
 | ![SDDM Theme Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
-*Real QML surface captures featuring the centered login card, user monogram avatar, clean 64px display clock, and v17 native Wayland single-source lock screens (`qml/shared/lockscreen/LockScreen.qml`) with password reveal toggle, guarded LoofiFaceID integration, and reduced-motion edge-flash fallbacks.*
+*Single-source QML surfaces (`qml/shared/`, Schema 2 — 18 generated targets including LockScreen, SDDM, OSD, SystemDialog, Splash, Logout, and TabBox) with password visibility toggle, guarded LoofiFaceID hooks, and reduced-motion static edge-flash fallback.*
 
 ---
 
-## 7. Official Wallpapers
+## 7. Official True PNG24 Wallpapers (46 Artifacts)
 
-| Variant | Resolution / Ratio | Preview |
+Every v21.0.0 wallpaper ships in **true 24-bit `PNG24`** (zero `PNG8` banding) across **16:9**, **16:10** (`2560×1600`, `3840×2400`), **21:9**, and **32:9** (`5120×1440`), with Plasma 6 dynamic **`images_dark/`** day/night pairing:
+
+| Variant | Ratios & Features | Preview |
 | :--- | :---: | :---: |
-| **NoxForge Forge** | 16:9 (up to 4K) | ![NoxForge Forge](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-forge.png) |
-| **NoxForge Quiet** | 16:9 (up to 4K) | ![NoxForge Quiet](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-quiet.png) |
-| **NoxForge Ultrawide** | 21:9 (3440×1440) | ![NoxForge Ultrawide](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-ultrawide.png) |
-| **NoxForge Obsidian** | 16:9 (up to 4K) | ![NoxForge Obsidian](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-obsidian.png) |
-| **NoxForge Obsidian Ultrawide** | 21:9 (3440×1440) | ![NoxForge Obsidian Ultrawide](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-obsidian-ultrawide.png) |
+| **NoxForge Forge** | 16:9 & 16:10 + `images_dark/` | ![NoxForge Forge](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-forge.png) |
+| **NoxForge Quiet** | 16:9 & 16:10 + `images_dark/` (PLM recommended) | ![NoxForge Quiet](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-quiet.png) |
+| **NoxForge Ultrawide** | 21:9 & 32:9 (`5120×1440`) + `images_dark/` | ![NoxForge Ultrawide](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-ultrawide.png) |
+| **NoxForge Obsidian** | 16:9 & 16:10 True Black | ![NoxForge Obsidian](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-obsidian.png) |
+| **NoxForge Obsidian Ultrawide** | 21:9 & 32:9 (`5120×1440`) True Black | ![NoxForge Obsidian Ultrawide](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/wallpaper-obsidian-ultrawide.png) |
 
 ---
 
@@ -86,8 +92,6 @@ This gallery showcases high-resolution captures of NoxForge across core desktop 
 
 ## 9. Capture Provenance & Privacy Policy
 
-All media assets in NoxForge adhere to strict provenance policies documented in `media/manifest.json`:
-
-* **Isolated Environment**: Live desktop screenshots are captured inside headless Wayland containers running under a synthetic disposable test user (`uid 2000`). No personal files, host home directories, or private data are ever mounted or recorded.
-* **No Artificial Filters**: Screenshots represent authentic renders straight from the KWin Wayland compositor.
-* **Vector Authenticity**: All icons, marks, and wallpapers are rendered directly from open vector geometry committed to the source repository.
+All media assets adhere to strict provenance policies documented in `media/manifest.json`:
+* **Isolated Environment**: Captures are generated inside headless Wayland containers under a synthetic disposable test user (`uid 2000`) with zero host home files mounted.
+* **Vector Authenticity**: Every icon, cursor, Aurorae frame, and wallpaper is built deterministically from open vector geometry committed in the repository.
