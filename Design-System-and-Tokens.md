@@ -55,7 +55,7 @@ Dynamic adaptation:
 
 ---
 
-## 4. Schema 17 Visual & Asset Contracts (v21.0.1)
+## 4. Schema 17 Visual & Asset Contracts (v21.0.2)
 
 Token Schema 17 codifies four new architectural sections directly inside `design/tokens.json`:
 * **`duotoneIconography`**: Optical sizes `[16, 22, 32, 48, 64]`, surface fill opacity `0.88`, inner bevel opacity `0.18`, `curatedAppsCount: 4` (`preserveThirdPartyAppIcons: true`, preserving original upstream icons for third-party & external KDE apps across 430 scalable + 896 optical icons).

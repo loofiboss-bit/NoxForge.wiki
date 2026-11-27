@@ -1,4 +1,4 @@
-# Portable User-Local Installation (NoxForge 21.0.1)
+# Portable User-Local Installation (NoxForge 21.0.2)
 
 The **Portable Edition** installs NoxForge completely inside your user directory (`$HOME/.local/share/`) with zero root permissions, `sudo`, or system package changes.
 
@@ -20,15 +20,15 @@ To guarantee 100% reversibility without root:
 ## 2. Installation Steps
 
 ### Step 1: Download, Verify & Extract
-Download `noxforge-21.0.1-portable.tar.xz` and `SHA256SUMS` from the [v21.0.1 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.1):
+Download `noxforge-21.0.2-portable.tar.xz` and `SHA256SUMS` from the [v21.0.2 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.2):
 
 ```bash
 # Verify SHA-256 digest
 sha256sum -c --ignore-missing SHA256SUMS
 
 # Extract the portable bundle
-tar -xJf noxforge-21.0.1-portable.tar.xz
-cd noxforge-21.0.1-portable
+tar -xJf noxforge-21.0.2-portable.tar.xz
+cd noxforge-21.0.2-portable
 ```
 
 ### Step 2: Perform a Dry-Run

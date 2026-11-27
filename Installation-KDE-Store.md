@@ -1,13 +1,13 @@
-# Installing NoxForge 21.0.1 via KDE Store (Modular Components)
+# Installing NoxForge 21.0.2 via KDE Store (Modular Components)
 
-NoxForge 21.0.1 is published on the [NoxForge KDE Store product page](https://store.kde.org/p/2367662/) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
+NoxForge 21.0.2 is published on the [NoxForge KDE Store product page](https://store.kde.org/p/2367662/) for users who prefer modular, component-by-component installation directly from KDE Plasma's built-in "Get New..." dialogs.
 
 ---
 
 ## 1. The KDE Store Architecture & Boundaries
 
-* **Independent Modular Packages**: Desktop components (Color Schemes, Aurorae v2 Decorations, Duotone Icons, Wayland Scalable Cursors, Plasma Styles, PNG24 Wallpapers, Tactile Forge Audio v2, GTK 3/4, syntax, editor, and terminal assets) are distributed as distinct archives. The Global Theme listing is the coordinator package; all 12 exact v21.0.1 modular archives are published in the [v21.0.1 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.1).
-* **Dual Palette Offerings**: Both **NoxForge** (Graphite `#0D1419`) and **NoxForge Obsidian** (True OLED Black `#000000`) ship as dedicated Global Theme archives (`noxforge-21.0.1-global-theme.tar.xz` and `noxforge-21.0.1-global-theme-obsidian.tar.xz`).
+* **Independent Modular Packages**: Desktop components (Color Schemes, Aurorae v2 Decorations, Duotone Icons, Wayland Scalable Cursors, Plasma Styles, PNG24 Wallpapers, Tactile Forge Audio v2, GTK 3/4, syntax, editor, and terminal assets) are distributed as distinct archives. The Global Theme listing is the coordinator package; all 12 exact v21.0.2 modular archives are published in the [v21.0.2 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.2).
+* **Dual Palette Offerings**: Both **NoxForge** (Graphite `#0D1419`) and **NoxForge Obsidian** (True OLED Black `#000000`) ship as dedicated Global Theme archives (`noxforge-21.0.2-global-theme.tar.xz` and `noxforge-21.0.2-global-theme-obsidian.tar.xz`).
 * **Not a Single-Click System Overhaul**: Installing a Global Theme from KDE Store installs Look-and-Feel metadata, Splash, Lock Screen, OSD, and SystemDialog QML, but **cannot install native C++ shared libraries** (`libnoxforge6.so`) or configure system display managers (PLM / SDDM).
 * **Application Controls**: Store and Portable editions configure Qt application controls to use KDE's standard **Breeze** style.
 
@@ -49,6 +49,6 @@ Search and install each component in its matching section of **System Settings**
 
 ## 4. Troubleshooting Store Packages
 
-* **Missing Sub-Components**: If installing only the Global Theme leaves icons or decorations on Breeze, install each individual component archive from the [v21.0.1 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.1) using its matching System Settings page.
+* **Missing Sub-Components**: If installing only the Global Theme leaves icons or decorations on Breeze, install each individual component archive from the [v21.0.2 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.2) using its matching System Settings page.
 * **Stale Previews**: Close and reopen System Settings (or run `kbuildsycoca6 --noincremental`) so KNewStuff refreshes cached metadata.
 * **Tuning Opacity**: Download `tools/noxforge-opacity` or `tools/noxforge-ctl` from the repository and run `python3 noxforge-ctl opacity --preset frost` to adjust transparency cleanly in `~/.local/share/`.

@@ -6,10 +6,10 @@
 
 ## 1. Overview & Capabilities
 
-In **v21.0.1**, NoxForge pairs the **Live Control Core** (`noxforge-ctl`) with an asynchronous, native-styled Qt 6 graphical studio (**NoxForge Control Center v6** / `noxforge-ctl gui`):
+In **v21.0.2**, NoxForge pairs the **Live Control Core** (`noxforge-ctl`) with an asynchronous, native-styled Qt 6 graphical studio (**NoxForge Control Center v6** / `noxforge-ctl gui`):
 
 ```text
-NoxForge Orchestration Architecture (v21.0.1)
+NoxForge Orchestration Architecture (v21.0.2)
 ├── noxforge-ctl (Unified CLI & Live Control Core)
 │   ├── switch     ── Rapid Profile Switching (Graphite ↔ Obsidian) + Live Hot-Reload
 │   ├── apply      ── Full Initial Setup (Global Theme, Styles, Icons, Aurorae, Wallpaper)
@@ -220,7 +220,7 @@ noxforge-ctl gui
 
 **NoxForge Control Center v6** is a native Qt 6 / PySide6 desktop studio engineered for Wayland. Launch it from **Application Launcher > Settings > NoxForge Control Center**, or via `noxforge-ctl gui`.
 
-In v21.0.1, Control Center v6 executes all mutations asynchronously via `CommandWorker(QThread)` (zero UI stalls), dogfoods `libnoxforge6.so` when available, and mirrors the active Graphite or Obsidian (`#000000`) canvas automatically.
+In v21.0.2, Control Center v6 executes all mutations asynchronously via `CommandWorker(QThread)` (zero UI stalls), dogfoods `libnoxforge6.so` when available, and mirrors the active Graphite or Obsidian (`#000000`) canvas automatically.
 
 ### Tab 1: Profile & Accent Hub
 * **Interactive Profile Selector**: Switch between **Graphite** (`#0D1419`) and **Obsidian OLED** (`#000000`) with instant hot-reload.

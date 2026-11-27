@@ -1,6 +1,6 @@
-# Quick Start Guide for NoxForge 21.0.1
+# Quick Start Guide for NoxForge 21.0.2
 
-Get up and running with **NoxForge 21.0.1** in minutes. Pick the installation path matching your platform.
+Get up and running with **NoxForge 21.0.2** in minutes. Pick the installation path matching your platform.
 
 ---
 
@@ -39,7 +39,7 @@ Login surface: plasmalogin (active, available)
 git clone https://github.com/loofiboss-bit/NoxForge.git
 cd NoxForge/packaging/arch
 makepkg --cleanbuild -s
-sudo pacman -U noxforge-21.0.1-*.pkg.tar.zst
+sudo pacman -U noxforge-21.0.2-*.pkg.tar.zst
 
 noxforge-ctl status && noxforge-ctl doctor
 ```
@@ -51,8 +51,8 @@ noxforge-ctl status && noxforge-ctl doctor
 Zero-root install into `~/.local/share/` (uses Breeze for Qt controls, 100% manifest-reversible):
 
 ```bash
-tar -xJf noxforge-21.0.1-portable.tar.xz
-cd noxforge-21.0.1-portable
+tar -xJf noxforge-21.0.2-portable.tar.xz
+cd noxforge-21.0.2-portable
 ./scripts/install.sh --user --dry-run
 ./scripts/install.sh --user
 
@@ -63,7 +63,7 @@ cd noxforge-21.0.1-portable
 
 ## 4. Activating NoxForge (Live Hot-Reload)
 
-Installation never mutates your desktop automatically. Activate and synchronize your entire desktop with **v21.0.1's Live Control Core**:
+Installation never mutates your desktop automatically. Activate and synchronize your entire desktop with **v21.0.2's Live Control Core**:
 
 ### Option A: One-Command Orchestration (Recommended)
 ```bash

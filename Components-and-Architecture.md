@@ -1,4 +1,4 @@
-# Component Catalog & Architecture (NoxForge 21.0.1)
+# Component Catalog & Architecture (NoxForge 21.0.2)
 
 NoxForge is structured as a modular suite of KDE Plasma 6.8+, Qt 6, and Ecosystem v4 components adhering strictly to XDG and KDE directory standards so they operate seamlessly either as a complete system edition or as modular user-local assets.
 

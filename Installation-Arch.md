@@ -1,8 +1,8 @@
-# Installing NoxForge 21.0.1 on Arch Linux
+# Installing NoxForge 21.0.2 on Arch Linux
 
 NoxForge targets modern **Arch Linux** installations running **KDE Plasma 6.8+**, **KWin 6.8+**, and **Qt 6.11** under **Wayland**.
 
-The repository includes an updated `PKGBUILD` and `.SRCINFO` in `packaging/arch/` (pinned to the exact v21.0.1 `SHA256SUMS` source archive digest) to build a clean native Arch package using `makepkg`.
+The repository includes an updated `PKGBUILD` and `.SRCINFO` in `packaging/arch/` (pinned to the exact v21.0.2 `SHA256SUMS` source archive digest) to build a clean native Arch package using `makepkg`.
 
 ---
 
@@ -35,9 +35,9 @@ For reproducible packaging, download the release source archive and verify it ag
 # Set temporary source destination
 export SRCDEST="$(mktemp -d)"
 
-# Download the exact v21.0.1 source archive and SHA256SUMS from GitHub Releases
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v21.0.1/noxforge-21.0.1-source.tar.xz -P "$SRCDEST/"
-wget https://github.com/loofiboss-bit/NoxForge/releases/download/v21.0.1/SHA256SUMS -P "$SRCDEST/"
+# Download the exact v21.0.2 source archive and SHA256SUMS from GitHub Releases
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v21.0.2/noxforge-21.0.2-source.tar.xz -P "$SRCDEST/"
+wget https://github.com/loofiboss-bit/NoxForge/releases/download/v21.0.2/SHA256SUMS -P "$SRCDEST/"
 
 # Verify SHA-256 checksum
 (cd "$SRCDEST" && sha256sum -c --ignore-missing SHA256SUMS)
@@ -53,7 +53,7 @@ makepkg --verifysource --cleanbuild
 Install the generated `.pkg.tar.zst` archive using `pacman`:
 
 ```bash
-sudo pacman -U noxforge-21.0.1-*.pkg.tar.zst
+sudo pacman -U noxforge-21.0.2-*.pkg.tar.zst
 ```
 
 `pacman` tracks all installed files cleanly: the event-driven Qt 6 style plugin at `/usr/lib/qt6/plugins/styles/libnoxforge6.so`, CLI tools at `/usr/bin/` (`noxforge-ctl`, `noxforge-doctor`, `noxforge-opacity`), Control Center v6 at `/usr/share/noxforge/control_center.py`, and shared desktop/Ecosystem v4 assets under `/usr/share/`.
