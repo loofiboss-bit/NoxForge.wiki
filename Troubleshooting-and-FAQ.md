@@ -1,6 +1,6 @@
-# Troubleshooting & Frequently Asked Questions (NoxForge 21.0.0)
+# Troubleshooting & Frequently Asked Questions (NoxForge 21.0.1)
 
-Common questions, runtime behaviors, and quick resolutions when using **NoxForge 21.0.0**.
+Common questions, runtime behaviors, and quick resolutions when using **NoxForge 21.0.1**.
 
 ---
 
@@ -17,7 +17,7 @@ noxforge-ctl switch graphite   # or obsidian
 ---
 
 ### 2. How do I switch palettes, change among the 6 accents, or extract an accent from my wallpaper?
-**Answer**: NoxForge 21.0.0's **Live Control Core** updates Plasma, `libnoxforge6.so`, Aurorae v2 rails, GTK 3/4, Kitty/Foot/Ghostty, tmux, and Neovim live:
+**Answer**: NoxForge 21.0.1's **Live Control Core** updates Plasma, `libnoxforge6.so`, Aurorae v2 rails, GTK 3/4, Kitty/Foot/Ghostty, tmux, and Neovim live:
 ```bash
 # Switch palette (Graphite ↔ Obsidian OLED):
 noxforge-ctl switch obsidian
@@ -45,9 +45,10 @@ noxforge-ctl gui
 ### 3. My transparency changes via `noxforge-ctl opacity` aren't visible or look unblurred
 **Answer**:
 1. **Check KWin Blur**: Run `noxforge-doctor --json` and inspect `kwinBlurStatus`, or open **System Settings → Window Management → Desktop Effects** and ensure **Blur** is enabled.
-2. **Purge Stale SVG Cache**:
+2. **Purge Stale SVG & Icon Caches** (`noxforge-ctl sync` and `noxforge-ctl opacity` do this automatically in `v21.0.1`, including after RPM upgrades):
    ```bash
-   rm -f ~/.cache/plasma_theme_*.kcache ~/.cache/plasma-svgelements-*
+   rm -f ~/.cache/plasma_theme_*.kcache ~/.cache/plasma-svgelements-* ~/.cache/ksvg-elements ~/.cache/icon-cache.kcache
+   qdbus-qt6 org.kde.KWin /KWin reconfigure
    ```
 3. **Reset to Factory Opacity**:
    ```bash
@@ -115,7 +116,7 @@ Then reopen **System Settings** (or log out/in if Plasma has not yet re-indexed 
 ---
 
 ### 10. What should I do if `noxforge-doctor` reports `duplicate-conflict` after upgrading from v20 to v21?
-**Answer**: An older user-local copy in `~/.local/share/` is shadowing the newly installed v21.0.0 system package in `/usr/share/`. Clear the user-local shadow cleanly:
+**Answer**: An older user-local copy in `~/.local/share/` is shadowing the newly installed v21.0.1 system package in `/usr/share/`. Clear the user-local shadow cleanly:
 ```bash
 ./scripts/uninstall.sh --user
 noxforge-ctl sync

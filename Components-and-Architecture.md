@@ -1,4 +1,4 @@
-# Component Catalog & Architecture (NoxForge 21.0.0)
+# Component Catalog & Architecture (NoxForge 21.0.1)
 
 NoxForge is structured as a modular suite of KDE Plasma 6.8+, Qt 6, and Ecosystem v4 components adhering strictly to XDG and KDE directory standards so they operate seamlessly either as a complete system edition or as modular user-local assets.
 
@@ -15,7 +15,7 @@ NoxForge is structured as a modular suite of KDE Plasma 6.8+, Qt 6, and Ecosyste
 | **Color Schemes & Konsole** | `/usr/share/color-schemes/NoxForge{Dark,Obsidian}.colors`, `/usr/share/konsole/` | `~/.local/share/color-schemes/`, `~/.local/share/konsole/` |
 | **Aurorae v2 Decorations** | `/usr/share/aurorae/themes/io.github.loofiboss.noxforge{,.obsidian}.desktop/` | `~/.local/share/aurorae/themes/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
 | **KWin TabBox (Graphite & Obsidian)** | `/usr/share/kwin/tabbox/io.github.loofiboss.noxforge{,.obsidian}.desktop/` | `~/.local/share/kwin/tabbox/io.github.loofiboss.noxforge{,.obsidian}.desktop/` |
-| **Duotone Icon Theme (482 + 1,052)** | `/usr/share/icons/NoxForge/` | `~/.local/share/icons/NoxForge/` |
+| **Duotone Icon Theme (430 + 896)** | `/usr/share/icons/NoxForge/` | `~/.local/share/icons/NoxForge/` |
 | **Wayland Scalable Cursors (368 artifacts)** | `/usr/share/icons/NoxForge-Cursors/` | `~/.local/share/icons/NoxForge-Cursors/` |
 | **Tactile Forge Audio v2 (32 events)** | `/usr/share/sounds/NoxForge/` | `~/.local/share/sounds/NoxForge/` |
 | **True PNG24 Wallpapers (46 artifacts)** | `/usr/share/wallpapers/NoxForge{,-Quiet,-Ultrawide,-Obsidian,-Obsidian-Ultrawide}/` | `~/.local/share/wallpapers/NoxForge{,...}/` |
@@ -57,7 +57,7 @@ When a component exists in both user and system roots:
 | **Plasma 6.8 Union CSS (10 Modules)** | Yes | Yes | Yes |
 | **Aurorae v2 (Ambient Shadows, Flush Maximized, Accent Rail)** | Yes | Yes | Yes |
 | **Color Schemes, Konsole & 6-Accent Schema 17 Matrix** | Yes | Yes | Yes |
-| **Duotone Surface Icons (482 + 1,052) & Wayland Scalable Cursors** | Yes | Yes | Yes |
+| **Duotone Surface Icons (430 + 896) & Wayland Scalable Cursors** | Yes | Yes | Yes |
 | **Tactile Forge Audio v2 (32 Events)** | Optional | Yes | Yes |
 | **True PNG24 Wallpapers (16:9, 16:10, 21:9, 32:9, `images_dark/`)** | Yes | Yes | Yes |
 | **Application Style Engine** | Breeze | Breeze | Native Qt 6 (`libnoxforge6.so`, event-driven `QFileSystemWatcher`) |

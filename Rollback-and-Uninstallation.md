@@ -1,4 +1,4 @@
-# Rollback & Clean Uninstallation (NoxForge 21.0.0)
+# Rollback & Clean Uninstallation (NoxForge 21.0.1)
 
 NoxForge is engineered to be 100% reversible. Installation never mutates user or system configs destructively, and Ecosystem v4 changes are backed up automatically as `.noxforge.bak`.
 

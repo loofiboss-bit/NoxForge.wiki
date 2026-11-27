@@ -1,4 +1,4 @@
-# Ecosystem & Application Parity — Ecosystem v4 (NoxForge 21.0.0)
+# Ecosystem & Application Parity — Ecosystem v4 (NoxForge 21.0.1)
 
 NoxForge extends beyond the KDE Plasma 6.8 shell to deliver deterministic visual parity across **25 applications** — covering GTK 3/4 Libadwaita, code editors, Wayland terminals, multiplexers, shell prompts, CLI utilities, launchers, browsers, and desktop apps.
 
@@ -8,7 +8,7 @@ Every integration ships in both **Standard Graphite** (`#0D1419`) and **True Obs
 
 ## 1. Differentiated GTK 3.0 & Libadwaita GTK 4.0 Styling
 
-NoxForge v21.0.0 ships differentiated **GTK 3.0** and deep **Libadwaita GTK 4.0** themes (`NoxForge` and `NoxForgeObsidian`):
+NoxForge v21.0.1 ships differentiated **GTK 3.0** and deep **Libadwaita GTK 4.0** themes (`NoxForge` and `NoxForgeObsidian`):
 * **GTK 3.0**: Full widget CSS styling for classic GTK3 applications (borders, sunken inputs, Forge Notch focus rings, selection surfaces).
 * **Libadwaita GTK 4.0**: Deep Libadwaita semantic variables (`@window_bg_color`, `@view_bg_color`, `@headerbar_bg_color`, `@card_bg_color`, `@popover_bg_color`, `@accent_bg_color`, `@accent_fg_color`, `@accent_color`) so modern GNOME/Libadwaita apps match Plasma seamlessly on both Graphite and True Obsidian `#000000`.
 
@@ -33,7 +33,7 @@ noxforge-ctl flatpak --enable
 
 ## 2. Ecosystem v4 Complete Catalog (25 Applications)
 
-| Category | Application (`noxforge-ctl ecosystem` ID) | What NoxForge v21.0.0 Ships |
+| Category | Application (`noxforge-ctl ecosystem` ID) | What NoxForge v21.0.1 Ships |
 | :--- | :--- | :--- |
 | **Editors & IDEs** | **Neovim** (`neovim`) | Deepened Lua colorschemes (`140+` groups: Treesitter, LSP diagnostics, Telescope, Gitsigns, nvim-cmp, WhichKey, IndentBlankline) + live RPC reload |
 | | **VS Code / Cursor** (`vscode`) | Full workbench, terminal & `semanticHighlighting` color theme extension (`NoxForge Dark` & `NoxForge Obsidian`) |
@@ -67,7 +67,7 @@ noxforge-ctl flatpak --enable
 
 ## 3. Fastfetch Kinetic Studio v2
 
-NoxForge v21.0.0 introduces **Fastfetch Kinetic Studio v2** with three curated presets (`main`, `cyber`, and `minimal`) and custom ANSI Forge logos:
+NoxForge v21.0.1 introduces **Fastfetch Kinetic Studio v2** with three curated presets (`main`, `cyber`, and `minimal`) and custom ANSI Forge logos:
 
 ```bash
 # Apply a preset directly:
@@ -92,7 +92,7 @@ All five new CLI/Wayland tools are deployed cleanly with `noxforge-ctl ecosystem
 * **`wofi`**: Installs a Wayland-native GTK CSS theme (`~/.config/wofi/style.css`) with Forge Notch selection rails.
 
 ### Firefox, Zen Browser & LibreWolf (`userChrome.css` + `userContent.css`)
-In v21.0.0, browser styling extends beyond Firefox to **Zen Browser** and **LibreWolf**, adding **`userContent.css`** (styling internal pages like `about:home`, `about:newtab`, `about:preferences`, and scrollbars) alongside `userChrome.css` in both Graphite and Obsidian palettes.
+In v21.0.1, browser styling extends beyond Firefox to **Zen Browser** and **LibreWolf**, adding **`userContent.css`** (styling internal pages like `about:home`, `about:newtab`, `about:preferences`, and scrollbars) alongside `userChrome.css` in both Graphite and Obsidian palettes.
 
 1. Set `toolkit.legacyUserProfileCustomizations.stylesheets = true` in `about:config`.
 2. Deploy automatically across detected profiles:

@@ -1,6 +1,6 @@
-# NoxForge 21.0.0 Doctor Manual (Schema 14)
+# NoxForge 21.0.1 Doctor Manual (Schema 14)
 
-`noxforge-doctor` is the built-in diagnostic and health inspection CLI for NoxForge. In **v21.0.0 (Schema 14)**, it eliminates silent fallbacks and adds honest live-runtime checks for Qt 6 style loadability, KWin blur state, GTK CSS import integrity, Flatpak icon/cursor sandbox overrides, diurnal timer status, all **18** single-source QML variants, and **25** Ecosystem v4 applications.
+`noxforge-doctor` is the built-in diagnostic and health inspection CLI for NoxForge. In **v21.0.1 (Schema 14)**, it eliminates silent fallbacks and adds honest live-runtime checks for Qt 6 style loadability, KWin blur state, GTK CSS import integrity, Flatpak icon/cursor sandbox overrides, diurnal timer status, all **18** single-source QML variants, and **25** Ecosystem v4 applications.
 
 ---
 
@@ -71,27 +71,27 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized (standard)
-Package: 21.0.0-1.fc45
-Expected version: 21.0.0
-  global-theme: found (21.0.0)
+Package: 21.0.1-1.fc45
+Expected version: 21.0.1
+  global-theme: found (21.0.1)
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.desktop/metadata.json
-  global-theme-obsidian: found (21.0.0)
+  global-theme-obsidian: found (21.0.1)
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.obsidian.desktop/metadata.json
   lockscreen: found
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.desktop/contents/lockscreen/LockScreen.qml
   lockscreen-obsidian: found
     effective: /usr/share/plasma/look-and-feel/io.github.loofiboss.noxforge.obsidian.desktop/contents/lockscreen/LockScreen.qml
-  plasma-style: found (21.0.0)
+  plasma-style: found (21.0.1)
     effective: /usr/share/plasma/desktoptheme/io.github.loofiboss.noxforge.desktop/metadata.json
-  plasma-style-obsidian: found (21.0.0)
+  plasma-style-obsidian: found (21.0.1)
     effective: /usr/share/plasma/desktoptheme/io.github.loofiboss.noxforge.obsidian.desktop/metadata.json
   color-scheme: found
     effective: /usr/share/color-schemes/NoxForgeDark.colors
   color-scheme-obsidian: found
     effective: /usr/share/color-schemes/NoxForgeObsidian.colors
-  aurorae: found (21.0.0)
+  aurorae: found (21.0.1)
     effective: /usr/share/aurorae/themes/io.github.loofiboss.noxforge.desktop/metadata.json
-  aurorae-obsidian: found (21.0.0)
+  aurorae-obsidian: found (21.0.1)
     effective: /usr/share/aurorae/themes/io.github.loofiboss.noxforge.obsidian.desktop/metadata.json
   icons: found
     effective: /usr/share/icons/NoxForge/index.theme
@@ -99,19 +99,19 @@ Expected version: 21.0.0
     effective: /usr/share/icons/NoxForge-Cursors/index.theme
   sounds: found
     effective: /usr/share/sounds/NoxForge/index.theme
-  wallpaper: found (21.0.0)
+  wallpaper: found (21.0.1)
     effective: /usr/share/wallpapers/NoxForge/metadata.json
-  kwin-switcher: found (21.0.0)
+  kwin-switcher: found (21.0.1)
     effective: /usr/share/kwin/tabbox/io.github.loofiboss.noxforge.desktop/metadata.json
-  kwin-switcher-obsidian: found (21.0.0)
+  kwin-switcher-obsidian: found (21.0.1)
     effective: /usr/share/kwin/tabbox/io.github.loofiboss.noxforge.obsidian.desktop/metadata.json
   qt-style: found
     discovered: /usr/lib64/qt6/plugins/styles/libnoxforge6.so
-  sddm: found (21.0.0)
-  sddm-obsidian: found (21.0.0)
-  control-suite: found (21.0.0)
+  sddm: found (21.0.1)
+  sddm-obsidian: found (21.0.1)
+  control-suite: found (21.0.1)
     effective: /usr/bin/noxforge-ctl
-  opacity-configurator: found (21.0.0)
+  opacity-configurator: found (21.0.1)
     effective: /usr/bin/noxforge-opacity
 Diagnostics (Schema 14):
   qmlVariantDrift: ok (18 targets verified)
@@ -148,7 +148,7 @@ Next action: Installed edition is valid. Select NoxForge explicitly in System Se
 | Issue Code | Severity | Root Cause | Recommended Action |
 | :--- | :---: | :--- | :--- |
 | **`missing-required`** | **Error** | A mandatory component for the detected edition is missing from disk. | Reinstall via `dnf` / `pacman` or rerun `./scripts/install.sh --user`. |
-| **`mixed-versions`** | **Error** | Installed component versions disagree with each other or the installed VERSION marker. | Upgrade all components to `21.0.0` (clear stale user overrides with `./scripts/uninstall.sh --user`). |
+| **`mixed-versions`** | **Error** | Installed component versions disagree with each other or the installed VERSION marker. | Upgrade all components to `21.0.1` (clear stale user overrides with `./scripts/uninstall.sh --user`). |
 | **`version-incoherence`** | **Warning** | Divergent copies detected across component roots. | Remove shadowed user copies or align installation directories. |
 | **`qml-variant-drift`** | **Warning** | One of the 18 generated QML variants differs from `qml/shared/`. | Regenerate (`python3 scripts/compile_qml_variants.py`) or reinstall package. |
 | **`custom-accent-low-contrast`** | **Warning** | Active custom accent fails WCAG AA (4.5:1) contrast on Graphite or Obsidian. | Choose a higher-contrast hex via `noxforge-ctl accent custom '#HEX'`. |

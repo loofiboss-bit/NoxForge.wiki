@@ -55,11 +55,11 @@ Dynamic adaptation:
 
 ---
 
-## 4. Schema 17 Visual & Asset Contracts (v21.0.0)
+## 4. Schema 17 Visual & Asset Contracts (v21.0.1)
 
 Token Schema 17 codifies four new architectural sections directly inside `design/tokens.json`:
-* **`duotoneIconography`**: Optical sizes `[16, 22, 32, 48, 64]`, surface fill opacity `0.88`, inner bevel opacity `0.18`, `52+` curated app glyphs (expanded across 482 scalable + 1,052 optical icons).
-* **`auroraeV2`**: `shadowEnabled: true`, stepped filter-free ambient shadow padding (`top: 8`, `bottom: 16`, `left: 12`, `right: 12`), `maximizedFlat: true`, `dynamicAccentRail: true`.
+* **`duotoneIconography`**: Optical sizes `[16, 22, 32, 48, 64]`, surface fill opacity `0.88`, inner bevel opacity `0.18`, `curatedAppsCount: 4` (`preserveThirdPartyAppIcons: true`, preserving original upstream icons for third-party & external KDE apps across 430 scalable + 896 optical icons).
+* **`auroraeV2`**: `shadowEnabled: true`, stepped filter-free ambient shadow padding (`top: 8`, `bottom: 16`, `left: 12`, `right: 12`), solid active & inactive flush maximized frames (`maximizedFlat: true`), KF6Svg-safe custom styles, `dynamicAccentRail: true`.
 * **`wallpaperV2`**: `colorDepth: "PNG24"` (zero `PNG8` gradient banding), `dynamicDayNight: true` (`images_dark/`), `accentAdaptive: true`, 7 resolutions (`1920x1080`, `2560x1440`, `2560x1600`, `3440x1440`, `3840x2160`, `3840x2400`, `5120x1440`).
 * **`ecosystemV4`**: Expands first-class token-generated themes with `bat`, `delta`, `fzf`, `eza`, `wofi`, and `fastfetch` Kinetic Studio v2 (25 total apps).
 

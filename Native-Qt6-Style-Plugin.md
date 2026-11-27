@@ -1,15 +1,15 @@
-# Native Qt 6 Style Plugin (`libnoxforge6.so`) — NoxForge 21.0.0
+# Native Qt 6 Style Plugin (`libnoxforge6.so`) — NoxForge 21.0.1
 
 The complete-system edition of NoxForge includes a native C++20 Qt 6 widget style plugin (`libnoxforge6.so`) that brings full Graphite, Obsidian OLED, and 6-Accent Forge Matrix fidelity to native Qt Widgets applications (Dolphin, Kate, KWrite, System Settings, KMail, and NoxForge Control Center v6).
 
 ---
 
-## 1. Architecture & v21.0.0 Engineering Upgrades
+## 1. Architecture & v21.0.1 Engineering Upgrades
 
 * **`QCommonStyle` Implementation**: Clean C++20 subclass of `QCommonStyle` using strictly public Qt 6 APIs (`Qt6Core`, `Qt6Gui`, `Qt6Widgets`) — zero private Qt headers, ensuring binary stability across Qt 6.7–6.11+.
-* **Event-Driven Palette & Accent Cache (v21.0.0)**: Replaced legacy 1000ms timer polling with an event-driven **`QFileSystemWatcher`** (monitoring `kdeglobals` and `~/.config/noxforge/accent.conf`) combined with **`QEvent::ApplicationPaletteChange`** invalidation. Result: instant runtime palette/accent updates across open apps with **zero periodic polling wakeups**.
+* **Event-Driven Palette & Accent Cache (v21.0.1)**: Replaced legacy 1000ms timer polling with an event-driven **`QFileSystemWatcher`** (monitoring `kdeglobals` and `~/.config/noxforge/accent.conf`) combined with **`QEvent::ApplicationPaletteChange`** invalidation. Result: instant runtime palette/accent updates across open apps with **zero periodic polling wakeups**.
 * **6-Accent Matrix + `QPalette::Accent` Harmonization**: Supports all 6 Token Schema 17 presets (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), Qt 6.6+ `QPalette::Accent`, and WCAG-AA custom hexes. Dynamically harmonizes `activeSurfaceSelected` and `activeAccentSoft` so selected rows never suffer green-tint bleed on non-lime accents.
-* **Expanded Native Widget Coverage (v21.0.0)**: Added Forge-crafted rendering for **`CC_Dial`**, **`CC_MdiControls`**, **`CC_TitleBar`**, **`CC_Slider` tick marks**, **`CC_SpinBox` steppers**, **`QDockWidget`** titlebars & handles, **`QRubberBand`** selection overlays, and **`QToolBar`** handles & separators.
+* **Expanded Native Widget Coverage (v21.0.1)**: Added Forge-crafted rendering for **`CC_Dial`**, **`CC_MdiControls`**, **`CC_TitleBar`**, **`CC_Slider` tick marks**, **`CC_SpinBox` steppers**, **`QDockWidget`** titlebars & handles, **`QRubberBand`** selection overlays, and **`QToolBar`** handles & separators.
 * **Dynamic `QMenu` Geometry**: Computes DPI-aware `QFontMetrics` bounding boxes so menu labels and shortcut accelerators never clip or truncate under Wayland fractional scaling (`100%–200%`).
 * **Dogfooded in Control Center v6**: NoxForge Control Center v6 renders natively through `libnoxforge6.so` when installed.
 

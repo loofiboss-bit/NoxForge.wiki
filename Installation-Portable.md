@@ -1,4 +1,4 @@
-# Portable User-Local Installation (NoxForge 21.0.0)
+# Portable User-Local Installation (NoxForge 21.0.1)
 
 The **Portable Edition** installs NoxForge completely inside your user directory (`$HOME/.local/share/`) with zero root permissions, `sudo`, or system package changes.
 
@@ -20,15 +20,15 @@ To guarantee 100% reversibility without root:
 ## 2. Installation Steps
 
 ### Step 1: Download, Verify & Extract
-Download `noxforge-21.0.0-portable.tar.xz` and `SHA256SUMS` from the [v21.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.0):
+Download `noxforge-21.0.1-portable.tar.xz` and `SHA256SUMS` from the [v21.0.1 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.1):
 
 ```bash
 # Verify SHA-256 digest
 sha256sum -c --ignore-missing SHA256SUMS
 
 # Extract the portable bundle
-tar -xJf noxforge-21.0.0-portable.tar.xz
-cd noxforge-21.0.0-portable
+tar -xJf noxforge-21.0.1-portable.tar.xz
+cd noxforge-21.0.1-portable
 ```
 
 ### Step 2: Perform a Dry-Run
@@ -47,7 +47,7 @@ This installs into `~/.local/share/`:
 * Plasma Styles (Graphite & Obsidian, 43 widget families, overhauled `.svgz` sheets) + 10-module Plasma 6.8 Union CSS
 * Color schemes (`NoxForgeDark`, `NoxForgeObsidian`) & Konsole profiles
 * Aurorae v2 window decorations & dual KWin TabBox switchers
-* Duotone Surface icons (`482` scalable + `1,052` optical `16–64px` + 16-frame spinners) & Wayland scalable cursors (`368` artifacts)
+* Duotone Surface icons (`430` scalable + `896` optical `16–64px` + 16-frame spinners) & Wayland scalable cursors (`368` artifacts)
 * Tactile Forge Audio v2 (`32` sound events)
 * True PNG24 wallpapers (`46` artifacts across `16:9`, `16:10`, `21:9`, `32:9`, and `images_dark/`)
 * Ecosystem v4 templates (`25` apps) & GTK 3/4 themes

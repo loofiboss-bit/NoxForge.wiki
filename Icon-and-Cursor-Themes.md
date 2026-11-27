@@ -1,6 +1,6 @@
-# Icon & Cursor Themes (NoxForge 21.0.0)
+# Icon & Cursor Themes (NoxForge 21.0.1)
 
-NoxForge 21.0.0 ships **Duotone Surface Iconography** and **5-size 4× AA Xcursors + Plasma 6 Wayland scalable SVG cursors** engineered for fractional scaling and high-DPI clarity.
+NoxForge 21.0.1 ships **Duotone Surface Iconography** and **5-size 4× AA Xcursors + Plasma 6 Wayland scalable SVG cursors** engineered for fractional scaling and high-DPI clarity.
 
 ![Duotone Iconography and Scalable Cursors](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
 
@@ -11,12 +11,12 @@ NoxForge 21.0.0 ships **Duotone Surface Iconography** and **5-size 4× AA Xcurso
 The NoxForge icon theme pairs crisp monoline glyphs at small toolbar sizes with tactile Duotone Surface plates, inner bevels, and chamfered Forge Notches at larger desktop sizes.
 
 ### Icon Inventory & Multi-Scale Optical Density
-* **482 Scalable Vector Icons**: Master SVGs across all FreeDesktop categories:
-  * `apps` (**56 curated application icons** — browsers, editors, terminals, media, dev tools)
+* **430 Scalable Vector Icons**: Master SVGs across FreeDesktop system categories:
+  * `apps` (**4 NoxForge-owned application icons** — Control Center & Opacity Configurator — intentionally preserving authentic original upstream icons for all third-party and external KDE apps via `Inherits=breeze-dark,breeze,hicolor`)
   * `mimetypes` (**30 distinct mimetype icons** — Rust, Python, C++, CMake, JSON, XML, RPM, Flatpak, archives, media)
   * `places` (**28 places & semantic folders**, including 6 accent folders: `folder-lime`, `folder-cyan`, `folder-violet`, `folder-amber`, `folder-crimson`, `folder-ice`)
   * `actions`, `animations`, `applets`, `categories`, `devices`, `emblems`, `preferences`, and `status`
-* **1,052 Optical Variants (`16x16`, `22x22`, `32x32`, `48x48`, `64x64`)**:
+* **896 Optical Variants (`16x16`, `22x22`, `32x32`, `48x48`, `64x64`)**:
   * **`16x16` & `22x22`**: Crisp monoline optical masters (`1.9px` / `1.75px` strokes) optimized for dense system trays, menus, and Dolphin toolbars.
   * **`32x32`, `48x48` & `64x64`**: Full **Duotone Surface** masters (`1.7px` stroke, surface plate fill, subtle inner bevel, and Forge Notch accent) for file manager icon grids and application launchers.
 * **16-Frame Sprite Animations**: Native sprite SVGs (`process-working.svg`, `process-syncing.svg`) across `16x16`, `22x22`, and `scalable/animations/` with `prefers-reduced-motion` gating.
@@ -31,7 +31,7 @@ The NoxForge icon theme pairs crisp monoline glyphs at small toolbar sizes with 
 
 ## 2. Cursor Suite (`NoxForge-Cursors`)
 
-NoxForge 21.0.0 delivers both crisp multi-size bitmap Xcursors and native Plasma 6 Wayland vector cursors (`368` verified cursor artifacts, zero symlinks).
+NoxForge 21.0.1 delivers both crisp multi-size bitmap Xcursors and native Plasma 6 Wayland vector cursors (`368` verified cursor artifacts, zero symlinks).
 
 ### Sizes & High-DPI Wayland Scaling
 * **5-Size 4× Supersampled Xcursors (`cursors/`)**: 96 physical Xcursor files compiled across **`24`, `32`, `36`, `48`, and `64` px** (covering 100%, 125%, 150%, 200%, and 250%+ fractional scales cleanly) with a `1 px` dark contrast halo so pointers stay sharp on both bright white documents and pitch-black OLED terminals.

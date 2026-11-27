@@ -1,10 +1,10 @@
-# Installing NoxForge 21.0.0 on Fedora 44 & Fedora 45 KDE
+# Installing NoxForge 21.0.1 on Fedora 44 & Fedora 45 KDE
 
-NoxForge 21.0.0 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR repository](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 21.0.1 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR repository](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The signed RPM package installs the event-driven native Qt 6 application style (`libnoxforge6.so`), 10-module Plasma 6.8 `plasma-union` CSS, **Duotone Surface Iconography** (`482` scalable + `1,052` optical icons across `16–64px` + 16-frame animated spinners), **368** scalable Wayland + 5-size 4× AA cursor artifacts, **Tactile Forge Audio v2** (`32` sound events), **46** true PNG24 wallpapers (`16:9`, `16:10`, `21:9`, `32:9`, `images_dark/`), **Aurorae v2** window decorations, **18** single-source QML surfaces (incl. OSD & SystemDialog), differentiated GTK 3.0 & Libadwaita GTK 4.0 themes, **Live Control Core** (`noxforge-ctl`), **Control Center v6** GUI, `noxforge-opacity`, **Ecosystem v4** (`25` apps + Fastfetch Kinetic Studio v2), man pages, and **Doctor Schema 14** (`noxforge-doctor`).
+The signed RPM package installs the event-driven native Qt 6 application style (`libnoxforge6.so`), 10-module Plasma 6.8 `plasma-union` CSS, **Duotone Surface Iconography** (`430` scalable + `896` optical icons across `16–64px` + 16-frame animated spinners), **368** scalable Wayland + 5-size 4× AA cursor artifacts, **Tactile Forge Audio v2** (`32` sound events), **46** true PNG24 wallpapers (`16:9`, `16:10`, `21:9`, `32:9`, `images_dark/`), **Aurorae v2** window decorations, **18** single-source QML surfaces (incl. OSD & SystemDialog), differentiated GTK 3.0 & Libadwaita GTK 4.0 themes, **Live Control Core** (`noxforge-ctl`), **Control Center v6** GUI, `noxforge-opacity`, **Ecosystem v4** (`25` apps + Fastfetch Kinetic Studio v2), man pages, and **Doctor Schema 14** (`noxforge-doctor`).
 
-Matching source, portable, modular Store, RPM, SRPM, qualification, and `SHA256SUMS` artifacts are published in the [v21.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.0).
+Matching source, portable, modular Store, RPM, SRPM, qualification, and `SHA256SUMS` artifacts are published in the [v21.0.1 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.1).
 
 ---
 
@@ -33,9 +33,9 @@ rpm -V noxforge
 noxforge-ctl status
 ```
 
-The v21.0.0 package identities are `noxforge-21.0.0-1.fc44` and `noxforge-21.0.0-1.fc45`.
+The v21.0.1 package identities are `noxforge-21.0.1-1.fc44` and `noxforge-21.0.1-1.fc45`.
 
-*(If you previously installed an older user-local portable copy in `~/.local/share/`, clear any shadowed files first with `./scripts/uninstall.sh --user` so Plasma loads the v21.0.0 system RPM cleanly.)*
+*(If you previously installed an older user-local portable copy in `~/.local/share/`, clear any shadowed files first with `./scripts/uninstall.sh --user` so Plasma loads the v21.0.1 system RPM cleanly.)*
 
 ---
 
@@ -157,8 +157,8 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 21.0.0-1.fc45
-Expected version: 21.0.0
+Package: 21.0.1-1.fc45
+Expected version: 21.0.1
 ```
 
 Align any desynchronized surfaces non-destructively:

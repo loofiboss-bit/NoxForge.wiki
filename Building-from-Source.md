@@ -1,4 +1,4 @@
-# Building NoxForge 21.0.0 from Source & Developer Reference
+# Building NoxForge 21.0.1 from Source & Developer Reference
 
 This guide covers building NoxForge from source, compiling the single-source QML schemas, running the 336-test release gate (`pytest` + `ctest` + ASan/UBSan + `validate.py`), verifying cross-platform `.svgz` determinism, and assembling release packages.
 
@@ -52,7 +52,7 @@ The compiled event-driven Qt 6 style plugin is emitted at:
 `build/plugins/styles/libnoxforge6.so`
 
 ### Single-Source QML Generation (Schema 2 — 18 Targets)
-In NoxForge 21.0.0, **18** QML variant targets across Graphite and Obsidian (LockScreen, SDDM, TabBox `main` + `Switcher`, Splash, Logout, `osd/Osd.qml`, `osd/OsdItem.qml`, `systemdialog/SystemDialog.qml`) are compiled from 9 canonical sources in `qml/shared/`:
+In NoxForge 21.0.1, **18** QML variant targets across Graphite and Obsidian (LockScreen, SDDM, TabBox `main` + `Switcher`, Splash, Logout, `osd/Osd.qml`, `osd/OsdItem.qml`, `systemdialog/SystemDialog.qml`) are compiled from 9 canonical sources in `qml/shared/`:
 ```bash
 python3 scripts/compile_qml_variants.py
 ```
@@ -147,10 +147,10 @@ python3 tools/noxforge-doctor --root "$PWD/stage" --apply-sync graphite --dry-ru
 
 ## 6. Building Release Bundles
 
-Generate the complete set of v21.0.0 release packages (portable bundle, 12 modular KDE Store archives, and source tarball):
+Generate the complete set of v21.0.1 release packages (portable bundle, 12 modular KDE Store archives, and source tarball):
 
 ```bash
-# Build portable archive (noxforge-21.0.0-portable.tar.xz)
+# Build portable archive (noxforge-21.0.1-portable.tar.xz)
 ./packaging/portable/build-portable.sh
 
 # Build KDE Store modular component packages

@@ -2,7 +2,7 @@
 
 `noxforge-opacity` configures surface transparency and frosted glass effects across NoxForge Plasma Desktop Themes and **Aurorae v2** window decorations on **KDE Plasma 6.8+**.
 
-In **v21.0.0**, opacity tuning is fully integrated into the **Live Control Core** (`noxforge-ctl opacity`), Named Presets (`noxforge-ctl preset`), and **Tab 2 (Transparency & Depth)** of **NoxForge Control Center v6**.
+In **v21.0.1**, opacity tuning is fully integrated into the **Live Control Core** (`noxforge-ctl opacity`), Named Presets (`noxforge-ctl preset`), and **Tab 2 (Transparency & Depth)** of **NoxForge Control Center v6**.
 
 ---
 

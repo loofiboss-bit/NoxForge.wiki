@@ -1,4 +1,4 @@
-# Display Managers (PLM & SDDM) — NoxForge 21.0.0
+# Display Managers (PLM & SDDM) — NoxForge 21.0.1
 
 NoxForge handles both **Plasma Login Manager (PLM)** on Fedora 44 & Fedora 45 and **SDDM** on Arch Linux / upgraded Fedora systems with strict, non-destructive architectural boundaries.
 
@@ -44,7 +44,7 @@ For **Arch Linux** and systems continuing to use SDDM, the complete-system editi
 | ![SDDM Standard Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
 ### Single-Source SDDM Features (Schema 2)
-* **Single-Source QML Authority**: Generated deterministically from `qml/shared/sddm/Main.qml` (part of NoxForge 21.0.0's 18-target QML generation contract).
+* **Single-Source QML Authority**: Generated deterministically from `qml/shared/sddm/Main.qml` (part of NoxForge 21.0.1's 18-target QML generation contract).
 * **Security Defaults & Visibility Toggle**: Enforces `allowEmptyPassword=false` by default and includes an accessible `Show/Hide Password` toggle with a 5-second auto-hide timeout.
 * **Kinetic Error Feedback & Reduced Motion**: 220ms damped horizontal error-shake on auth failure, replaced cleanly by a 220ms static edge-flash (`ColorScheme-NegativeText`) under reduced motion.
 * **Screen Reader Accessibility**: Semantic `Accessible.role`, `Accessible.name`, and `Accessible.description` metadata on inputs, login controls, and error banners.
