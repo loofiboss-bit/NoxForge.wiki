@@ -1,6 +1,6 @@
-# Visual Gallery & Asset Provenance (NoxForge 21.0.2)
+# Visual Gallery & Asset Provenance (NoxForge 22.0.0)
 
-This gallery showcases refreshed **v21.0.2** captures of NoxForge across core desktop workflows, alongside capture provenance records.
+This gallery shows representative desktop captures carried forward from V21. Current release details and capture provenance are linked from the [V22 repository](https://github.com/loofiboss-bit/NoxForge/tree/v22.0.0).
 
 ---
 
@@ -18,10 +18,10 @@ This gallery showcases refreshed **v21.0.2** captures of NoxForge across core de
 
 ---
 
-## 3. Control Center v6 & Opacity Configurator
+## 3. Control Center v7 & Opacity Configurator
 
 ![NoxForge Opacity Configurator GUI](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/noxforge-opacity-gui.png)
-*NoxForge 21.0.2 powers **Control Center v6 Studio** (`noxforge-ctl gui`) with async `CommandWorker(QThread)` execution, native `libnoxforge6.so` QStyle dogfooding, reactive Obsidian `#000000` surfaces, the **6-Accent Forge Matrix** (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), **Wallpaper Accent Extractor**, **Named Presets**, **Duotone & Kinetic Icon Studio**, live 60fps frosted-glass preview, Accessibility & Plasma 6.8 Union/CSD controls, **Doctor Schema 14**, and **25-app Ecosystem v4** synchronization.*
+*The earlier Control Center layout shown here illustrates palette and theme controls. See the [Control Center v7 guide](Control-Center-and-Unified-CLI) for V22 decoration, panel and repair controls.*
 
 ---
 
@@ -29,11 +29,11 @@ This gallery showcases refreshed **v21.0.2** captures of NoxForge across core de
 
 ### Dolphin & Duotone Surface Iconography
 ![Dolphin and Icon Suite](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/dolphin.png)
-*Dolphin displaying the v21.0.2 `NoxForge` icon theme (`430` scalable + `896` optical icons): crisp monoline `16px`/`22px` toolbar/sidebar glyphs paired with layered Duotone Surface `32px`/`48px`/`64px` folders, mimetypes, and app icons.*
+*Dolphin displaying the `NoxForge` icon theme (`430` scalable + `896` optical icons): crisp monoline `16px`/`22px` toolbar/sidebar glyphs paired with layered Duotone Surface `32px`/`48px`/`64px` folders, mimetypes, and app icons.*
 
 ### Original Iconography Showcase
 ![Original Duotone Iconography](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/06_original_iconography.png)
-*Expanded v21.0.2 Duotone Surface icon grid highlighting 430 scalable + 896 optical system icons (4 NoxForge-owned app icons while preserving authentic upstream icons for all third-party & external KDE apps), 30 mimetypes, 28 places (with 6 accent-matched folder palettes), and 16-frame animated spinners.*
+*Duotone Surface icon grid highlighting 430 scalable + 896 optical system icons (4 NoxForge-owned app icons while preserving authentic upstream icons for all third-party & external KDE apps), 30 mimetypes, 28 places (with 6 accent-matched folder palettes), and 16-frame animated spinners.*
 
 ### System Settings & Event-Driven Native Qt 6 Controls
 ![System Settings and Qt Controls](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/system-settings.png)
@@ -68,7 +68,7 @@ This gallery showcases refreshed **v21.0.2** captures of NoxForge across core de
 
 ## 7. Official True PNG24 Wallpapers (46 Artifacts)
 
-Every v21.0.2 wallpaper ships in **true 24-bit `PNG24`** (zero `PNG8` banding) across **16:9**, **16:10** (`2560×1600`, `3840×2400`), **21:9**, and **32:9** (`5120×1440`), with Plasma 6 dynamic **`images_dark/`** day/night pairing:
+Every v22.0.0 wallpaper ships in **true 24-bit `PNG24`** (zero `PNG8` banding) across **16:9**, **16:10** (`2560×1600`, `3840×2400`), **21:9**, and **32:9** (`5120×1440`), with Plasma 6 dynamic **`images_dark/`** day/night pairing:
 
 | Variant | Ratios & Features | Preview |
 | :--- | :---: | :---: |

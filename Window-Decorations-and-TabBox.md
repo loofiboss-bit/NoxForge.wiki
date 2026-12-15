@@ -1,6 +1,16 @@
-# Window Decorations & Task Switcher (NoxForge 21.0.2)
+# Window Decorations & Task Switcher (NoxForge 22.0.0)
 
-Window management aesthetics and ergonomics in NoxForge 21.0.2 are governed by **Aurorae v2 Window Decorations** and the **Single-Source KWin TabBox (Task Switcher)**.
+Window management aesthetics and ergonomics in NoxForge 22.0.0 use **native KDecoration3** by default in Fedora and Arch system packages. The Store and portable editions use **Aurorae v2**. Both editions provide the **KWin TabBox** task switcher.
+
+The native plugin identifier is `io.github.loofiboss.noxforge`. It supports Graphite and Obsidian, one-pixel floating-window accents, and an opt-in accent rail. The Forge Notch appears on active floating windows. Maximized windows use flush edges. The horizontal TabBox uses symmetric, pixel-aligned cards with reduced space beneath the caption.
+
+```bash
+noxforge-ctl decoration --json
+noxforge-ctl decoration --mode kdecoration --border-size tiny
+noxforge-ctl decoration --mode aurorae
+```
+
+Use the matching settings in Control Center v7, or run `noxforge-ctl decoration --help` for native opacity, shadow and accent options.
 
 ![Aurorae v2 Decoration and TabBox](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/aurorae-tabbox.png)
 
@@ -32,7 +42,7 @@ Both TabBox packages are deterministically generated from `qml/shared/tabbox/{ma
 * `io.github.loofiboss.noxforge.obsidian.desktop` (Obsidian OLED `#000000`)
 
 ### Design & Motion Principles
-* **Text & Icon Focus**: Displays KWin's authoritative window caption, application icon, and minimized indicators under Tokens Schema 17 and `MotionPolicy.qml`.
+* **Text & Icon Focus**: Displays KWin's authoritative window caption, application icon, and minimized indicators under Tokens Schema 18 and `MotionPolicy.qml`.
 * **Fluid Alt+Tab Cycling**: Bidirectional `tabBox.currentIndex` sync, mouse wheel/touchpad `WheelHandler`, keyboard arrows, and RTL support.
 * **6-Accent Dynamic Highlight**: Active cards elevate cleanly (`scale: 1.03`) with an accent indicator bar matching the active Forge accent (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`, or custom).
 * **Reduced Motion Compliance**: Transitions collapse immediately to `0ms` when `AnimationDurationFactor <= 0` or `NOXFORGE_REDUCED_MOTION=1`.

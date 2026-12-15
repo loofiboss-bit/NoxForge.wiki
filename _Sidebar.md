@@ -1,8 +1,8 @@
 ### [NoxForge Wiki](Home)
 
-**Duotone Visual Craft, Aurorae v2, Live Control Core & Ecosystem v4 · 21.0.2**
+**NoxForge 22.0.0 · Native Plasma 6.8 and Qt 6.12**
 Target: Fedora 44, Fedora 45 & Arch Linux  
-Plasma 6.8+ · Qt 6.11 · Wayland
+Plasma 6.8+ · Qt 6.11/6.12 · Wayland
 
 ---
 

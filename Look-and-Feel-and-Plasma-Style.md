@@ -1,8 +1,8 @@
-# Look-and-Feel, Plasma Style & Union CSS (NoxForge 21.0.2)
+# Look-and-Feel, Plasma Style & Union CSS (NoxForge 22.0.0)
 
-The shell visual experience of NoxForge is driven by three tightly coordinated pillars: the **Global Theme (Look-and-Feel)**, the **Plasma Style (Desktop Theme)**, and the **10-Module Plasma 6.8 Union CSS Engine** (`plasma-union`).
+The shell visual experience of NoxForge is driven by three tightly coordinated pillars: the **Global Theme (Look-and-Feel)**, the **Plasma Style (Desktop Theme)**, and the **16-Module Plasma 6.8 Union CSS Engine** (`plasma-union`).
 
-In **v21.0.2**, NoxForge expands single-source QML authority (`qml/shared/`, Schema 2) to **18 generated variant files** across Standard Graphite and True Obsidian OLED — adding native **OSD** (`Osd.qml`, `OsdItem.qml`) and **SystemDialog** (`SystemDialog.qml`) surfaces — overhauls 6 Plasma widget SVG sheets with deterministic cross-platform `.svgz` output, and deepens Plasma 6.8 Union CSS to 10 modular stylesheets.
+The Graphite and Obsidian editions share 18 generated QML variants, including the on-screen display and system dialogs introduced in V21. V22 completes the 16-module Union CSS suite for Plasma 6.8.4 and ships dedicated right-to-left variants.
 
 ---
 
@@ -12,15 +12,15 @@ NoxForge ships two coordinated Look-and-Feel packages:
 * `io.github.loofiboss.noxforge.desktop` (**Graphite** `#0D1419`)
 * `io.github.loofiboss.noxforge.obsidian.desktop` (**Obsidian OLED** `#000000`)
 
-All **18** QML files across Graphite and Obsidian (LockScreen, SDDM, TabBox `main` + `Switcher`, Splash, Logout, `osd/Osd.qml`, `osd/OsdItem.qml`, and `systemdialog/SystemDialog.qml`) are deterministically generated from 9 canonical templates in `qml/shared/` and audited by `noxforge-doctor` Schema 14 (`qmlVariantDrift`).
+All **18** QML files across Graphite and Obsidian (LockScreen, SDDM, TabBox `main` + `Switcher`, Splash, Logout, `osd/Osd.qml`, `osd/OsdItem.qml`, and `systemdialog/SystemDialog.qml`) are deterministically generated from 9 canonical templates in `qml/shared/` and audited by `noxforge-doctor` Schema 15 (`qmlVariantDrift`).
 
-### On-Screen Display (OSD) — *New in v21.0.2*
+### On-Screen Display (OSD) — *Introduced in V21*
 Generated from `qml/shared/osd/Osd.qml` and `qml/shared/osd/OsdItem.qml`:
 * **Forge Geometry**: Renders volume, brightness, keyboard backlight, and microphone mute feedback on a `surfaceOverlay` pill with a crisp 1px `edgeHighlight` perimeter and signature Forge Notch accent cue.
 * **Precision Progress Rail**: High-contrast dynamic accent fill bar paired with crisp numeric readouts and accessible `Accessible.role` / `Accessible.name` labels.
 * **Reduced Motion Safe**: Respects `MotionPolicy.qml` for instant zero-lag appearance when system animations are disabled.
 
-### System & Polkit Dialogs (`SystemDialog.qml`) — *New in v21.0.2*
+### System & Polkit Dialogs (`SystemDialog.qml`) — *Introduced in V21*
 Generated from `qml/shared/systemdialog/SystemDialog.qml`:
 * **Unified Authentication & Permission Cards**: Brings Plasma 6 system dialogs (Polkit privilege elevation, device prompts, confirmation sheets) into full Graphite/Obsidian token parity with sunken inputs, 2px active accent focus rings, and keyboard-accessible action buttons.
 
@@ -47,7 +47,7 @@ The Plasma Style skins panels, widgets, system tray, notifications, popups, and 
 | :---: | :---: |
 | ![Launcher with Blur](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/launcher.png) | ![Launcher without Blur](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/launcher-no-blur.png) |
 
-### v21.0.2 Plasma Widget SVG Overhaul
+### v22.0.0 Plasma Widget SVG Overhaul
 Six core widget sheets were redesigned with crisp Duotone-aligned vector geometry and compressed with NoxForge's deterministic cross-platform pure-Python `.svgz` encoder:
 * `widgets/notes.svgz` — Sticky note surfaces in Graphite, Obsidian, and tactical accent tints.
 * `widgets/clock.svgz` — Analog clock dial, minute ticks, and precision Forge hands.
@@ -63,9 +63,10 @@ Six core widget sheets were redesigned with crisp Duotone-aligned vector geometr
 
 ---
 
-## 3. Plasma 6.8 Union Style Engine (10-Module CSS Suite)
+## 3. Plasma 6.8 Union Style Engine (16-Module CSS Suite)
 
-NoxForge v21.0.2 ships a complete **10-module CSS architecture** for KDE Plasma 6.8's `plasma-union` styling engine in both `noxforge` and `noxforge-obsidian` variants:
+NoxForge v22.0.0 ships a complete **16-module CSS architecture** for KDE Plasma 6.8's `plasma-union` styling engine in both `noxforge` and `noxforge-obsidian` variants. Hidden `noxforge-rtl` and `noxforge-obsidian-rtl` variants cover right-to-left layouts.
+
 * Modular stylesheets covering color tokens, buttons & controls, text inputs, menus & popups, list/tree views, tabs, scrollbars, dialogs, sliders, and focus rings—bound dynamically to `KColorScheme` (`kcolorschemeBinding: true`).
 * Managed non-destructively via:
   ```bash
@@ -77,7 +78,7 @@ NoxForge v21.0.2 ships a complete **10-module CSS architecture** for KDE Plasma 
 
 ## 4. Transparency & Opacity Customization
 
-NoxForge ships with high factory opacity (`94%–98%`) for crisp contrast on OLED and dark monitors. Dial in frosted glass translucency anytime via Control Center v6 or CLI:
+NoxForge ships with high factory opacity (`94%–98%`) for crisp contrast on OLED and dark monitors. Dial in frosted glass translucency anytime via Control Center v7 or CLI:
 
 ```bash
 # Recommended frosted glass (78% opacity with KWin Blur):
@@ -86,7 +87,7 @@ noxforge-ctl opacity --preset frost
 # Include Aurorae v2 window titlebars:
 noxforge-ctl opacity --preset frost --aurorae
 
-# Or launch Control Center v6 directly:
+# Or launch Control Center v7 directly:
 noxforge-ctl gui
 ```
 

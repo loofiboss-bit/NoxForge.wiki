@@ -1,6 +1,6 @@
-# Building NoxForge 21.0.2 from Source & Developer Reference
+# Building NoxForge 22.0.0 from Source & Developer Reference
 
-This guide covers building NoxForge from source, compiling the single-source QML schemas, running the 336-test release gate (`pytest` + `ctest` + ASan/UBSan + `validate.py`), verifying cross-platform `.svgz` determinism, and assembling release packages.
+This guide covers building NoxForge from source, compiling the single-source QML schemas, running the release gate (Python tests, CTest, sanitizers and repository validators), verifying cross-platform `.svgz` determinism, and assembling release packages.
 
 ---
 
@@ -10,7 +10,7 @@ To build the native Qt 6 style plugin and package all components, ensure the fol
 
 * **C++ Compiler**: GCC 13+ or Clang 17+ with C++20 support.
 * **Build System**: CMake 3.24+ and Ninja.
-* **Qt 6 Libraries**: Qt 6.7+ (`Core`, `Gui`, `Widgets`, `Qml`, `Quick`).
+* **Qt 6 Libraries**: Qt 6.11/6.12 for the target system (`Core`, `Gui`, `Widgets`, `Qml`, `Quick`).
 * **Python Runtime**: Python 3.11+ (with `pytest`, `Pillow`, and `PySide6` for GUI tests).
 * **KDE Development Headers**: `kf6-kcoreaddons-devel`, `kf6-kconfig-devel` (or distribution equivalents).
 
@@ -20,7 +20,7 @@ To build the native Qt 6 style plugin and package all components, ensure the fol
 ```bash
 sudo dnf install -y gcc-c++ cmake ninja-build \
   qt6-qtbase-devel qt6-qtdeclarative-devel \
-  kf6-kcoreaddons-devel kf6-kconfig-devel \
+  extra-cmake-modules kdecoration-devel kf6-kcoreaddons-devel kf6-kirigami \
   python3 python3-pytest python3-pillow python3-pyside6
 ```
 
@@ -28,7 +28,7 @@ sudo dnf install -y gcc-c++ cmake ninja-build \
 ```bash
 sudo pacman -S --needed base-devel cmake ninja \
   qt6-base qt6-declarative \
-  kf6-kcoreaddons kf6-kconfig \
+  extra-cmake-modules kdecoration kcoreaddons kirigami \
   python python-pytest python-pillow python-pyside6
 ```
 
@@ -38,11 +38,11 @@ sudo pacman -S --needed base-devel cmake ninja \
 
 ```bash
 # Clone the repository
-git clone https://github.com/loofiboss-bit/NoxForge.git
+git clone --branch v22.0.0 --depth 1 https://github.com/loofiboss-bit/NoxForge.git
 cd NoxForge
 
 # Configure build with Ninja
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNOXFORGE_BUILD_KDECORATION=ON
 
 # Compile all targets
 cmake --build build
@@ -52,9 +52,9 @@ The compiled event-driven Qt 6 style plugin is emitted at:
 `build/plugins/styles/libnoxforge6.so`
 
 ### Single-Source QML Generation (Schema 2 — 18 Targets)
-In NoxForge 21.0.2, **18** QML variant targets across Graphite and Obsidian (LockScreen, SDDM, TabBox `main` + `Switcher`, Splash, Logout, `osd/Osd.qml`, `osd/OsdItem.qml`, `systemdialog/SystemDialog.qml`) are compiled from 9 canonical sources in `qml/shared/`:
+In NoxForge 22.0.0, **18** QML variant targets across Graphite and Obsidian (LockScreen, SDDM, TabBox `main` + `Switcher`, Splash, Logout, `osd/Osd.qml`, `osd/OsdItem.qml`, `systemdialog/SystemDialog.qml`) are compiled from 9 canonical sources in `qml/shared/`:
 ```bash
-python3 scripts/compile_qml_variants.py
+python3 scripts/generate_design_system.py
 ```
 
 ### Deterministic Asset Generation (Pure-Python `.svgz`)
@@ -62,27 +62,27 @@ All visual assets (Duotone icons, Aurorae v2 frames, Plasma widget SVGs, scalabl
 
 ---
 
-## 3. Running Validation & Test Suites (336 Automated Tests)
+## 3. Validation and tests
 
 NoxForge enforces strict mechanical verification across all assets and binaries:
 
-### 1. Master Repository Validation (22 Checks)
-Validates design token parity (**Tokens Schema 17**), 18-target QML variant drift against `qml/shared/` (Schema 2), cross-platform `.svgz` determinism, PNG24 wallpaper bit depth, JSON/XML schemas, and asset counts:
+### 1. Repository validation
+Validates design token parity (**Tokens Schema 18**), 18-target QML variant drift against `qml/shared/` (Schema 2), cross-platform `.svgz` determinism, PNG24 wallpaper bit depth, JSON/XML schemas, and asset counts:
 ```bash
 python3 scripts/validate.py
 ```
 
-### 2. Offscreen CTest Suite (75 Tests + 4 ASan/UBSan Probes)
-Executes 75 headless offscreen test cases evaluating widget painting (`CC_Dial`, `CC_MdiControls`, `CC_TitleBar`, `CC_Slider` ticks, `CC_SpinBox`, docks, rubberband, toolbars), `QFileSystemWatcher` accent cache refresh, 6-accent tinting (`activeSurfaceSelected`), and dynamic `QMenu` geometry:
+### 2. Offscreen CTest suite
+Runs offscreen tests evaluating widget painting (`CC_Dial`, `CC_MdiControls`, `CC_TitleBar`, `CC_Slider` ticks, `CC_SpinBox`, docks, rubberband, toolbars), `QFileSystemWatcher` accent cache refresh, 6-accent tinting (`activeSurfaceSelected`), and dynamic `QMenu` geometry:
 ```bash
-ctest --test-dir build --output-on-failure
+QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
 ```
 
-### 3. Contract & Regression Tests (`pytest` — 257 Tests)
-Executes 257 comprehensive Python unit, visual contract, CLI, Doctor Schema 14, and rolling release tests:
+### 3. Python contract and regression tests
+Run the Python tests for visual contracts, command-line tools, Doctor and packaging.
 ```bash
-# Run full suite (257 tests)
-pytest tests/
+# Run the repository Python suite
+python3 scripts/run_python_tests.py
 
 # Target rolling release contracts
 pytest tests/test_release_contract.py
@@ -98,7 +98,7 @@ python3 scripts/release-check.py --skip-rpm
 
 ## 4. Testing the Unified Control Suite & Tools
 
-Verify the Live Control Core CLI, Control Center v6 GUI, and opacity tools in-tree:
+Verify the Live Control Core CLI, Control Center v7 GUI, and opacity tools in-tree:
 
 ```bash
 # Inspect CLI subcommands & status
@@ -118,7 +118,7 @@ python3 tools/noxforge-ctl fastfetch --status
 # Test 25-app Ecosystem v4 status
 python3 tools/noxforge-ctl ecosystem status
 
-# Launch Control Center v6 GUI
+# Launch Control Center v7 GUI
 python3 tools/control_center.py
 
 # Test Opacity CLI utility
@@ -136,7 +136,7 @@ Test installing to a temporary staging root without affecting your active deskto
 # Install to local staging folder
 DESTDIR="$PWD/stage" cmake --install build
 
-# Inspect the staged filesystem using Doctor Schema 14
+# Inspect the staged filesystem using Doctor Schema 15
 python3 tools/noxforge-doctor --root "$PWD/stage" --json
 
 # Test repair dry-run on staged files
@@ -147,10 +147,10 @@ python3 tools/noxforge-doctor --root "$PWD/stage" --apply-sync graphite --dry-ru
 
 ## 6. Building Release Bundles
 
-Generate the complete set of v21.0.2 release packages (portable bundle, 12 modular KDE Store archives, and source tarball):
+Generate the complete set of v22.0.0 release packages (portable bundle, 12 modular KDE Store archives, and source tarball):
 
 ```bash
-# Build portable archive (noxforge-21.0.2-portable.tar.xz)
+# Build portable archive (noxforge-22.0.0-portable.tar.xz)
 ./packaging/portable/build-portable.sh
 
 # Build KDE Store modular component packages

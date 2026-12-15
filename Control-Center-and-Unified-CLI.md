@@ -1,15 +1,26 @@
-# NoxForge Control Center v6 & Unified CLI (`noxforge-ctl`)
+# NoxForge Control Center v7 & Unified CLI (`noxforge-ctl`)
 
-`noxforge-ctl` and **NoxForge Control Center v6** provide a unified, live-reloading orchestration suite for switching palettes, configuring the 6-accent Forge Matrix (or extracting accents directly from wallpapers), saving named presets, tuning transparency, managing diurnal schedules, deploying Ecosystem v4 themes across 25 applications, and verifying system health on **KDE Plasma 6.8+**.
+`noxforge-ctl` and **NoxForge Control Center v7** provide a unified, live-reloading orchestration suite for switching palettes, configuring the 6-accent Forge Matrix (or extracting accents directly from wallpapers), saving named presets, tuning transparency, managing diurnal schedules, deploying Ecosystem v4 themes across 25 applications, and verifying system health on **KDE Plasma 6.8+**.
 
 ---
 
+
+V22 adds native window decoration controls, panel widget status and safe fixes for Doctor findings. The panel widget is included in complete-system packages and can be added manually in Plasma's widget picker.
+
+```bash
+noxforge-ctl decoration --json
+noxforge-ctl applet --status --json
+noxforge-ctl repair --dry-run
+```
+
+Review the proposed changes before running `noxforge-ctl repair`. The Health tab in Control Center also offers **Preview Repair** and **1-Click Safe Repair**.
+
 ## 1. Overview & Capabilities
 
-In **v21.0.2**, NoxForge pairs the **Live Control Core** (`noxforge-ctl`) with an asynchronous, native-styled Qt 6 graphical studio (**NoxForge Control Center v6** / `noxforge-ctl gui`):
+In **v22.0.0**, NoxForge pairs the **Live Control Core** (`noxforge-ctl`) with an asynchronous, native-styled Qt 6 graphical studio (**NoxForge Control Center v7** / `noxforge-ctl gui`):
 
 ```text
-NoxForge Orchestration Architecture (v21.0.2)
+NoxForge Orchestration Architecture (v22.0.0)
 ├── noxforge-ctl (Unified CLI & Live Control Core)
 │   ├── switch     ── Rapid Profile Switching (Graphite ↔ Obsidian) + Live Hot-Reload
 │   ├── apply      ── Full Initial Setup (Global Theme, Styles, Icons, Aurorae, Wallpaper)
@@ -23,18 +34,18 @@ NoxForge Orchestration Architecture (v21.0.2)
 │   ├── schedule   ── Automated Day/Night Diurnal Transitions (Configurable Times)
 │   ├── ecosystem  ── Ecosystem v4 Theme Deployment (25 Apps, Reversible .noxforge.bak)
 │   ├── flatpak    ── Read-Only Flatpak GTK 3/4, Theme, Icon & Cursor Overrides
-│   ├── union      ── KDE Plasma 6.8 Union CSS Engine (10-Module Suite)
+│   ├── union      ── KDE Plasma 6.8 Union CSS Engine (16-Module Suite)
 │   ├── kwin-csd   ── Reversible KWin 6.8 Wayland CSD Window Rule Sync
 │   ├── motion     ── System-Wide Reduced Motion & Kinetic Physics Policy
 │   ├── wallpaper  ── Wallpaper Variant Selection & Accent-Tinted Active Rendering
 │   ├── export/import ── Portable JSON Preset Export & Import
-│   ├── doctor     ── System Integrity & Honest Schema 14 Diagnostic Audit
-│   └── gui        ── Async Control Center v6 Studio (Native QStyle Dogfooding)
-└── NoxForge Control Center v6 (PySide6 / Qt 6 GUI)
+│   ├── doctor     ── System Integrity & Honest Schema 15 Diagnostic Audit
+│   └── gui        ── Async Control Center v7 Studio (Native QStyle Dogfooding)
+└── NoxForge Control Center v7 (PySide6 / Qt 6 GUI)
     ├── Tab 1: Profile & Accent (6 Accents, Custom Hex, Wallpaper Extractor, Presets, Icon Studio)
     ├── Tab 2: Transparency & Depth (Live 60fps Wallpaper Blur Simulation, Presets, Sliders)
     ├── Tab 3: Accessibility & Motion (Reduced Motion, Plasma 6.8 Union/KWin CSD, Contrast Calc)
-    ├── Tab 4: System Health & Doctor (Doctor Schema 14 Audit, One-Click Repair, Copy Report)
+    ├── Tab 4: System Health & Doctor (Doctor Schema 15 Audit, One-Click Repair, Copy Report)
     └── Tab 5: Ecosystem & Apps (25-App Ecosystem v4 Synchronization & Flatpak Overrides)
 ```
 
@@ -43,9 +54,9 @@ Key capabilities:
 * **6-Accent Forge Matrix + Wallpaper Extractor**: Choose from 6 WCAG-AA curated accents (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), `system`, any WCAG-AA custom hex (`#RRGGBB`), or extract an accent automatically from your active wallpaper (`--from-wallpaper [--sync-wallpaper]`).
 * **Named Presets (`preset`)**: Snapshot, list, re-apply, or delete named combinations of palette, accent, opacity, and motion state.
 * **Fastfetch Kinetic Studio v2 (`fastfetch`)**: Switch cleanly between `main`, `cyber`, and `minimal` telemetry layouts paired with ANSI Forge logos.
-* **Async Control Center v6**: Runs all CLI operations off the UI thread via `CommandWorker(QThread)`, dogfoods the native `NoxForge` Qt 6 style plugin, and adapts live to Obsidian `#000000` surfaces.
+* **Async Control Center v7**: Runs all CLI operations off the UI thread via `CommandWorker(QThread)`, dogfoods the native `NoxForge` Qt 6 style plugin, and adapts live to Obsidian `#000000` surfaces.
 * **Developer Ecosystem v4 Integration**: Audit, deploy, and reversibly restore themes across **25 applications** including `bat`, `delta`, `fzf`, `eza`, `wofi`, Fastfetch Kinetic Studio v2, Yazi, Lazygit, Zellij, Tmux, Ghostty, Alacritty, Kitty, Foot, btop, Neovim, Helix, Zed, Starship, Obsidian, Rofi, VS Code/Cursor, Discord/Vesktop/Equibop, Firefox/Zen/LibreWolf, and Plasma System Monitor.
-* **Honest Diagnostics & Auto-Sync**: Integrated with `noxforge-doctor` **Schema 14** (`qtStyleLoadable`, `kwinBlurStatus`, `gtkImportIntegrity`, `flatpakIconAccess`, `dayNightTimerStatus`, 18 QML targets).
+* **Honest Diagnostics & Auto-Sync**: Integrated with `noxforge-doctor` **Schema 15** (`qtStyleLoadable`, `kwinBlurStatus`, `gtkImportIntegrity`, `flatpakIconAccess`, `dayNightTimerStatus`, 18 QML targets).
 
 ---
 
@@ -91,7 +102,7 @@ noxforge-ctl sync --dry-run --json
 ```
 
 #### 3. `accent` — 6-Accent Matrix, Custom Hex & Wallpaper Extractor
-Select from the 6 Token Schema 17 curated accents, extract a WCAG-AA safe accent from a wallpaper image, or pass a custom hex color (enforcing >= 4.5:1 contrast against both `#141E25` Graphite and `#000000` Obsidian). Automatically updates `kdeglobals`, Aurorae v2 user-local accent rail, GTK 3/4 CSS overrides, and live apps:
+Select from the 6 Token Schema 18 curated accents, extract a WCAG-AA safe accent from a wallpaper image, or pass a custom hex color (enforcing >= 4.5:1 contrast against both `#141E25` Graphite and `#000000` Obsidian). Automatically updates `kdeglobals`, Aurorae v2 user-local accent rail, GTK 3/4 CSS overrides, and live apps:
 
 ```bash
 # 6 WCAG-AA Curated Forge Accents
@@ -205,22 +216,22 @@ noxforge-ctl ecosystem restore all
 noxforge-ctl flatpak --enable
 ```
 
-#### 10. `doctor` & `gui` — Diagnostics & Control Center v6
+#### 10. `doctor` & `gui` — Diagnostics & Control Center v7
 ```bash
-# Run full read-only Schema 14 diagnostic audit
+# Run full read-only Schema 15 diagnostic audit
 noxforge-ctl doctor
 
-# Launch NoxForge Control Center v6 Studio
+# Launch NoxForge Control Center v7 Studio
 noxforge-ctl gui
 ```
 
 ---
 
-## 3. Graphical Interface: NoxForge Control Center v6
+## 3. Graphical Interface: NoxForge Control Center v7
 
-**NoxForge Control Center v6** is a native Qt 6 / PySide6 desktop studio engineered for Wayland. Launch it from **Application Launcher > Settings > NoxForge Control Center**, or via `noxforge-ctl gui`.
+**NoxForge Control Center v7** is a native Qt 6 / PySide6 desktop studio engineered for Wayland. Launch it from **Application Launcher > Settings > NoxForge Control Center**, or via `noxforge-ctl gui`.
 
-In v21.0.2, Control Center v6 executes all mutations asynchronously via `CommandWorker(QThread)` (zero UI stalls), dogfoods `libnoxforge6.so` when available, and mirrors the active Graphite or Obsidian (`#000000`) canvas automatically.
+In v22.0.0, Control Center v7 executes all mutations asynchronously via `CommandWorker(QThread)` (zero UI stalls), dogfoods `libnoxforge6.so` when available, and mirrors the active Graphite or Obsidian (`#000000`) canvas automatically.
 
 ### Tab 1: Profile & Accent Hub
 * **Interactive Profile Selector**: Switch between **Graphite** (`#0D1419`) and **Obsidian OLED** (`#000000`) with instant hot-reload.
@@ -233,11 +244,11 @@ In v21.0.2, Control Center v6 executes all mutations asynchronously via `Command
 * **Granular Sliders & Live 60fps Preview**: Independent sliders for Panels, Dialogs, Widgets, Tooltips, and Aurorae v2 Titlebars backed by live desktop wallpaper blur simulation.
 
 ### Tab 3: Accessibility & Motion
-* **Reduced Motion Policy & Union/CSD Controls**: Manage `AnimationDurationFactor`, `NOXFORGE_REDUCED_MOTION`, Plasma 6.8 `plasma-union` 10-module CSS, and KWin 6.8 CSD window rules.
+* **Reduced Motion Policy & Union/CSD Controls**: Manage `AnimationDurationFactor`, `NOXFORGE_REDUCED_MOTION`, Plasma 6.8 `plasma-union` 16-module CSS, and KWin 6.8 CSD window rules.
 * **Live Contrast Calculator & Error-Shake Tester**: Verify WCAG ratios against `#141E25` and `#000000`, and preview the 220ms spring shake vs. static edge-flash fallback.
 
-### Tab 4: System Health & Doctor (Schema 14)
-* **Honest Diagnostics**: Embedded `noxforge-doctor` Schema 14 output covering `qtStyleLoadable`, `kwinBlurStatus`, `gtkImportIntegrity`, `flatpakIconAccess`, `dayNightTimerStatus`, and 18 QML targets.
+### Tab 4: System Health & Doctor (Schema 15)
+* **Honest Diagnostics**: Embedded `noxforge-doctor` Schema 15 output covering `qtStyleLoadable`, `kwinBlurStatus`, `gtkImportIntegrity`, `flatpakIconAccess`, `dayNightTimerStatus`, and 18 QML targets.
 * **One-Click "Align Configuration" & Report Copy**: Non-destructively aligns desynchronized surfaces (`noxforge-doctor --apply-sync`) or copies the full JSON report.
 
 ### Tab 5: Ecosystem & Apps (25 Apps)

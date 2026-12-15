@@ -1,6 +1,6 @@
-# Troubleshooting & Frequently Asked Questions (NoxForge 21.0.2)
+# Troubleshooting & Frequently Asked Questions (NoxForge 22.0.0)
 
-Common questions, runtime behaviors, and quick resolutions when using **NoxForge 21.0.2**.
+Common questions, runtime behaviors, and quick resolutions when using **NoxForge 22.0.0**.
 
 ---
 
@@ -17,7 +17,7 @@ noxforge-ctl switch graphite   # or obsidian
 ---
 
 ### 2. How do I switch palettes, change among the 6 accents, or extract an accent from my wallpaper?
-**Answer**: NoxForge 21.0.2's **Live Control Core** updates Plasma, `libnoxforge6.so`, Aurorae v2 rails, GTK 3/4, Kitty/Foot/Ghostty, tmux, and Neovim live:
+**Answer**: NoxForge 22.0.0's **Live Control Core** updates Plasma, `libnoxforge6.so`, Aurorae v2 rails, GTK 3/4, Kitty/Foot/Ghostty, tmux, and Neovim live:
 ```bash
 # Switch palette (Graphite ↔ Obsidian OLED):
 noxforge-ctl switch obsidian
@@ -36,7 +36,7 @@ noxforge-ctl accent custom '#38BDF8'
 noxforge-ctl preset save my-setup
 noxforge-ctl preset apply my-setup
 
-# Or launch Control Center v6 GUI:
+# Or launch Control Center v7 GUI:
 noxforge-ctl gui
 ```
 
@@ -45,7 +45,7 @@ noxforge-ctl gui
 ### 3. My transparency changes via `noxforge-ctl opacity` aren't visible or look unblurred
 **Answer**:
 1. **Check KWin Blur**: Run `noxforge-doctor --json` and inspect `kwinBlurStatus`, or open **System Settings → Window Management → Desktop Effects** and ensure **Blur** is enabled.
-2. **Purge Stale SVG & Icon Caches** (`noxforge-ctl sync` and `noxforge-ctl opacity` do this automatically in `v21.0.2`, including after RPM upgrades):
+2. **Purge Stale SVG & Icon Caches** (`noxforge-ctl sync` and `noxforge-ctl opacity` do this automatically in `v22.0.0`, including after RPM upgrades):
    ```bash
    rm -f ~/.cache/plasma_theme_*.kcache ~/.cache/plasma-svgelements-* ~/.cache/ksvg-elements ~/.cache/icon-cache.kcache
    qdbus-qt6 org.kde.KWin /KWin reconfigure
@@ -60,7 +60,7 @@ noxforge-ctl gui
 ### 4. How do I resolve `palette-desynchronization` reported by `noxforge-doctor`?
 **Answer**:
 * **Cause**: Active KDE settings mix Graphite (`NoxForgeDark`) and Obsidian (`NoxForgeObsidian`) components.
-* **Fix (Doctor Schema 14 Automatic Repair)**:
+* **Fix (Doctor Schema 15 Automatic Repair)**:
   ```bash
   noxforge-doctor --apply-sync obsidian
   # Or Graphite:
@@ -71,12 +71,12 @@ noxforge-ctl gui
 ---
 
 ### 5. `noxforge-doctor` reports `[info: duplicate-customized]` — is my install broken?
-**Answer**: **No — your installation is completely healthy.** When you customize transparency (`noxforge-ctl opacity`) or live Aurorae accent rails, NoxForge writes overrides into `~/.local/share/` so system files in `/usr/share/` remain untouched and pass `rpm -V noxforge`. Doctor Schema 14 recognizes valid overrides as informational (`duplicate-customized`) and keeps edition status **`ok`**.
+**Answer**: **No — your installation is completely healthy.** When you customize transparency (`noxforge-ctl opacity`) or live Aurorae accent rails, NoxForge writes overrides into `~/.local/share/` so system files in `/usr/share/` remain untouched and pass `rpm -V noxforge`. Doctor Schema 15 recognizes valid overrides as informational (`duplicate-customized`) and keeps edition status **`ok`**.
 
 ---
 
 ### 6. How does Day/Night scheduling work?
-**Answer**: Managed via a systemd user timer (`noxforge-schedule.timer`) and verified by Doctor Schema 14's `dayNightTimerStatus`:
+**Answer**: Managed via a systemd user timer (`noxforge-schedule.timer`) and verified by Doctor Schema 15's `dayNightTimerStatus`:
 ```bash
 # Enable with custom day/night transitions:
 noxforge-ctl schedule --enable --day-time 07:00 --night-time 20:00
@@ -115,8 +115,8 @@ Then reopen **System Settings** (or log out/in if Plasma has not yet re-indexed 
 
 ---
 
-### 10. What should I do if `noxforge-doctor` reports `duplicate-conflict` after upgrading from v20 to v21?
-**Answer**: An older user-local copy in `~/.local/share/` is shadowing the newly installed v21.0.2 system package in `/usr/share/`. Clear the user-local shadow cleanly:
+### 10. What should I do if `noxforge-doctor` reports `duplicate-conflict` after upgrading to V22?
+**Answer**: An older user-local copy in `~/.local/share/` is shadowing the newly installed v22.0.0 system package in `/usr/share/`. Clear the user-local shadow cleanly:
 ```bash
 ./scripts/uninstall.sh --user
 noxforge-ctl sync
@@ -126,7 +126,7 @@ noxforge-doctor
 ---
 
 ### 11. How do I enable NoxForge themes, Duotone icons & cursors in Flatpak apps?
-**Answer**: Run the one-command Flatpak helper (which grants read-only access to `themes`, `icons`, `cursors`, `gtk-3.0`, and `gtk-4.0` and is verified by Doctor Schema 14's `flatpakIconAccess`):
+**Answer**: Run the one-command Flatpak helper (which grants read-only access to `themes`, `icons`, `cursors`, `gtk-3.0`, and `gtk-4.0` and is verified by Doctor Schema 15's `flatpakIconAccess`):
 ```bash
 noxforge-ctl flatpak --enable
 ```
@@ -134,7 +134,7 @@ noxforge-ctl flatpak --enable
 ---
 
 ### 12. Does NoxForge support X11 or Plasma 6.0?
-**Answer**: No. NoxForge targets **KDE Plasma 6.8+ / KWin 6.8+ / Qt 6.11+ on Wayland**. No X11 or Plasma 6.0 support is claimed.
+**Answer**: No. NoxForge targets **KDE Plasma 6.8+ / KWin 6.8+ / Qt 6.11/6.12 on Wayland**. No X11 or Plasma 6.0 support is claimed.
 
 ---
 
@@ -146,7 +146,7 @@ noxforge-ctl flatpak --enable
 ### 14. How do I verify installed files haven't been tampered with?
 * **Fedora**: `rpm -V noxforge` (empty output = 100% verified).
 * **Arch**: `pacman -Qk noxforge`.
-* **Any Edition**: `noxforge-doctor --json` (Doctor Schema 14 — honest metadata checks with zero blind fallbacks, plus `gtkImportIntegrity` and `qtStyleLoadable`).
+* **Any Edition**: `noxforge-doctor --json` (Doctor Schema 15 — honest metadata checks with zero blind fallbacks, plus `gtkImportIntegrity` and `qtStyleLoadable`).
 
 ---
 
@@ -161,9 +161,9 @@ noxforge-ctl flatpak --enable
 ---
 
 ### 17. Can I unlock the screen or SDDM with an empty password?
-**Answer**: No by default (`allowEmptyPassword = false` across both Lock Screen and SDDM for safety). Adjust explicitly in `qml/shared/lockscreen/LockScreen.qml` if a passwordless kiosk setup is required.
+**Answer**: No by default (`allowEmptyPassword = false` across both Lock Screen and SDDM for safety).
 
 ---
 
 ### 18. How does LoofiFaceID integration work?
-**Answer**: NoxForge includes zero-overhead guarded hooks for LoofiFaceID (`/usr/libexec/loofi-face-auth-helper` / `/run/loofi-face-auth.sock`). When present, face authentication activates cleanly; when absent, the hook stays completely inert with instant password fallback.
+The optional face control requires matching experimental SDDM or KScreenLocker builds. Fedora and Arch packages keep the existing password path and login configuration. Physical login, unlock and biometrics remain pending. See the [integration notes](https://github.com/loofiboss-bit/NoxForge/blob/v22.0.0/docs/EXPERIMENTAL_FACE_AUTH.md).

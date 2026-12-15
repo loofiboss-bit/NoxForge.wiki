@@ -1,6 +1,6 @@
-# Design System & Tokens (Schema 17)
+# Design System & Tokens (Schema 18)
 
-The **NoxForge Design System** defines the authoritative rules, tokens, and metrics governing every component across the desktop. It is codified in `design/tokens.json` (**Tokens Schema 17**) and mechanically enforced across C++, QML, SVG, CSS, and 25 application formats.
+The **NoxForge Design System** defines the authoritative rules, tokens, and metrics governing every component across the desktop. It is codified in `design/tokens.json` (**Tokens Schema 18**) and mechanically enforced across C++, QML, SVG, CSS, and 25 application formats.
 
 ---
 
@@ -8,11 +8,11 @@ The **NoxForge Design System** defines the authoritative rules, tokens, and metr
 
 The system balances industrial restraint with tactical precision:
 * **Dual Palette Foundations**: Two locked palette targets — **Standard Graphite** (`#0D1419` base) for deep layered contrast, and **True Obsidian OLED** (`#000000` base) where OLED pixels turn off completely.
-* **The 6-Accent Forge Matrix (Schema 17)**: Six WCAG-AA verified tactical accents (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), custom WCAG-AA hex accents, wallpaper-extracted accents (`--from-wallpaper`), and dynamic `QPalette::Accent` mapping—each with dedicated `surfaceSelected` and `surfaceSelectedObsidian` fills to prevent color-tint clashes.
+* **The 6-Accent Forge Matrix (Schema 18)**: Six WCAG-AA verified tactical accents (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), custom WCAG-AA hex accents, wallpaper-extracted accents (`--from-wallpaper`), and dynamic `QPalette::Accent` mapping—each with dedicated `surfaceSelected` and `surfaceSelectedObsidian` fills to prevent color-tint clashes.
 * **The Forge Notch**: A signature 4px 45° chamfered detail applied purposefully to top-left corners of active, focused, or branded surfaces.
 * **Compositor Independence**: Every UI surface maintains strict WCAG AAA/AA legibility even when KWin blur or desktop compositing effects are disabled.
 * **Event-Driven Qt 6 Tinting**: The native Qt 6 style plugin (`libnoxforge6.so`) harmonizes `activeSurfaceSelected` and `activeAccentSoft` immediately via `QFileSystemWatcher` and `ApplicationPaletteChange` events with zero polling wakeups.
-* **Cross-Application Authority (Ecosystem v4)**: Governs KDE Plasma 6.8 (`plasma-union` 10-module CSS), Qt 6, Duotone Surface Iconography (`16–64px`), Aurorae v2, differentiated GTK 3.0 & Libadwaita GTK 4.0, KSyntaxHighlighting, and 25 developer tools (`bat`, `delta`, `fzf`, `eza`, `wofi`, Fastfetch Kinetic Studio v2, VS Code/Cursor, Zed, Neovim, Helix, Yazi, Lazygit, Zellij, Tmux, btop, Starship, Obsidian, Rofi, Firefox/Zen/LibreWolf, Discord/Vesktop/Equibop, Plasma System Monitor, and Wayland terminals).
+* **Cross-Application Authority (Ecosystem v4)**: Governs KDE Plasma 6.8 (`plasma-union` 16-module CSS), Qt 6, Duotone Surface Iconography (`16–64px`), Aurorae v2, differentiated GTK 3.0 & Libadwaita GTK 4.0, KSyntaxHighlighting, and 25 developer tools (`bat`, `delta`, `fzf`, `eza`, `wofi`, Fastfetch Kinetic Studio v2, VS Code/Cursor, Zed, Neovim, Helix, Yazi, Lazygit, Zellij, Tmux, btop, Starship, Obsidian, Rofi, Firefox/Zen/LibreWolf, Discord/Vesktop/Equibop, Plasma System Monitor, and Wayland terminals).
 
 ---
 
@@ -26,7 +26,7 @@ The system balances industrial restraint with tactical precision:
 | **Raised** | `surfaceRaised` | `#1B2831` (`27, 40, 49`) | `#121B21` (`18, 27, 33`) | Interactive buttons, cards, unselected tabs |
 | **Overlay** | `surfaceOverlay`| `#22323B` (`34, 50, 59`) | `#1A252C` (`26, 37, 44`) | Context menus, dropdown popups, Alt+Tab switchers |
 | **Hover** | `surfaceHover` | `#283942` (`40, 57, 66`) | `#202E38` (`32, 46, 56`) | Interactive hover feedback |
-| **Selected** | `surfaceSelected`| Dynamically accent-tinted (see Schema 17 Matrix below) | Dynamically accent-tinted | Selected list rows & highlighted items |
+| **Selected** | `surfaceSelected`| Dynamically accent-tinted (see Schema 18 Matrix below) | Dynamically accent-tinted | Selected list rows & highlighted items |
 
 ### Universal Boundary Tokens (Shared Across Palettes)
 * **`edgeHighlight`** (`#4B606A`): 1px perimeter keyline on active windows, popups, and dialogs.
@@ -35,9 +35,9 @@ The system balances industrial restraint with tactical precision:
 
 ---
 
-## 3. The 6-Accent Forge Matrix (Schema 17)
+## 3. The 6-Accent Forge Matrix (Schema 18)
 
-Token Schema 17 expands the Accent Matrix to **six** WCAG-AA verified presets plus custom/wallpaper-extracted accents, each defining matched pressed, soft, and selection surface fills for both Graphite and Obsidian canvases:
+Token Schema 18 retains the **six** WCAG-AA verified presets plus custom/wallpaper-extracted accents, each defining matched pressed, soft, and selection surface fills for both Graphite and Obsidian canvases:
 
 | Accent Key | Name | Primary (`accent`) | Pressed (`accentPressed`) | Soft (`accentSoft`) | Muted (`accentMuted`) | Selected (Graphite) | Selected (Obsidian) | Primary Role |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -55,9 +55,9 @@ Dynamic adaptation:
 
 ---
 
-## 4. Schema 17 Visual & Asset Contracts (v21.0.2)
+## 4. Schema 18 Visual & Asset Contracts (v22.0.0)
 
-Token Schema 17 codifies four new architectural sections directly inside `design/tokens.json`:
+Token Schema 18 adds `kdecoration3`, `unionV2` and `plasmoid` contracts to `design/tokens.json` and retains existing asset and visual contracts.
 * **`duotoneIconography`**: Optical sizes `[16, 22, 32, 48, 64]`, surface fill opacity `0.88`, inner bevel opacity `0.18`, `curatedAppsCount: 4` (`preserveThirdPartyAppIcons: true`, preserving original upstream icons for third-party & external KDE apps across 430 scalable + 896 optical icons).
 * **`auroraeV2`**: `shadowEnabled: true`, stepped filter-free ambient shadow padding (`top: 8`, `bottom: 16`, `left: 12`, `right: 12`), solid active & inactive flush maximized frames (`maximizedFlat: true`), KF6Svg-safe custom styles, `dynamicAccentRail: true`.
 * **`wallpaperV2`**: `colorDepth: "PNG24"` (zero `PNG8` gradient banding), `dynamicDayNight: true` (`images_dark/`), `accentAdaptive: true`, 7 resolutions (`1920x1080`, `2560x1440`, `2560x1600`, `3440x1440`, `3840x2160`, `3840x2400`, `5120x1440`).
@@ -67,7 +67,7 @@ Token Schema 17 codifies four new architectural sections directly inside `design
 
 ## 5. Opacity & Transparency Tokens
 
-Codified in `tokens.json` to configure `noxforge-opacity` and Control Center v6 presets:
+Codified in `tokens.json` to configure `noxforge-opacity` and Control Center v7 presets:
 
 | Opacity Preset | Panel Value | Dialogs & Menus | Widgets & Popups | Tooltips | Recommended Use |
 | :--- | :---: | :---: | :---: | :---: | :--- |

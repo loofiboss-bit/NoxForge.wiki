@@ -1,14 +1,14 @@
-# Ecosystem & Application Parity — Ecosystem v4 (NoxForge 21.0.2)
+# Ecosystem & Application Parity — Ecosystem v4 (NoxForge 22.0.0)
 
 NoxForge extends beyond the KDE Plasma 6.8 shell to deliver deterministic visual parity across **25 applications** — covering GTK 3/4 Libadwaita, code editors, Wayland terminals, multiplexers, shell prompts, CLI utilities, launchers, browsers, and desktop apps.
 
-Every integration ships in both **Standard Graphite** (`#0D1419`) and **True Obsidian OLED** (`#000000`) palettes generated from `design/tokens.json` (Tokens Schema 17), deployed non-destructively with automatic `.noxforge.bak` rollback backups via `noxforge-ctl ecosystem`.
+Every integration ships in both **Standard Graphite** (`#0D1419`) and **True Obsidian OLED** (`#000000`) palettes generated from `design/tokens.json` (Tokens Schema 18), deployed non-destructively with automatic `.noxforge.bak` rollback backups via `noxforge-ctl ecosystem`.
 
 ---
 
 ## 1. Differentiated GTK 3.0 & Libadwaita GTK 4.0 Styling
 
-NoxForge v21.0.2 ships differentiated **GTK 3.0** and deep **Libadwaita GTK 4.0** themes (`NoxForge` and `NoxForgeObsidian`):
+NoxForge v22.0.0 ships differentiated **GTK 3.0** and deep **Libadwaita GTK 4.0** themes (`NoxForge` and `NoxForgeObsidian`):
 * **GTK 3.0**: Full widget CSS styling for classic GTK3 applications (borders, sunken inputs, Forge Notch focus rings, selection surfaces).
 * **Libadwaita GTK 4.0**: Deep Libadwaita semantic variables (`@window_bg_color`, `@view_bg_color`, `@headerbar_bg_color`, `@card_bg_color`, `@popover_bg_color`, `@accent_bg_color`, `@accent_fg_color`, `@accent_color`) so modern GNOME/Libadwaita apps match Plasma seamlessly on both Graphite and True Obsidian `#000000`.
 
@@ -17,7 +17,7 @@ NoxForge v21.0.2 ships differentiated **GTK 3.0** and deep **Libadwaita GTK 4.0*
 * **User-Local (Portable)**: `~/.local/share/themes/`
 
 ### Dynamic Accent & Live Reload
-Running `noxforge-ctl accent [lime|cyan|violet|amber|crimson|ice|system|custom|--from-wallpaper]` or `noxforge-ctl sync` updates `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css` and updates `gsettings` automatically. `noxforge-doctor` Schema 14 validates every `@import` path via `gtkImportIntegrity`.
+Running `noxforge-ctl accent [lime|cyan|violet|amber|crimson|ice|system|custom|--from-wallpaper]` or `noxforge-ctl sync` updates `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css` and updates `gsettings` automatically. `noxforge-doctor` Schema 15 validates every `@import` path via `gtkImportIntegrity`.
 
 ### Flatpak Sandbox Overrides (Themes, Icons, Cursors & GTK 3/4)
 Sandboxed Flatpaks need explicit read-only overrides to pick up NoxForge GTK themes, Duotone icons, Wayland cursors, and user accent CSS:
@@ -27,13 +27,13 @@ Sandboxed Flatpaks need explicit read-only overrides to pick up NoxForge GTK the
 noxforge-ctl flatpak --enable
 ```
 
-`noxforge-doctor` Schema 14 audits `themes`, `icons`, `cursors`, and `gtk` overrides under `flatpakIconAccess`.
+`noxforge-doctor` Schema 15 audits `themes`, `icons`, `cursors`, and `gtk` overrides under `flatpakIconAccess`.
 
 ---
 
 ## 2. Ecosystem v4 Complete Catalog (25 Applications)
 
-| Category | Application (`noxforge-ctl ecosystem` ID) | What NoxForge v21.0.2 Ships |
+| Category | Application (`noxforge-ctl ecosystem` ID) | What NoxForge v22.0.0 Ships |
 | :--- | :--- | :--- |
 | **Editors & IDEs** | **Neovim** (`neovim`) | Deepened Lua colorschemes (`140+` groups: Treesitter, LSP diagnostics, Telescope, Gitsigns, nvim-cmp, WhichKey, IndentBlankline) + live RPC reload |
 | | **VS Code / Cursor** (`vscode`) | Full workbench, terminal & `semanticHighlighting` color theme extension (`NoxForge Dark` & `NoxForge Obsidian`) |
@@ -67,7 +67,7 @@ noxforge-ctl flatpak --enable
 
 ## 3. Fastfetch Kinetic Studio v2
 
-NoxForge v21.0.2 introduces **Fastfetch Kinetic Studio v2** with three curated presets (`main`, `cyber`, and `minimal`) and custom ANSI Forge logos:
+The optional **Fastfetch Kinetic Studio v2** ships with three curated presets (`main`, `cyber`, and `minimal`) and custom ANSI Forge logos:
 
 ```bash
 # Apply a preset directly:
@@ -92,7 +92,7 @@ All five new CLI/Wayland tools are deployed cleanly with `noxforge-ctl ecosystem
 * **`wofi`**: Installs a Wayland-native GTK CSS theme (`~/.config/wofi/style.css`) with Forge Notch selection rails.
 
 ### Firefox, Zen Browser & LibreWolf (`userChrome.css` + `userContent.css`)
-In v21.0.2, browser styling extends beyond Firefox to **Zen Browser** and **LibreWolf**, adding **`userContent.css`** (styling internal pages like `about:home`, `about:newtab`, `about:preferences`, and scrollbars) alongside `userChrome.css` in both Graphite and Obsidian palettes.
+Browser styling supports Firefox, **Zen Browser** and **LibreWolf**, with **`userContent.css`** (styling internal pages like `about:home`, `about:newtab`, `about:preferences`, and scrollbars) alongside `userChrome.css` in both Graphite and Obsidian palettes.
 
 1. Set `toolkit.legacyUserProfileCustomizations.stylesheets = true` in `about:config`.
 2. Deploy automatically across detected profiles:
@@ -110,7 +110,7 @@ noxforge-ctl ecosystem apply discord
 
 ## 5. Automated Reversible Deployment (`noxforge-ctl ecosystem`)
 
-Manage all 25 apps from the CLI or **Tab 5 (Ecosystem & Apps)** of **NoxForge Control Center v6**. Every write creates a `.noxforge.bak` backup and records state in `~/.local/share/noxforge/ecosystem-state.json` so restoration is always lossless:
+Manage all 25 apps from the CLI or **Tab 5 (Ecosystem & Apps)** of **NoxForge Control Center v7**. Every write creates a `.noxforge.bak` backup and records state in `~/.local/share/noxforge/ecosystem-state.json` so restoration is always lossless:
 
 ```bash
 # Inspect detection, installed state, and backup availability across all 25 apps
@@ -143,6 +143,6 @@ noxforge-ctl switch graphite
 # Synchronize all desktop layers, GTK 3/4, and Flatpak overrides
 noxforge-ctl sync && noxforge-ctl flatpak --enable
 
-# Repair any desynchronized surfaces via Doctor Schema 14
+# Repair any desynchronized surfaces via Doctor Schema 15
 noxforge-doctor --apply-sync obsidian
 ```

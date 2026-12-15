@@ -2,7 +2,7 @@
 
 `noxforge-opacity` configures surface transparency and frosted glass effects across NoxForge Plasma Desktop Themes and **Aurorae v2** window decorations on **KDE Plasma 6.8+**.
 
-In **v21.0.2**, opacity tuning is fully integrated into the **Live Control Core** (`noxforge-ctl opacity`), Named Presets (`noxforge-ctl preset`), and **Tab 2 (Transparency & Depth)** of **NoxForge Control Center v6**.
+In **v22.0.0**, opacity tuning is fully integrated into the **Live Control Core** (`noxforge-ctl opacity`), Named Presets (`noxforge-ctl preset`), and **Tab 2 (Transparency & Depth)** of **NoxForge Control Center v7**.
 
 ---
 
@@ -31,9 +31,9 @@ When you want frosted glass panels, popups, or Aurorae v2 titlebars paired with 
 
 ---
 
-## 3. Interactive Graphical Interface (Control Center v6 & Standalone)
+## 3. Interactive Graphical Interface (Control Center v7 & Standalone)
 
-Accessible inside **Tab 2 of Control Center v6** (`noxforge-ctl gui --tab opacity`) or standalone via `noxforge-opacity --gui`:
+Accessible inside **Tab 2 of Control Center v7** (`noxforge-ctl gui --tab opacity`) or standalone via `noxforge-opacity --gui`:
 
 * **Live 60fps Desktop Preview**: Renders panels, launcher menus, taskbar, clock, and window frames against your active Plasma wallpaper with live blur simulation.
 * **Dual Palette Targeting**: Target **Graphite**, **Obsidian OLED**, or **Both**.
@@ -41,7 +41,7 @@ Accessible inside **Tab 2 of Control Center v6** (`noxforge-ctl gui --tab opacit
 * **Async Background Execution**: Runs changes off the UI thread so sliders and previews remain silky smooth across fractional scales (`100%–200%`).
 
 ```bash
-# Launch Control Center v6 directly on the Transparency & Depth tab:
+# Launch Control Center v7 directly on the Transparency & Depth tab:
 noxforge-ctl gui --tab opacity
 
 # Or launch standalone Opacity Configurator:
@@ -87,12 +87,12 @@ noxforge-ctl opacity --reset
 
 ---
 
-## 5. System Safety & Doctor Schema 14 Coherence
+## 5. System Safety & Doctor Schema 15 Coherence
 
 When installed via Fedora RPM (`dnf`) or Arch (`pacman`):
 1. **Zero System File Mutation**: Never writes to `/usr/share/`, keeping `rpm -V noxforge` and `pacman -Qk noxforge` 100% clean.
 2. **User-Local Override Architecture**: Writes customized `.svgz` assets cleanly into `~/.local/share/plasma/desktoptheme/io.github.loofiboss.noxforge*.desktop/`, which KDE prioritizes via XDG precedence.
-3. **Doctor Schema 14 Recognition**: `noxforge-doctor` identifies user opacity customizations as `[info: duplicate-customized]` (keeping edition status `ok`) and audits KWin blur availability under `kwinBlurStatus`.
+3. **Doctor Schema 15 Recognition**: `noxforge-doctor` identifies user opacity customizations as `[info: duplicate-customized]` (keeping edition status `ok`) and audits KWin blur availability under `kwinBlurStatus`.
 
 ---
 

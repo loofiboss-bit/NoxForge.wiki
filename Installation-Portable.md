@@ -1,34 +1,35 @@
-# Portable User-Local Installation (NoxForge 21.0.2)
+# Portable User-Local Installation (NoxForge 22.0.0)
 
 The **Portable Edition** installs NoxForge completely inside your user directory (`$HOME/.local/share/`) with zero root permissions, `sudo`, or system package changes.
 
-It is ideal for testing NoxForge on any modern **KDE Plasma 6.8+ / Wayland** distribution (e.g. openSUSE Tumbleweed, KDE Neon, Debian Testing, NixOS) or keeping strict user-local isolation.
+The release targets KDE Plasma 6.8+ on Wayland. The portable edition installs user-local components and uses Breeze application controls and Aurorae v2 window decorations.
 
 ---
 
 ## 1. Architectural Boundaries
 
-To guarantee 100% reversibility without root:
+Installation uses these user-local paths and components.
+
 * **Widget Engine**: Uses KDE's standard **Breeze** application controls. The native C++ Qt 6 plugin (`libnoxforge6.so`) is omitted because system Qt style plugins live in root library paths.
 * **No Login Manager Writes**: Display managers (PLM, SDDM) run as root and are never touched by the user-local installer.
-* **Component Ownership Manifest**: Records every installed file into `$XDG_DATA_HOME/noxforge/manifest.json` so `./scripts/uninstall.sh --user` deletes strictly NoxForge-owned files.
+* **Component Ownership Manifest**: Records every installed file into `${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/.owned-files` so `./scripts/uninstall.sh --user` deletes strictly NoxForge-owned files.
 * **No Settings Mutation**: Places files in XDG search paths and **never changes active KDE settings** automatically.
-* **Full Tooling & Ecosystem v4**: Bundles `noxforge-ctl` (Live Control Core, 6 accents, Wallpaper Extractor, Named Presets, Fastfetch Kinetic Studio v2), **Control Center v6** (`control_center.py`), `noxforge-opacity`, `noxforge-doctor` (Schema 14), and all **25 Ecosystem v4** app templates.
+* **Full Tooling & Ecosystem v4**: Bundles `noxforge-ctl` (Live Control Core, 6 accents, Wallpaper Extractor, Named Presets, Fastfetch Kinetic Studio v2), **Control Center v7** (`control_center.py`), `noxforge-opacity`, `noxforge-doctor` (Schema 15), and all **25 Ecosystem v4** app templates.
 
 ---
 
 ## 2. Installation Steps
 
 ### Step 1: Download, Verify & Extract
-Download `noxforge-21.0.2-portable.tar.xz` and `SHA256SUMS` from the [v21.0.2 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.2):
+Download `noxforge-22.0.0-portable.tar.xz` and `SHA256SUMS` from the [v22.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v22.0.0):
 
 ```bash
 # Verify SHA-256 digest
 sha256sum -c --ignore-missing SHA256SUMS
 
 # Extract the portable bundle
-tar -xJf noxforge-21.0.2-portable.tar.xz
-cd noxforge-21.0.2-portable
+tar -xJf noxforge-22.0.0-portable.tar.xz
+cd noxforge
 ```
 
 ### Step 2: Perform a Dry-Run
@@ -43,8 +44,8 @@ Inspect exact destination paths before writing any files:
 ```
 
 This installs into `~/.local/share/`:
-* Look-and-Feel packages (Graphite & Obsidian with all 18 single-source QML variants incl. LockScreen, OSD & SystemDialog)
-* Plasma Styles (Graphite & Obsidian, 43 widget families, overhauled `.svgz` sheets) + 10-module Plasma 6.8 Union CSS
+* Look-and-Feel packages (Graphite & Obsidian with generated Lock Screen, OSD and SystemDialog variants)
+* Plasma Styles (Graphite & Obsidian, 43 widget families, overhauled `.svgz` sheets) + 16-module Plasma 6.8 Union CSS
 * Color schemes (`NoxForgeDark`, `NoxForgeObsidian`) & Konsole profiles
 * Aurorae v2 window decorations & dual KWin TabBox switchers
 * Duotone Surface icons (`430` scalable + `896` optical `16–64px` + 16-frame spinners) & Wayland scalable cursors (`368` artifacts)
@@ -55,7 +56,7 @@ This installs into `~/.local/share/`:
 
 ---
 
-## 3. Verifying with Portable Doctor (Schema 14)
+## 3. Verifying with Portable Doctor (Schema 15)
 
 ```bash
 "${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-doctor"
@@ -91,7 +92,7 @@ NOXCTL="${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/bin/noxforge-ctl"
 "$NOXCTL" ecosystem apply all
 "$NOXCTL" flatpak --enable
 
-# Launch Control Center v6 GUI
+# Launch Control Center v7 GUI
 "$NOXCTL" gui
 ```
 
@@ -108,4 +109,4 @@ Or configure surfaces manually in **System Settings** (keeping **Application Sty
 # Execute clean manifest-backed removal
 ./scripts/uninstall.sh --user
 ```
-The uninstaller removes strictly the files recorded in `$XDG_DATA_HOME/noxforge/manifest.json`, leaving all other user themes and settings untouched.
+The uninstaller removes strictly the files recorded in `${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/.owned-files`, leaving all other user themes and settings untouched.

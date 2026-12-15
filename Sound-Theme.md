@@ -1,6 +1,6 @@
-# Sound Theme — Tactile Forge Audio v2 (NoxForge 21.0.2)
+# Sound Theme — Tactile Forge Audio v2 (NoxForge 22.0.0)
 
-NoxForge 21.0.2 introduces **Tactile Forge Audio v2** — a custom DSP-synthesized Freedesktop system sound suite providing crisp, restrained auditory feedback without harsh chimes or clipping.
+NoxForge 22.0.0 includes **Tactile Forge Audio v2** — a custom DSP-synthesized Freedesktop system sound suite providing crisp, restrained auditory feedback without harsh chimes or clipping.
 
 ---
 
@@ -20,7 +20,7 @@ NoxForge 21.0.2 introduces **Tactile Forge Audio v2** — a custom DSP-synthesiz
 
 ## 2. Tactile Forge Audio v2 Inventory (27 WAV Sources / 32 Events)
 
-All **27 distinct DSP WAV masters** (`source/*.wav`) are deterministically encoded into **32 Freedesktop `.oga` events** in `/usr/share/sounds/NoxForge/stereo/` (with `# @noxforge-version: 21.0.2` metadata in `index.theme`):
+All **27 distinct DSP WAV masters** (`source/*.wav`) are deterministically encoded into **32 Freedesktop `.oga` events** in `/usr/share/sounds/NoxForge/stereo/` (with `# @noxforge-version: 22.0.0` metadata in `index.theme`):
 
 * **Session & Power**: `desktop-login`, `desktop-logout`, `service-login`, `service-logout`, `power-plug`, `power-unplug`, `battery-low`, `battery-caution`
 * **Dialogs & Prompts**: `dialog-information`, `dialog-warning`, `dialog-error`, `dialog-question`, `outcome-success`, `outcome-failure`

@@ -1,4 +1,4 @@
-# Color Schemes & Terminal Profiles (NoxForge 21.0.2)
+# Color Schemes & Terminal Profiles (NoxForge 22.0.0)
 
 NoxForge provides two complete color schemes for KDE applications and corresponding terminal profiles for **Konsole** (plus Ghostty, Kitty, Alacritty, and Foot), engineered to eliminate glare and eye strain while maintaining strict WCAG AAA text contrast.
 
@@ -28,9 +28,9 @@ Engineered specifically for OLED displays and zero-glare dark setups:
 
 ---
 
-## 2. Text & 6-Accent Matrix Tokens (Tokens Schema 17)
+## 2. Text & 6-Accent Matrix Tokens (Tokens Schema 18)
 
-NoxForge 21.0.2 uses **Tokens Schema 17**, expanding the Forge Accent Matrix to **6 curated WCAG-AA accents** (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), each paired with dedicated Graphite and Obsidian selection surfaces:
+NoxForge 22.0.0 uses **Tokens Schema 18**, expanding the Forge Accent Matrix to **6 curated WCAG-AA accents** (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), each paired with dedicated Graphite and Obsidian selection surfaces:
 
 | Token | Hex Value | RGB | Role | Contrast / Selection Pair |
 | :--- | :--- | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ NoxForge 21.0.2 uses **Tokens Schema 17**, expanding the Forge Accent Matrix to 
 | `negative` | `#FF6B7A` | `255, 107, 122` | Errors and destructive confirmations | **5.67 : 1** |
 
 ### Custom Hex & Wallpaper Accent Extraction
-In addition to the 6 curated accents, NoxForge 21.0.2 supports:
+In addition to the 6 curated accents, NoxForge 22.0.0 supports:
 * **Custom WCAG-AA Hex**: `noxforge-ctl accent custom '#38BDF8'` (minimum **4.5:1** contrast against both Graphite and Obsidian enforced).
 * **Wallpaper Accent Extractor**: `noxforge-ctl accent --from-wallpaper [--sync-wallpaper]` samples your active (or specified) wallpaper and extracts a WCAG-AA safe accent automatically.
 

@@ -1,17 +1,17 @@
-# Native Qt 6 Style Plugin (`libnoxforge6.so`) — NoxForge 21.0.2
+# Native Qt 6 Style Plugin (`libnoxforge6.so`) — NoxForge 22.0.0
 
-The complete-system edition of NoxForge includes a native C++20 Qt 6 widget style plugin (`libnoxforge6.so`) that brings full Graphite, Obsidian OLED, and 6-Accent Forge Matrix fidelity to native Qt Widgets applications (Dolphin, Kate, KWrite, System Settings, KMail, and NoxForge Control Center v6).
+The complete-system edition of NoxForge includes a native C++20 Qt 6 widget style plugin (`libnoxforge6.so`) that brings full Graphite, Obsidian OLED, and 6-Accent Forge Matrix fidelity to native Qt Widgets applications (Dolphin, Kate, KWrite, System Settings, KMail, and NoxForge Control Center v7).
 
 ---
 
-## 1. Architecture & v21.0.2 Engineering Upgrades
+## 1. Architecture & v22.0.0 Engineering Upgrades
 
-* **`QCommonStyle` Implementation**: Clean C++20 subclass of `QCommonStyle` using strictly public Qt 6 APIs (`Qt6Core`, `Qt6Gui`, `Qt6Widgets`) — zero private Qt headers, ensuring binary stability across Qt 6.7–6.11+.
-* **Event-Driven Palette & Accent Cache (v21.0.2)**: Replaced legacy 1000ms timer polling with an event-driven **`QFileSystemWatcher`** (monitoring `kdeglobals` and `~/.config/noxforge/accent.conf`) combined with **`QEvent::ApplicationPaletteChange`** invalidation. Result: instant runtime palette/accent updates across open apps with **zero periodic polling wakeups**.
-* **6-Accent Matrix + `QPalette::Accent` Harmonization**: Supports all 6 Token Schema 17 presets (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), Qt 6.6+ `QPalette::Accent`, and WCAG-AA custom hexes. Dynamically harmonizes `activeSurfaceSelected` and `activeAccentSoft` so selected rows never suffer green-tint bleed on non-lime accents.
-* **Expanded Native Widget Coverage (v21.0.2)**: Added Forge-crafted rendering for **`CC_Dial`**, **`CC_MdiControls`**, **`CC_TitleBar`**, **`CC_Slider` tick marks**, **`CC_SpinBox` steppers**, **`QDockWidget`** titlebars & crisp 1px structural dock dividers (`PM_DockWidgetSeparatorExtent = 1`, `PM_SplitterWidth = 4`), **`QRubberBand`** selection overlays, and **`QToolBar`** handles & separators.
+* **`QCommonStyle` Implementation**: Clean C++20 subclass of `QCommonStyle` using public Qt 6 APIs (`Qt6Core`, `Qt6Gui`, `Qt6Widgets`). Fedora and Arch system packages are built for their target Qt and Plasma stacks.
+* **Event-Driven Palette & Accent Cache (v22.0.0)**: Replaced legacy 1000ms timer polling with an event-driven **`QFileSystemWatcher`** (monitoring `kdeglobals` and `~/.config/noxforge/accent.conf`) combined with **`QEvent::ApplicationPaletteChange`** invalidation. Result: instant runtime palette/accent updates across open apps with **zero periodic polling wakeups**.
+* **6-Accent Matrix + `QPalette::Accent` Harmonization**: Supports all 6 Token Schema 18 presets (`lime`, `cyan`, `violet`, `amber`, `crimson`, `ice`), Qt 6.6+ `QPalette::Accent`, and WCAG-AA custom hexes. Dynamically harmonizes `activeSurfaceSelected` and `activeAccentSoft` so selected rows never suffer green-tint bleed on non-lime accents.
+* **Expanded Native Widget Coverage (v22.0.0)**: Added Forge-crafted rendering for **`CC_Dial`**, **`CC_MdiControls`**, **`CC_TitleBar`**, **`CC_Slider` tick marks**, **`CC_SpinBox` steppers**, **`QDockWidget`** titlebars & crisp 1px structural dock dividers (`PM_DockWidgetSeparatorExtent = 1`, `PM_SplitterWidth = 1`), **`QRubberBand`** selection overlays, and **`QToolBar`** handles & separators.
 * **Dynamic `QMenu` Geometry**: Computes DPI-aware `QFontMetrics` bounding boxes so menu labels and shortcut accelerators never clip or truncate under Wayland fractional scaling (`100%–200%`).
-* **Dogfooded in Control Center v6**: NoxForge Control Center v6 renders natively through `libnoxforge6.so` when installed.
+* **Dogfooded in Control Center v7**: NoxForge Control Center v7 renders natively through `libnoxforge6.so` when installed.
 
 ---
 
@@ -57,5 +57,5 @@ Smooth interactive transitions are driven by `NoxForgeMotion`:
 `libnoxforge6.so` is verified at build time and live runtime:
 * **75 Offscreen CTest Cases**: Validates widget painting (including dials, sliders, spinboxes, docks, MDI, toolbars, rubberbands), palette switching, 6-accent tinting, `QFileSystemWatcher` refresh, and fractional `QMenu` geometry.
 * **4 ASan / UBSan Sanitizer Probes**: Clean builds and execution under AddressSanitizer and UndefinedBehaviorSanitizer with zero leaks or UB.
-* **Honest Doctor Verification (Schema 14)**: `noxforge-doctor --json` includes `qtStyleLoadable` to verify the installed `libnoxforge6.so` is genuinely discoverable and loadable on the host Qt 6 runtime.
-* **336-Test Release Gate**: Runs alongside **257 Python tests** (`pytest`) and **22 `validate.py` checks** on every CI and release build.
+* **Honest Doctor Verification (Schema 15)**: `noxforge-doctor --json` includes `qtStyleLoadable` to verify the installed `libnoxforge6.so` is genuinely discoverable and loadable on the host Qt 6 runtime.
+* **Release validation**: The repository release gate runs the Python suite, asset validators, offscreen CTest cases and sanitizer probes.

@@ -1,6 +1,6 @@
-# Wallpapers & Visual Artwork (NoxForge 21.0.2)
+# Wallpapers & Visual Artwork (NoxForge 22.0.0)
 
-All NoxForge 21.0.2 wallpapers are original vector-authored works deterministically rendered into **46 true PNG24 artifacts** — completely eliminating `PNG8` dark-gradient banding across modern high-gamut and OLED panels.
+All NoxForge 22.0.0 wallpapers are original vector-authored works deterministically rendered into **46 true PNG24 artifacts** — completely eliminating `PNG8` dark-gradient banding across modern high-gamut and OLED panels.
 
 ---
 

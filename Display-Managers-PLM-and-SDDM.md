@@ -1,4 +1,4 @@
-# Display Managers (PLM & SDDM) — NoxForge 21.0.2
+# Display Managers (PLM & SDDM) — NoxForge 22.0.0
 
 NoxForge handles both **Plasma Login Manager (PLM)** on Fedora 44 & Fedora 45 and **SDDM** on Arch Linux / upgraded Fedora systems with strict, non-destructive architectural boundaries.
 
@@ -13,7 +13,7 @@ Fedora 44 and Fedora 45 use **Plasma Login Manager (PLM)** as their default disp
 * **True PNG24 Wallpaper-First Integration**: NoxForge provides the official **NoxForge Quiet** PNG24 wallpaper (`/usr/share/wallpapers/NoxForge-Quiet/contents/images/1920x1080.png`, plus `2560x1440`, `2560x1600`, `3840x2160`, `3840x2400`, and `images_dark/`), engineered to frame PLM's login controls with zero gradient banding. OLED users can also select **NoxForge Obsidian**.
 * **Non-Destructive Defaults**: Installing NoxForge never modifies `/etc/plasmalogin.conf` or switches display manager units. Users configure the login wallpaper explicitly in System Settings.
 
-### How `noxforge-doctor` (Schema 14) Inspects PLM
+### How `noxforge-doctor` (Schema 15) Inspects PLM
 `noxforge-doctor` reads PLM configuration deterministically in standard vendor/host precedence order:
 1. Vendor defaults in `/usr/lib/plasmalogin.conf`
 2. Host configuration in `/etc/plasmalogin.conf`
@@ -44,7 +44,7 @@ For **Arch Linux** and systems continuing to use SDDM, the complete-system editi
 | ![SDDM Standard Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-preview.png) | ![SDDM Obsidian Preview](https://raw.githubusercontent.com/wiki/loofiboss-bit/NoxForge/images/sddm-obsidian-preview.png) |
 
 ### Single-Source SDDM Features (Schema 2)
-* **Single-Source QML Authority**: Generated deterministically from `qml/shared/sddm/Main.qml` (part of NoxForge 21.0.2's 18-target QML generation contract).
+* **Single-Source QML Authority**: Generated deterministically from `qml/shared/sddm/Main.qml` (part of NoxForge 22.0.0's 18-target QML generation contract).
 * **Security Defaults & Visibility Toggle**: Enforces `allowEmptyPassword=false` by default and includes an accessible `Show/Hide Password` toggle with a 5-second auto-hide timeout.
 * **Kinetic Error Feedback & Reduced Motion**: 220ms damped horizontal error-shake on auth failure, replaced cleanly by a 220ms static edge-flash (`ColorScheme-NegativeText`) under reduced motion.
 * **Screen Reader Accessibility**: Semantic `Accessible.role`, `Accessible.name`, and `Accessible.description` metadata on inputs, login controls, and error banners.
@@ -66,3 +66,8 @@ For **Arch Linux** and systems continuing to use SDDM, the complete-system editi
 
 * **No Service Switching**: Installing or removing NoxForge never runs `systemctl enable sddm` or disables `plasmalogin`.
 * **Safe Coexistence**: Having both PLM wallpaper assets and optional SDDM theme files installed simultaneously is normal; `noxforge-doctor` detects whichever display manager is active.
+
+
+## Experimental face authentication
+
+The themes can show an optional LoofiFaceID control only with matching version-pinned SDDM or KScreenLocker builds. Fedora and Arch packages leave the existing password path and login configuration in place. Physical login, unlock and biometric qualification remain pending. See the [integration notes](https://github.com/loofiboss-bit/NoxForge/blob/v22.0.0/docs/EXPERIMENTAL_FACE_AUTH.md).

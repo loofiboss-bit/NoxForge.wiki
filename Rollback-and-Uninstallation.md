@@ -1,4 +1,4 @@
-# Rollback & Clean Uninstallation (NoxForge 21.0.2)
+# Rollback & Clean Uninstallation (NoxForge 22.0.0)
 
 NoxForge is engineered to be 100% reversible. Installation never mutates user or system configs destructively, and Ecosystem v4 changes are backed up automatically as `.noxforge.bak`.
 
@@ -58,7 +58,7 @@ sudo pacman -R noxforge
 # Execute exact manifest-backed removal
 ./scripts/uninstall.sh --user
 ```
-The uninstaller parses `$XDG_DATA_HOME/noxforge/manifest.json` and deletes strictly the files placed during installation without touching unrelated user themes.
+The uninstaller parses `${XDG_DATA_HOME:-$HOME/.local/share}/noxforge/.owned-files` and deletes strictly the files placed during installation without touching unrelated user themes.
 
 ---
 
@@ -66,4 +66,4 @@ The uninstaller parses `$XDG_DATA_HOME/noxforge/manifest.json` and deletes stric
 
 * After `noxforge-ctl schedule --disable`, zero background timers or daemons remain active.
 * Core KDE configs (`~/.config/kdeglobals`, `~/.config/plasmarc`, `~/.config/kwinrc`) point cleanly back to Breeze.
-* You can confirm clean package removal with `rpm -q noxforge` / `pacman -Q noxforge`, or inspect a fresh state with `noxforge-doctor --json` (Schema 14) prior to removal.
+* You can confirm clean package removal with `rpm -q noxforge` / `pacman -Q noxforge`, or inspect a fresh state with `noxforge-doctor --json` (Schema 15) prior to removal.

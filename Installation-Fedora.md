@@ -1,10 +1,10 @@
-# Installing NoxForge 21.0.2 on Fedora 44 & Fedora 45 KDE
+# Installing NoxForge 22.0.0 on Fedora 44 & Fedora 45 KDE
 
-NoxForge 21.0.2 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR repository](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
+NoxForge 22.0.0 provides a first-class, complete-system edition for **Fedora 44 and Fedora 45 KDE** distributed via the maintained [Fedora COPR repository](https://copr.fedorainfracloud.org/coprs/loofitheboss/noxforge/).
 
-The signed RPM package installs the event-driven native Qt 6 application style (`libnoxforge6.so`), 10-module Plasma 6.8 `plasma-union` CSS, **Duotone Surface Iconography** (`430` scalable + `896` optical icons across `16–64px` + 16-frame animated spinners), **368** scalable Wayland + 5-size 4× AA cursor artifacts, **Tactile Forge Audio v2** (`32` sound events), **46** true PNG24 wallpapers (`16:9`, `16:10`, `21:9`, `32:9`, `images_dark/`), **Aurorae v2** window decorations, **18** single-source QML surfaces (incl. OSD & SystemDialog), differentiated GTK 3.0 & Libadwaita GTK 4.0 themes, **Live Control Core** (`noxforge-ctl`), **Control Center v6** GUI, `noxforge-opacity`, **Ecosystem v4** (`25` apps + Fastfetch Kinetic Studio v2), man pages, and **Doctor Schema 14** (`noxforge-doctor`).
+The signed RPM package includes native KDecoration3 decorations and the opt-in panel widget. It also installs the event-driven native Qt 6 application style (`libnoxforge6.so`), 16-module Plasma 6.8 `plasma-union` CSS, **Duotone Surface Iconography** (`430` scalable + `896` optical icons across `16–64px` + 16-frame animated spinners), **368** scalable Wayland + 5-size 4× AA cursor artifacts, **Tactile Forge Audio v2** (`32` sound events), **46** true PNG24 wallpapers (`16:9`, `16:10`, `21:9`, `32:9`, `images_dark/`), **Aurorae v2** window decorations, **18** single-source QML surfaces (incl. OSD & SystemDialog), differentiated GTK 3.0 & Libadwaita GTK 4.0 themes, **Live Control Core** (`noxforge-ctl`), **Control Center v7** GUI, `noxforge-opacity`, **Ecosystem v4** (`25` apps + Fastfetch Kinetic Studio v2), man pages, and **Doctor Schema 15** (`noxforge-doctor`).
 
-Matching source, portable, modular Store, RPM, SRPM, qualification, and `SHA256SUMS` artifacts are published in the [v21.0.2 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v21.0.2).
+Matching source, portable, modular Store, RPM, SRPM, qualification, and `SHA256SUMS` artifacts are published in the [v22.0.0 GitHub Release](https://github.com/loofiboss-bit/NoxForge/releases/tag/v22.0.0).
 
 ---
 
@@ -33,9 +33,9 @@ rpm -V noxforge
 noxforge-ctl status
 ```
 
-The v21.0.2 package identities are `noxforge-21.0.2-1.fc44` and `noxforge-21.0.2-1.fc45`.
+The v22.0.0 package identities are `noxforge-22.0.0-1.fc44` and `noxforge-22.0.0-1.fc45`.
 
-*(If you previously installed an older user-local portable copy in `~/.local/share/`, clear any shadowed files first with `./scripts/uninstall.sh --user` so Plasma loads the v21.0.2 system RPM cleanly.)*
+*(If you previously installed an older user-local portable copy in `~/.local/share/`, clear any shadowed files first with `./scripts/uninstall.sh --user` so Plasma loads the v22.0.0 system RPM cleanly.)*
 
 ---
 
@@ -50,7 +50,7 @@ The Fedora RPM package strictly follows non-destructive packaging discipline:
 
 ## 3. Applying NoxForge on Fedora 44 & 45
 
-### Method A: Live Control Core CLI & Control Center v6 (Recommended)
+### Method A: Live Control Core CLI & Control Center v7 (Recommended)
 
 Apply your entire visual profile across all desktop layers with live hot-reload:
 
@@ -74,7 +74,7 @@ noxforge-ctl ecosystem apply all
 noxforge-ctl flatpak --enable
 ```
 
-Or launch **NoxForge Control Center v6** from **Application Launcher > Settings > NoxForge Control Center**, or via:
+Or launch **NoxForge Control Center v7** from **Application Launcher > Settings > NoxForge Control Center**, or via:
 ```bash
 noxforge-ctl gui
 ```
@@ -130,7 +130,7 @@ noxforge-ctl opacity --preset frost
 # Include Aurorae v2 window titlebars:
 noxforge-ctl opacity --preset frost --aurorae
 
-# Or use Control Center v6 live preview:
+# Or use Control Center v7 live preview:
 noxforge-ctl gui --tab opacity
 ```
 *(All opacity overrides write cleanly into `~/.local/share/plasma/desktoptheme/`, keeping `rpm -V noxforge` spotless.)*
@@ -145,7 +145,7 @@ Fedora 44 and Fedora 45 default to **Plasma Login Manager (PLM)**:
 
 ---
 
-## 6. Verifying Health with Doctor Schema 14
+## 6. Verifying Health with Doctor Schema 15
 
 ```bash
 noxforge-ctl doctor
@@ -157,8 +157,8 @@ NoxForge doctor: ok
 Edition: complete-system (ok)
 Login surface: plasmalogin (active, available)
 Palette synchronization: synchronized
-Package: 21.0.2-1.fc45
-Expected version: 21.0.2
+Package: 22.0.0-1.fc45
+Expected version: 22.0.0
 ```
 
 Align any desynchronized surfaces non-destructively:
